@@ -1,41 +1,64 @@
 # dsh-lookbook-studio
 
-DeepSeek Harness 图册制作插件：在左侧栏注册入口，点击后进入主面板，导入产品图片、编排文字与字体排版，导出可部署到 Cloudflare Pages 的静态图册。
+DeepSeek Harness 的产品图册插件：左侧栏入口 + 主面板编辑器，拖入图片即生成可翻阅的网页图册，导出可直接上传 Cloudflare Pages 的 ZIP。
 
 ## 功能
 
-- 侧栏入口 + 主面板（非弹窗），符合 DSH 插件规范
-- 导入图片（多选）、缩略图排序（上移/下移/移除）
-- 逐图编辑图注、说明文字、替代文本
-- 全局排版：标题、引言、眉标、结束页文案，字体风格、标题/说明字号与字距、字重、纸张色、文字色
-- 两种导出模板：翻阅式图册（封面/目录/逐页/结束页）、滚动画廊（编辑排版/瀑布流）
-- 导出 `lookbook.zip`（`index.html` + `assets/`），可直接用于 Cloudflare Pages Direct Upload
-- 图片全程 `object-fit: contain`，不裁切、不压缩、不重采样
+**所见即所得编辑**
+
+- 中间是 iframe 真实预览，渲染的就是最终要导出的那份 HTML：能翻页、能滚、能点开详情
+- 预览里的文字可直接点击修改（封面标题、引言、眉标、目录、每套造型的名称与描述、结束页、联系方式），改完即回写
+- 右侧调字体、字号、字距、文字色、纸张色、强调色，预览即时生效且不重建页面
+
+**图片**
+
+- 拖拽导入（拖到面板任意位置或预览区都可以）
+- 缩略图拖拽排序，第 1 张自动作为封面
+- 满版裁切（`object-fit: cover`），封面与内页都是
+
+**产品信息**
+
+- 每套造型：名称、描述、款式信息（可增删的键值对）、详情介绍（≤50 字）
+- 款式信息填几项就在页面上显示几项
+- 详情介绍只出现在「查看详情」弹窗里；详情为空时按钮不显示
+
+**多图册与草稿**
+
+- 顶部可切换多本图册，「＋ 新建」开新的，「删除」需二次确认
+- 图片与文案自动保存到本地 IndexedDB（编辑 300ms 后落盘，切走面板时强制保存）
+- 关掉插件面板、刷新页面、重启 DSH 都不会丢
+- 旧版单草稿会自动迁移成第一本图册
+
+**导出**
+
+- 「导出 ZIP」下载 `lookbook.zip`：根目录含 `index.html` 与 `assets/`
+- 「在浏览器中打开」用 blob 地址新开一页看独立效果
+- 图片全程本地处理，不上传
 
 ## 安装
 
-在 DSH 的 Plugins → Add plugin 里输入本仓库目录的绝对路径，或使用 `plugin_manager` 安装本地目录。
+在 DSH 的 Plugins → Add plugin 选择本仓库目录，或用 `plugin_manager` 安装本地目录。
 
-## 使用
+安装后左侧栏出现「图册制作」图标，点击进入主面板。
 
-1. 左侧栏点击「图册制作」。
-2. 导入图片，逐图编辑文案。
-3. 右侧调整版式与字体。
-4. 点击「导出 ZIP」，下载 `lookbook.zip`。
+## 部署到 Cloudflare Pages
 
-## 部署
-
-在 Cloudflare Pages 新建项目，选择 **Direct Upload**，上传解压后的文件夹（或直接上传 ZIP）。
+新建项目选 **Direct Upload**，上传 ZIP 解压后的文件夹即可，无需构建。
 
 ## 文件结构
 
 ```
-index.js             # Host half（无宿主逻辑，UI 全在浏览器端）
-client.js            # 侧栏入口、主面板界面、站点与 ZIP 生成
+index.js             # Host half（无宿主逻辑，界面全在浏览器端）
+client.js            # 侧栏入口、主面板、成品模板、ZIP 生成
 cordis.patch.yml     # bundle patch
 package.json         # bundle / dsh.client 声明
-locale/zh.json      # 中文元信息
-locale/en.json      # 英文元信息
-icon.svg            # 插件图标
-docs/DETAIL.md      # 详情说明
+locale/zh.json       # 中文元信息
+locale/en.json       # 英文元信息
+icon.svg             # 插件图标
+docs/DETAIL.md       # 插件详情页
 ```
+
+## 已知限制
+
+- 草稿存在浏览器本地，换浏览器或换机器不会同步
+- 预览 iframe 与 DSH 同源，因此不使用 sandbox 隔离
