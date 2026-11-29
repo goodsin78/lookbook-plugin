@@ -5,335 +5,1659 @@ window.__ModuleLoader__.load({
     const h = React.createElement;
     const { useEffect, useMemo, useRef, useState } = React;
 
+    /* ------------------------------------------------------------------ */
+    /* 文案字典                                                            */
+    /* ------------------------------------------------------------------ */
     const dictionaries = {
       zh: {
-        launcher: '图册制作', title: '标题', subtitle: '引言 / 副标题', eyebrow: '眉标', closing: '结束页文案',
-        import: '导入图片', addMore: '继续添加', caption: '图注', note: '说明文字', alt: '替代文本',
-        moveUp: '上移', moveDown: '下移', remove: '移除', empty: '导入图片，开始制作图册。',
-        template: '导出模板', templateBook: '翻阅式图册', templateGallery: '滚动画廊',
-        font: '字体风格', fontSize: '标题字号', tracking: '标题字距', weight: '标题字重',
-        captionSize: '说明字号', captionTracking: '说明字距', background: '纸张颜色', text: '文字颜色',
-        layout: '画廊版式', layoutEditorial: '编辑排版', layoutMasonry: '瀑布流',
-        preview: '实时预览', export: '导出 ZIP', exporting: '正在导出…', exported: '已下载 lookbook.zip，解压后上传到 Cloudflare Pages。',
-        noPhotos: '请先导入至少一张图片。', help: '图片仅在本机浏览器处理。', siteTitle: '我的图册',
-        start: '开始翻阅', prev: '上一页', next: '下一页', cover: '封面', contents: '目录', end: '结束', look: 'LOOK'
+        launcher: '图册制作',
+        subtitle: '拖入图片，立即生成可翻阅的产品图册',
+        drop: '把图片拖到这里，或点击选择',
+        dropActive: '松开即可导入',
+        coverTip: '封面使用第 1 张图并满版裁切；如构图不合适，可在下方调整图片顺序。',
+        order: '图片顺序',
+        selected: '当前图片',
+        lookName: '名称',
+        lookNote: '描述',
+        specs: '款式信息',
+        detail: '详情介绍',
+        detailHint: '最多 50 字，只显示在「查看详情」弹窗里',
+        detailBtn: '查看详情',
+        addSpec: '添加一项',
+        specKey: '项目',
+        specValue: '内容',
+        removeLook: '移除',
+        styleTitle: '外观',
+        fontTitle: '标题字体',
+        fontBody: '正文字体',
+        titleSize: '标题字号',
+        titleTracking: '标题字距',
+        ink: '文字颜色',
+        paper: '纸张颜色',
+        accent: '强调色',
+        copy: '文案',
+        bookletTitle: '图册标题',
+        bookletSub: '副标题',
+        eyebrow: '眉标',
+        tocTitle: '目录标题',
+        tocDesc: '目录说明',
+        closingTitle: '结束页标题',
+        closingDesc: '结束页说明',
+        contact: '联系方式（每行一条）',
+        brand: '顶栏文字',
+        preview: '预览',
+        openBrowser: '在浏览器中打开',
+        export: '导出 ZIP',
+        exporting: '正在导出…',
+        exported: '已下载 lookbook.zip：解压后上传到 Cloudflare Pages。',
+        needPhotos: '请先拖入至少一张图片。',
+        popupBlocked: '浏览器拦截了新窗口，请允许弹窗后重试，或直接导出 ZIP。',
+        hint: '预览里的文字可以直接点击修改。',
+        look: 'LOOK',
+        cover: '封面',
+        toc: '目录',
+        end: '结束页'
       },
       en: {
-        launcher: 'Lookbook studio', title: 'Title', subtitle: 'Intro / subtitle', eyebrow: 'Eyebrow', closing: 'Closing copy',
-        import: 'Import images', addMore: 'Add more', caption: 'Caption', note: 'Description', alt: 'Alt text',
-        moveUp: 'Move up', moveDown: 'Move down', remove: 'Remove', empty: 'Import images to start your lookbook.',
-        template: 'Export template', templateBook: 'Flip-through book', templateGallery: 'Scrolling gallery',
-        font: 'Font style', fontSize: 'Title size', tracking: 'Title tracking', weight: 'Title weight',
-        captionSize: 'Caption size', captionTracking: 'Caption tracking', background: 'Paper color', text: 'Text color',
-        layout: 'Gallery layout', layoutEditorial: 'Editorial', layoutMasonry: 'Masonry',
-        preview: 'Live preview', export: 'Export ZIP', exporting: 'Exporting…', exported: 'lookbook.zip downloaded. Extract and upload to Cloudflare Pages.',
-        noPhotos: 'Import at least one image first.', help: 'Images stay in your local browser.', siteTitle: 'My lookbook',
-        start: 'Start', prev: 'Previous', next: 'Next', cover: 'Cover', contents: 'Contents', end: 'End', look: 'LOOK'
+        launcher: 'Lookbook studio',
+        subtitle: 'Drop images in to build a flip-through product lookbook',
+        drop: 'Drop images here, or click to choose',
+        dropActive: 'Release to import',
+        coverTip: 'The cover uses image 1 and crops it to fill. Reorder the images below if the crop cuts the subject.',
+        order: 'Image order',
+        selected: 'Selected image',
+        lookName: 'Name',
+        lookNote: 'Description',
+        specs: 'Product specs',
+        detail: 'Details',
+        detailHint: 'Up to 50 characters, shown inside the detail dialog only',
+        detailBtn: 'View details',
+        addSpec: 'Add row',
+        specKey: 'Label',
+        specValue: 'Value',
+        removeLook: 'Remove',
+        styleTitle: 'Appearance',
+        fontTitle: 'Title font',
+        fontBody: 'Body font',
+        titleSize: 'Title size',
+        titleTracking: 'Title tracking',
+        ink: 'Text color',
+        paper: 'Paper color',
+        accent: 'Accent color',
+        copy: 'Copy',
+        bookletTitle: 'Booklet title',
+        bookletSub: 'Subtitle',
+        eyebrow: 'Eyebrow',
+        tocTitle: 'Contents title',
+        tocDesc: 'Contents note',
+        closingTitle: 'Closing title',
+        closingDesc: 'Closing note',
+        contact: 'Contact lines',
+        brand: 'Top bar text',
+        preview: 'Preview',
+        openBrowser: 'Open in browser',
+        export: 'Export ZIP',
+        exporting: 'Exporting…',
+        exported: 'lookbook.zip downloaded. Extract and upload to Cloudflare Pages.',
+        needPhotos: 'Drop at least one image first.',
+        popupBlocked: 'The browser blocked the new window. Allow pop-ups and retry, or export the ZIP instead.',
+        hint: 'Click any text in the preview to edit it.',
+        look: 'LOOK',
+        cover: 'Cover',
+        toc: 'Contents',
+        end: 'End'
       }
     };
 
-    function esc(value) { return String(value == null ? '' : value).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c])); }
-    function safeName(index, ext) { return `look-${String(index + 1).padStart(2, '0')}${ext}`; }
-    function fontStack(key) {
-      if (key === 'mono') return 'ui-monospace, Consolas, monospace';
-      if (key === 'sans') return '"Noto Sans SC", "Microsoft YaHei", Arial, sans-serif';
-      return 'Georgia, "Songti SC", "Noto Serif SC", serif';
+    /* ------------------------------------------------------------------ */
+    /* 工具                                                                */
+    /* ------------------------------------------------------------------ */
+    const pad2 = n => String(n).padStart(2, '0');
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
     }
 
-    const galleryCss = [
-      `:root{--paper:${'${PAPER}'};--ink:${'${INK}'};--font:${'${FONT}'};--title-size:${'${TS}'}px;--title-weight:${'${TW}'};--title-track:${'${TT}'}em;--cap-size:${'${CS}'}px;--cap-track:${'${CT}'}em}`,
-      '*{box-sizing:border-box}',
-      'body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font)}',
-      'main{width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,96px)}',
-      'header{max-width:820px;margin:0 auto clamp(32px,7vw,100px);text-align:center}',
-      '.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:700}',
-      'header h1{font-size:clamp(42px,var(--title-size),120px);font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:.98;margin:12px 0 22px}',
-      'header p{font-size:clamp(15px,2vw,20px);line-height:1.65;opacity:.72;margin:0}',
-      '.masonry{columns:3 280px;column-gap:18px}',
-      '.card{break-inside:avoid;margin:0 0 18px}',
-      '.card img{display:block;width:100%;height:auto}',
-      'figcaption{font-size:var(--cap-size);letter-spacing:var(--cap-track);line-height:1.5;padding:10px 2px 0;opacity:.8}',
-      'figcaption small{display:block;margin-top:5px;opacity:.75;line-height:1.6}',
-      '.editorial{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,2vw,28px)}',
-      '.editorial .card{grid-column:span 6;margin:0}',
-      '.editorial .card:nth-child(3n){grid-column:3/span 8}',
-      '.editorial .card:nth-child(4n){grid-column:span 5}',
-      '@media(max-width:680px){main{padding:28px 18px}.masonry{columns:1}.editorial{grid-template-columns:1fr;gap:22px}.editorial .card,.editorial .card:nth-child(3n),.editorial .card:nth-child(4n){grid-column:auto}}'
-    ];
-
-    function buildGallerySite(c, photos, files, lang) {
-      const cls = c.layout === 'editorial' ? 'editorial' : 'masonry';
-      const vars = galleryCss[0]
-        .replace('${PAPER}', c.background).replace('${INK}', c.text).replace('${FONT}', fontStack(c.font))
-        .replace('${TS}', c.fontSize).replace('${TW}', c.weight).replace('${TT}', c.tracking)
-        .replace('${CS}', c.captionSize).replace('${CT}', c.captionTracking);
-      const cards = photos.map((p, i) => (
-        `<figure class="card"><img src="assets/${files[i]}" alt="${esc(p.alt || p.caption || p.name)}" loading="lazy">` +
-        `<figcaption>${esc(p.caption)}<small>${esc(p.note)}</small></figcaption></figure>`
-      )).join('');
-      const css = vars + galleryCss.slice(1).join('');
-      return `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8">` +
-        `<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title>` +
-        `<style>${css}</style></head><body><main><header><div class="eyebrow">${esc(c.eyebrow)}</div>` +
-        `<h1>${esc(c.title)}</h1><p>${esc(c.subtitle)}</p></header><section class="${cls}">${cards}</section></main></body></html>`;
+    // 多行文本：先转义，再把换行变成 <br>
+    function escLines(value) {
+      return esc(value).split('\n').map(line => line).join('<br>');
     }
 
-    const bookCss = [
-      `:root{--paper:${'${PAPER}'};--ink:${'${INK}'};--font:${'${FONT}'};--title-size:${'${TS}'}px;--title-weight:${'${TW}'};--title-track:${'${TT}'}em;--cap-size:${'${CS}'}px;--cap-track:${'${CT}'}em}`,
-      '*{box-sizing:border-box}', 'html,body{height:100%;margin:0}',
-      'body{background:var(--paper);color:var(--ink);font-family:var(--font);overflow:hidden}',
-      '.book{position:relative;height:100vh;height:100dvh;overflow:hidden}',
-      '.page{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);background:var(--paper);visibility:hidden;opacity:0;transition:opacity .38s ease,visibility 0s linear .38s}',
-      '.page.active{visibility:visible;opacity:1;transition-delay:0s;z-index:2}',
-      '.cover{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}',
-      '.cover-visual{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:clamp(18px,3vw,54px)}',
-      '.cover-visual img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}',
-      '.cover-content{align-self:center;padding:clamp(28px,5vw,76px);max-width:780px}',
-      '.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:700}',
-      '.cover h1{font-size:clamp(42px,var(--title-size),118px);font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:.96;margin:16px 0}',
-      '.cover p{font-size:15px;line-height:1.8;max-width:380px}',
-      'button{font:inherit;cursor:pointer}',
-      '.start{margin-top:22px;border:1px solid currentColor;background:transparent;color:inherit;padding:12px 18px;border-radius:999px;font-size:13px}',
-      '.toc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}',
-      '.toc-intro{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center}',
-      '.toc-intro h2{font-size:clamp(32px,5vw,60px);font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:1.02;margin:14px 0}',
-      '.toc-intro p{font-size:var(--cap-size);line-height:1.8;opacity:.7}',
-      '.toc-grid{padding:clamp(18px,3vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:center}',
-      '.toc-item{border:0;padding:0;background:rgba(0,0,0,.08);aspect-ratio:3/4;overflow:hidden;position:relative}',
-      '.toc-item img{width:100%;height:100%;object-fit:contain}',
-      '.toc-item span{position:absolute;left:8px;bottom:7px;color:#fff;font-size:10px;text-shadow:0 1px 8px #000}',
-      '.visual{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--paper);padding:clamp(10px,2.4vw,34px)}',
-      '.visual img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}',
-      '.copy{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center}',
-      '.number{font-size:11px;letter-spacing:.2em;font-weight:700}',
-      '.copy h2{font-size:clamp(28px,4vw,54px);font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:1.08;margin:12px 0;overflow-wrap:anywhere}',
-      '.copy p{font-size:var(--cap-size);letter-spacing:var(--cap-track);line-height:1.9;opacity:.72;max-width:320px;overflow-wrap:anywhere}',
-      '.end{display:flex;align-items:center;justify-content:center;text-align:center;padding:32px}',
-      '.end h2{font-size:clamp(38px,6vw,76px);font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:1.02}',
-      '.topbar{position:absolute;z-index:20;inset:0 0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 19px}',
-      '.brand{font:700 10px/1 Arial,sans-serif;letter-spacing:.19em}',
+    function safeName(index, fileName) {
+      const match = String(fileName || '').match(/\.[^.]+$/);
+      let ext = match ? match[0].toLowerCase() : '.jpg';
+      if (!/^\.(jpe?g|png|webp|gif|bmp|avif)$/.test(ext)) ext = '.jpg';
+      return `look-${pad2(index + 1)}${ext}`;
+    }
+
+    const FONT_STACKS = {
+      serif: 'Georgia,"Songti SC","Noto Serif SC",serif',
+      sans: '"Noto Sans SC","Microsoft YaHei",Arial,sans-serif',
+      mono: 'ui-monospace,Consolas,monospace'
+    };
+
+    const fontStack = key => FONT_STACKS[key] || FONT_STACKS.serif;
+
+    const SPEC_LABELS_ZH = ['款号', '色彩', '面料', '版型', '设计要点'];
+
+    function blankSpecs(labels) {
+      return labels.map(label => [label, '']);
+    }
+
+    const DEFAULT_CONFIG = {
+      title: '新品图册',
+      subtitle: '一份可分享、可翻阅的产品图册。',
+      eyebrow: 'Product Lookbook',
+      tocTitle: '本季选辑',
+      tocDesc: '点击缩略图直接前往相应 Look。',
+      tocStat: '',
+      closingTitle: '让照片\n继续说话',
+      closingDesc: '此处替换为品牌介绍、订货方式或门店信息。',
+      contact: '品牌名称 / BRAND NAME\n微信：待补充　电话：待补充　网站：待补充',
+      brand: 'Lookbook',
+      hint: '左右滑动或点击箭头翻页',
+      fontTitle: 'serif',
+      fontBody: 'sans',
+      titleSize: 94,
+      titleTracking: 0.04,
+      ink: '#281d17',
+      paper: '#f3eee5',
+      accent: '#a95f35'
+    };
+
+    /* ------------------------------------------------------------------ */
+    /* 成品样式（复刻 cloudflare-pages-upload 样张）                        */
+    /* ------------------------------------------------------------------ */
+    const siteCss = [
+      ':root{--ink:#281d17;--paper:#f3eee5;--accent:#a95f35;',
+      '--paper-deep:#e7ddd0;--paper-deep:color-mix(in srgb,var(--paper) 86%,var(--ink));',
+      '--muted:#75675d;--muted:color-mix(in srgb,var(--ink) 62%,var(--paper));',
+      '--line:rgba(40,29,23,.16);--line:color-mix(in srgb,var(--ink) 16%,transparent);',
+      '--shadow:0 25px 70px rgba(63,42,28,.20);--shadow:0 25px 70px color-mix(in srgb,var(--ink) 20%,transparent);',
+      '--backdrop:#cbbdad;--backdrop:color-mix(in srgb,var(--paper) 58%,#6b5a49);',
+      '--font-title:Georgia,"Songti SC","Noto Serif SC",serif;',
+      '--font-body:"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;',
+      '--title-size:94px;--title-track:.04em}',
+      '*{box-sizing:border-box}html,body{height:100%;margin:0}',
+      'body{background:var(--backdrop);color:var(--ink);font-family:var(--font-body);overflow:hidden}',
+      'button{font:inherit;color:inherit;cursor:pointer}',
+      '.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(10px,2vw,28px)}',
+      '.book-shell{position:relative;width:min(100%,1320px);min-width:0;height:min(94vh,830px);min-height:530px;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;background:var(--paper);isolation:isolate}',
+      '.grain{position:absolute;inset:0;opacity:.28;pointer-events:none;z-index:8;background-image:radial-gradient(rgba(55,37,25,.18) .55px,transparent .7px);background-size:5px 5px;mix-blend-mode:multiply}',
+      '.page{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);visibility:hidden;opacity:0;transform:translateX(20px);transition:opacity .32s ease,transform .46s cubic-bezier(.2,.7,.2,1),visibility 0s linear .46s;z-index:1}',
+      '.page.active{visibility:visible;opacity:1;transform:none;transition-delay:0s;z-index:2}',
+      '.page.leaving{visibility:visible;opacity:0;transform:translateX(-36px);z-index:3;transition-delay:0s}',
+      '.page::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(45,30,20,.2) 10%,rgba(45,30,20,.08) 90%,transparent);box-shadow:7px 0 17px rgba(50,29,15,.07);z-index:3}',
+      '.cover{display:flex;align-items:flex-end;padding:clamp(28px,5vw,76px);color:#f9f4ed;',
+      'background-image:linear-gradient(90deg,rgba(35,24,18,.7),rgba(35,24,18,.12) 65%),var(--cover-image);',
+      'background-position:center,center 35%;background-size:cover,cover;background-repeat:no-repeat}',
+      '.cover::after{display:none}',
+      '.cover-content{max-width:600px;text-shadow:0 1px 18px rgba(0,0,0,.22)}',
+      '.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}',
+      '.cover h1{font-family:var(--font-title);font-size:clamp(44px,7vw,var(--title-size));line-height:.95;font-weight:400;letter-spacing:var(--title-track);margin:16px 0}',
+      '.cover p{font-size:15px;letter-spacing:.08em;line-height:1.8;max-width:330px}',
+      '.start{margin-top:22px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:white;padding:12px 18px;border-radius:999px;font-size:13px;letter-spacing:.06em;backdrop-filter:blur(3px)}',
+      '.start:hover{background:white;color:var(--ink)}',
+      '.toc-page{grid-template-columns:.8fr 1.2fr}',
+      '.toc-intro{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:space-between}',
+      '.toc-intro h2,.end-copy h2{font-family:var(--font-title);font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1;margin:14px 0}',
+      '.toc-stat{margin-top:18px;font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700}',
+      '.toc-intro p{font-size:14px;line-height:1.8;color:var(--muted);max-width:240px}',
+      '.toc-grid{padding:clamp(18px,3vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:center}',
+      '.toc-item{border:0;padding:0;display:block;background:var(--paper-deep);aspect-ratio:3/4;overflow:hidden;position:relative;text-align:left}',
+      '.toc-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}',
+      '.toc-item span{position:absolute;left:8px;bottom:7px;color:white;font-size:10px;letter-spacing:.08em;text-shadow:0 1px 8px #000}',
+      '.toc-item:hover img{transform:scale(1.05)}',
+      '.look-page .visual{background:var(--paper-deep);min-width:0;position:relative;overflow:hidden}',
+      '.look-page .visual img{width:100%;height:100%;object-fit:cover;object-position:center}',
+      '.look-page .copy{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;position:relative}',
+      '.number{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}',
+      '.copy h2{font-family:var(--font-title);font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.08;margin:12px 0}',
+      '.copy .note{font-size:13px;line-height:1.8;color:var(--muted);max-width:245px}',
+      '.quick{list-style:none;margin:clamp(20px,3.2vw,46px) 0 0;padding:0;max-width:300px;max-height:min(48vh,340px);overflow-y:auto}',
+      '.quick li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--line);font-size:11px;letter-spacing:.06em;color:var(--muted)}',
+      '.quick li b{font-weight:500;color:var(--ink);text-align:right;word-break:break-word}',
+      '.details{align-self:flex-start;margin-top:clamp(22px,3.4vw,44px);border:1px solid var(--ink);border-radius:999px;background:transparent;padding:11px 17px;font-size:12px;letter-spacing:.04em;transition:.2s}',
+      '.details:hover{background:var(--ink);color:var(--paper)}',
+      '.visual .image-button{position:absolute;inset:0;border:0;background:transparent}',
+      '.visual .image-button:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}',
+      '.end-page{background:linear-gradient(135deg,#35231b,#714833);background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 88%,#000),color-mix(in srgb,var(--ink) 46%,var(--accent)));color:#fff3e4}',
+      '.end-page::after{display:none}',
+      '.end-copy{padding:clamp(32px,6vw,90px);grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}',
+      '.end-copy p{max-width:400px;line-height:1.9;font-size:14px;color:#ead8c5}',
+      '.contact{border-top:1px solid rgba(255,255,255,.4);margin-top:25px;padding-top:18px;font-size:12px;line-height:2;letter-spacing:.06em;white-space:pre-line}',
+      '.topbar{position:absolute;z-index:20;inset:0 0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;color:var(--ink);pointer-events:none}',
+      '.topbar>*{pointer-events:auto}',
+      '.brand{font:700 10px/1 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}',
       '.nav{display:flex;gap:7px}',
-      '.icon{border:1px solid currentColor;border-radius:50%;background:rgba(255,255,255,.5);width:34px;height:34px;font-size:18px}',
-      '.icon:disabled{opacity:.3}',
-      '.footer{position:absolute;z-index:10;inset:auto 0 0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:10px;letter-spacing:.12em;opacity:.7}',
-      '.progress{height:1px;background:currentColor;width:90px;opacity:.3}',
-      '.progress i{display:block;height:100%;width:0;background:currentColor;transition:width .4s}',
-      '@media(max-width:760px){.page{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.cover{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.toc{grid-template-rows:32% 68%}.toc-intro{padding:62px 24px 8px}.toc-intro p{display:none}.toc-grid{padding:8px 20px 56px;gap:7px}.visual{padding:12px 16px}.copy{padding:20px 24px 62px}.copy p{max-width:none}}'
-    ];
+      '.icon{border:1px solid currentColor;border-radius:50%;background:rgba(243,238,229,.72);backdrop-filter:blur(6px);width:34px;height:34px;display:grid;place-items:center;font-size:18px;line-height:1}',
+      '.icon:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}',
+      '.icon:disabled{opacity:.32;cursor:not-allowed}',
+      '.icon:disabled:hover{background:rgba(243,238,229,.72);border-color:currentColor;color:inherit}',
+      '.footer{position:absolute;z-index:10;inset:auto 0 0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:10px;letter-spacing:.12em;color:var(--muted);pointer-events:none}',
+      '.progress{height:1px;background:var(--line);width:90px;position:relative}',
+      '.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}',
+      '.hint{position:absolute;z-index:12;left:50%;bottom:78px;transform:translate(-50%,5px);background:rgba(40,29,23,.78);color:white;padding:8px 11px;border-radius:4px;font-size:11px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}',
+      '.hint.show{opacity:1;transform:translate(-50%,0)}',
+      '.modal[hidden]{display:none}',
+      '.modal{position:fixed;inset:0;z-index:50;background:rgba(25,16,11,.63);display:grid;place-items:center;padding:20px;backdrop-filter:blur(7px)}',
+      '.dialog{width:min(100%,710px);max-height:min(760px,90vh);overflow:auto;background:var(--paper);box-shadow:0 30px 90px rgba(0,0,0,.42);position:relative;padding:clamp(28px,5vw,60px)}',
+      '.close{position:absolute;right:14px;top:14px;border:0;background:transparent;font-size:29px;line-height:1;width:40px;height:40px}',
+      '.dialog .number{display:block;margin-bottom:18px}',
+      '.dialog h3{font:400 clamp(32px,5vw,58px)/1.05 var(--font-title);margin:0 0 20px}',
+      '.dialog .disclaimer{font-size:12px;line-height:1.65;color:#8a5240;color:color-mix(in srgb,var(--accent) 78%,var(--ink));border-left:2px solid var(--accent);padding-left:12px;margin-bottom:26px}',
+      '.dialog .detail-text{margin:0 0 26px;font-size:14px;line-height:1.9;color:var(--muted);white-space:pre-line}',
+      '[hidden]{display:none!important}',
+      '.modal-open{overflow:hidden}',
+      '@media(max-width:720px){.app{padding:0}.book-shell{width:100vw;max-width:100vw;height:100%;min-height:0;border-radius:0}',
+      '.cover{background-image:linear-gradient(0deg,rgba(28,18,13,.86),rgba(28,18,13,.12) 66%),var(--cover-image);background-position:center,center;background-size:auto,cover}',
+      '.page{grid-template-columns:minmax(0,1fr);grid-template-rows:57% 43%}.page::after{display:none}',
+      '.cover{grid-template-rows:1fr}',
+      '.toc-page{grid-template-rows:27% 73%}.toc-intro{padding:62px 25px 8px}.toc-intro p{display:none}',
+      '.toc-grid{padding:8px 20px 56px;gap:7px;grid-template-columns:repeat(4,1fr);align-content:center}',
+      '.toc-item span{font-size:9px;left:5px;bottom:4px}',
+      '.look-page .copy{padding:22px 25px 67px}.copy h2{font-size:33px;margin:8px 0}.copy .note{font-size:12px;line-height:1.55}',
+      '.quick{margin-top:14px;max-width:none}.quick li{padding:7px 0;font-size:10px}',
+      '.details{padding:9px 14px;margin-top:16px}.end-page{display:block}.end-copy{height:100%;padding:60px 28px}',
+      '.topbar{height:54px}.footer{height:50px}.hint{bottom:72px}.dialog{padding:38px 26px 28px}}',
+      '@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}',
+      '[data-edit]{outline:none;border-radius:3px;transition:box-shadow .15s ease}',
+      '[data-edit]:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}',
+      '[data-edit]:focus{box-shadow:0 0 0 2px var(--accent)}',
+      '.lb-editing [data-edit]{cursor:text}'
+    ].join('');
 
-    function buildBookSite(c, photos, files, lang, labels) {
-      const total = photos.length + 3;
-      const pad = n => String(n).padStart(2, '0');
-      const vars = bookCss[0]
-        .replace('${PAPER}', c.background).replace('${INK}', c.text).replace('${FONT}', fontStack(c.font))
-        .replace('${TS}', c.fontSize).replace('${TW}', c.weight).replace('${TT}', c.tracking)
-        .replace('${CS}', c.captionSize).replace('${CT}', c.captionTracking);
-      const css = vars + bookCss.slice(1).join('');
-      const toc = photos.map((p, i) => (
-        `<button class="toc-item" type="button" data-index="${i + 2}">` +
-        `<img src="assets/${files[i]}" alt="${esc(p.alt || p.caption || p.name)}" loading="lazy"><span>${pad(i + 1)}</span></button>`
-      )).join('');
-      const looks = photos.map((p, i) => (
-        `<article class="page look"><section class="visual"><img src="assets/${files[i]}" alt="${esc(p.alt || p.caption || p.name)}" loading="lazy"></section>` +
-        `<section class="copy"><div class="number">${labels.look} ${pad(i + 1)}</div><h2>${esc(p.caption)}</h2><p>${esc(p.note)}</p></section></article>`
-      )).join('');
-      const names = [labels.cover, labels.contents].concat(photos.map((_, i) => `${labels.look} ${pad(i + 1)}`), [labels.end]);
-      const nav = `<script>(function(){var pages=[].slice.call(document.querySelectorAll('.page')),cur=0,names=${JSON.stringify(names)};` +
-        `function render(){pages.forEach(function(p,i){p.classList.toggle('active',i===cur)});` +
-        `document.getElementById('pageLabel').textContent=names[cur];` +
-        `document.getElementById('pageCount').textContent=String(cur+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');` +
-        `document.getElementById('progressBar').style.width=(cur/(pages.length-1)*100)+'%';` +
-        `document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pages.length-1}` +
-        `function go(n){if(n<0||n>=pages.length)return;cur=n;render()}` +
-        `document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};` +
-        `document.querySelector('.start').onclick=function(){go(1)};` +
-        `document.querySelectorAll('.toc-item').forEach(function(b){b.onclick=function(){go(Number(b.dataset.index))}});` +
-        `document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}});` +
-        `var x=0,bk=document.querySelector('.book');bk.addEventListener('touchstart',function(e){x=e.changedTouches[0].clientX},{passive:true});` +
-        `bk.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>55)go(cur+(d<0?1:-1))},{passive:true});render()})();</script>`;
-      return `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8">` +
-        `<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(c.title)}</title>` +
-        `<style>${css}</style></head><body><main class="book">` +
-        `<section class="page cover active"><div class="cover-visual"><img src="assets/${esc(files[0])}" alt="${esc(photos[0].alt || photos[0].caption || photos[0].name)}"></div>` +
-        `<div class="cover-content"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.title)}</h1><p>${esc(c.subtitle)}</p>` +
-        `<button class="start" type="button">${esc(labels.start)} →</button></div></section>` +
-        `<section class="page toc"><div class="toc-intro"><div><div class="eyebrow">${esc(labels.contents)}</div>` +
-        `<h2>${esc(c.title)}</h2></div><p>${esc(c.subtitle)}</p></div><nav class="toc-grid" aria-label="${esc(labels.contents)}">${toc}</nav></section>` +
-        looks +
-        `<section class="page end"><div><div class="eyebrow">${esc(c.eyebrow)}</div><h2>${esc(c.closing)}</h2><p>${esc(c.subtitle)}</p></div></section>` +
-        `<div class="topbar"><div class="brand">${esc(c.eyebrow)}</div>` +
-        `<nav class="nav"><button class="icon" id="prev" type="button" aria-label="${esc(labels.prev)}">‹</button>` +
-        `<button class="icon" id="next" type="button" aria-label="${esc(labels.next)}">›</button></nav></div>` +
-        `<div class="footer"><span id="pageLabel">${esc(labels.cover)}</span><span class="progress" aria-hidden="true"><i id="progressBar"></i></span>` +
-        `<span id="pageCount">01 / ${pad(total)}</span></div></main>${nav}</body></html>`;
+    /* ------------------------------------------------------------------ */
+    /* 成品运行时（翻页 / 目录 / 详情弹窗 / 预览内编辑 / 增量更新）          */
+    /* ------------------------------------------------------------------ */
+    function siteRuntime(config) {
+      var pages = [].slice.call(document.querySelectorAll('.page'));
+      var current = Math.min(Math.max(config.initialPage | 0, 0), pages.length - 1);
+      var locked = false;
+      var touchStart = 0;
+      var lastFocus = null;
+      var label = document.getElementById('pageLabel');
+      var count = document.getElementById('pageCount');
+      var bar = document.getElementById('progressBar');
+      var modal = document.getElementById('modal');
+      var editable = !!config.editable;
+
+      function pageName(n) {
+        if (n === 0) return config.labelCover;
+        if (n === 1) return config.labelToc;
+        if (n === pages.length - 1) return config.labelEnd;
+        return config.labelLook + ' ' + String(n - 1).padStart(2, '0');
+      }
+      function isDark(n) { return n === 0 || n === pages.length - 1; }
+
+      function render() {
+        pages.forEach(function (p, i) { p.classList.toggle('active', i === current); });
+        var top = document.querySelector('.topbar');
+        var foot = document.querySelector('.footer');
+        if (top) top.style.color = isDark(current) ? 'white' : '';
+        if (foot) foot.style.color = isDark(current) ? 'rgba(255,255,255,.86)' : '';
+        if (label) label.textContent = pageName(current);
+        if (count) count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(pages.length).padStart(2, '0');
+        if (bar) bar.style.width = (current / Math.max(pages.length - 1, 1) * 100) + '%';
+        var prev = document.getElementById('prev');
+        var next = document.getElementById('next');
+        if (prev) prev.disabled = current === 0;
+        if (next) next.disabled = current === pages.length - 1;
+        var hint = document.getElementById('hint');
+        if (hint) hint.classList.remove('show');
+        if (config.reportPage) send({ type: 'lb-page', index: current });
+      }
+
+      function goTo(next) {
+        if (locked || next < 0 || next >= pages.length || next === current) return;
+        locked = true;
+        var old = pages[current];
+        old.classList.add('leaving');
+        current = next;
+        pages[current].classList.add('active');
+        render();
+        setTimeout(function () { old.classList.remove('leaving', 'active'); locked = false; }, 470);
+      }
+
+      function nameOf(index) {
+        var el = document.querySelector('[data-look="' + index + '"] [data-edit$=":name"]');
+        return el ? el.textContent.trim() : '';
+      }
+
+      function openDetails(index) {
+        if (!modal) return;
+        var pageEl = document.querySelector('[data-look="' + index + '"]');
+        var detail = pageEl ? (pageEl.getAttribute('data-detail') || '') : '';
+        if (!detail.trim()) return; // 没有详情就不打开
+        lastFocus = document.activeElement;
+        var number = document.getElementById('detailNumber');
+        var title = document.getElementById('detailTitle');
+        var detailEl = document.getElementById('detailText');
+        if (number) number.textContent = config.labelLook + ' ' + String(index + 1).padStart(2, '0');
+        if (title) title.textContent = nameOf(index);
+        if (detailEl) {
+          detailEl.textContent = detail;
+          detailEl.hidden = detail.trim().length === 0;
+        }
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        var closeBtn = document.getElementById('close');
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeDetails() {
+        if (!modal) return;
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>'"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c];
+        });
+      }
+      function send(message) {
+        try { if (window.parent !== window) window.parent.postMessage(message, '*'); } catch (e) {}
+      }
+
+      /* ---- 预览内直接编辑 ---- */
+      function readText(el) {
+        var out = '';
+        (function walk(node) {
+          for (var i = 0; i < node.childNodes.length; i++) {
+            var child = node.childNodes[i];
+            if (child.nodeType === 3) {
+              out += child.nodeValue;
+            } else if (child.nodeType === 1) {
+              if (child.tagName === 'BR') out += '\n';
+              else if (/^(DIV|P)$/.test(child.tagName)) {
+                if (out && out.slice(-1) !== '\n') out += '\n';
+                walk(child);
+              } else walk(child);
+            }
+          }
+        })(el);
+        return out.replace(/\u00a0/g, ' ').replace(/\n+$/, '');
+      }
+
+      var lastEditEl = null;
+      var lastEditAt = 0;
+
+      function bindEditable() {
+        if (!editable) return;
+        document.body.classList.add('lb-editing');
+        var nodes = document.querySelectorAll('[data-edit]');
+        for (var i = 0; i < nodes.length; i++) {
+          (function (el) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+            el.addEventListener('paste', function (event) {
+              event.preventDefault();
+              var text = (event.clipboardData || window.clipboardData).getData('text/plain');
+              document.execCommand('insertText', false, text);
+            });
+            el.addEventListener('input', function () {
+              lastEditEl = el;
+              lastEditAt = Date.now();
+              // 立即回写：切走面板时不会丢掉最后几个字符
+              send({ type: 'lb-edit', path: el.getAttribute('data-edit'), value: readText(el) });
+            });
+            el.addEventListener('focus', function () {
+              lastEditEl = el;
+              lastEditAt = Date.now();
+              send({ type: 'lb-focus', path: el.getAttribute('data-edit') });
+            });
+            el.addEventListener('blur', function () {
+              setTimeout(function () {
+                if (lastEditEl === el && document.activeElement !== el) lastEditEl = null;
+              }, 400);
+            });
+          })(nodes[i]);
+        }
+      }
+
+      /* ---- 父窗口增量更新 ---- */
+      window.__lbApply = function (next) {
+        var c = next.config;
+        var root = document.documentElement;
+        root.style.setProperty('--ink', c.ink);
+        root.style.setProperty('--paper', c.paper);
+        root.style.setProperty('--accent', c.accent);
+        root.style.setProperty('--font-title', c.fontTitleStack);
+        root.style.setProperty('--font-body', c.fontBodyStack);
+        root.style.setProperty('--title-size', c.titleSize + 'px');
+        root.style.setProperty('--title-track', c.titleTracking + 'em');
+
+        var cover = document.querySelector('.cover');
+        if (cover && next.coverSrc) cover.style.setProperty('--cover-image', "url('" + next.coverSrc + "')");
+
+        setText('[data-edit="cover:eyebrow"]', c.eyebrow);
+        setText('[data-edit="cover:title"]', c.title);
+        setText('[data-edit="cover:subtitle"]', c.subtitle);
+        setText('[data-edit="toc:title"]', c.tocTitle);
+        setText('[data-edit="toc:desc"]', c.tocDesc);
+        setText('[data-edit="toc:stat"]', c.tocStat || (next.photos.length + ' LOOKS'));
+        setText('[data-edit="end:title"]', c.closingTitle);
+        setText('[data-edit="end:desc"]', c.closingDesc);
+        setText('[data-edit="end:contact"]', c.contact);
+        setText('[data-edit="brand"]', c.brand);
+        setText('[data-edit="hint"]', c.hint);
+
+        next.photos.forEach(function (photo, index) {
+          var look = document.querySelector('[data-look="' + index + '"]');
+          if (!look) return;
+          look.setAttribute('data-specs', JSON.stringify(photo.specs || []));
+          look.setAttribute('data-detail', photo.detail || '');
+          var hasDetail = String(photo.detail || '').trim().length > 0;
+          var detailBtn = look.querySelector('.details');
+          if (detailBtn) detailBtn.hidden = !hasDetail;
+          var imageBtn = look.querySelector('.image-button');
+          if (imageBtn) imageBtn.hidden = !hasDetail;
+          setText('[data-look="' + index + '"] [data-edit$=":name"]', photo.caption);
+          setText('[data-look="' + index + '"] [data-edit$=":note"]', photo.note);
+          var img = look.querySelector('.visual img');
+          if (img && photo.src && img.getAttribute('src') !== photo.src) img.setAttribute('src', photo.src);
+          var quick = look.querySelector('.quick');
+          if (quick) quick.innerHTML = renderQuick(photo.specs || []);
+        });
+      };
+
+      // 供宿主面板跳转到指定页（页码：0 封面，1 目录，2..n 各 Look，n+1 结束）
+      window.__lbGoto = function (index) {
+        var target = Number(index);
+        if (!isFinite(target)) return;
+        goTo(target);
+      };
+
+      function setText(selector, value) {
+        var el = document.querySelector(selector);
+        if (!el) return;
+        if (document.activeElement === el) return; // 正在编辑的节点不覆盖，避免丢光标
+        if (lastEditEl === el && Date.now() - lastEditAt < 1200) return;
+        var text = String(value == null ? '' : value);
+        var usesBr = el.querySelector('br') !== null;
+        if (usesBr || text.indexOf('\n') !== -1) el.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+        else el.textContent = text;
+      }
+      function renderQuick(specs) {
+        return specs.map(function (pair) {
+          var value = String(pair[1] || '').trim();
+          if (!value) return '';
+          return '<li><span>' + escapeHtml(pair[0]) + '</span><b>' + escapeHtml(value) + '</b></li>';
+        }).join('');
+      }
+
+      /* ---- 事件 ---- */
+      var prev = document.getElementById('prev');
+      var next = document.getElementById('next');
+      if (prev) prev.addEventListener('click', function () { goTo(current - 1); });
+      if (next) next.addEventListener('click', function () { goTo(current + 1); });
+      var start = document.querySelector('.start');
+      if (start) start.addEventListener('click', function () { goTo(1); });
+
+      var tocGrid = document.getElementById('tocGrid');
+      if (tocGrid) {
+        tocGrid.addEventListener('click', function (event) {
+          var btn = event.target.closest && event.target.closest('.toc-item');
+          if (btn) goTo(Number(btn.getAttribute('data-index')) + 2);
+        });
+      }
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest && event.target.closest('.details-trigger');
+        if (trigger) {
+          var page = trigger.closest('.look-page');
+          if (page) openDetails(Number(page.getAttribute('data-look')));
+        }
+      });
+      var closeBtn = document.getElementById('close');
+      if (closeBtn) closeBtn.addEventListener('click', closeDetails);
+      if (modal) modal.addEventListener('click', function (event) { if (event.target === modal) closeDetails(); });
+
+      document.addEventListener('keydown', function (event) {
+        if (modal && !modal.hidden) { if (event.key === 'Escape') closeDetails(); return; }
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        var editing = document.activeElement && document.activeElement.isContentEditable;
+        if (editing) return;
+        if (event.key === 'ArrowLeft') goTo(current - 1);
+        if (event.key === 'ArrowRight' || event.key === ' ') { event.preventDefault(); goTo(current + 1); }
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      });
+
+      var shell = document.querySelector('.book-shell');
+      if (shell) {
+        shell.addEventListener('touchstart', function (event) { touchStart = event.changedTouches[0].clientX; }, { passive: true });
+        shell.addEventListener('touchend', function (event) {
+          var dx = event.changedTouches[0].clientX - touchStart;
+          if (Math.abs(dx) > 55 && (!modal || modal.hidden)) goTo(current + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+
+      /* ---- 拖到预览里也能导入 ---- */
+      if (config.acceptDrop) {
+        document.addEventListener('dragover', function (event) {
+          event.preventDefault();
+          if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+        });
+        document.addEventListener('drop', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          var files = event.dataTransfer && event.dataTransfer.files;
+          if (files && files.length) send({ type: 'lb-drop', files: Array.prototype.slice.call(files) });
+        });
+      }
+
+      setTimeout(function () {
+        if (current === 0) {
+          var hint = document.getElementById('hint');
+          if (hint) hint.classList.add('show');
+          setTimeout(function () { if (hint) hint.classList.remove('show'); }, 3400);
+        }
+      }, 700);
+
+      bindEditable();
+      render();
     }
 
-    const crcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-    function crc32(bytes) { let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+    /* ------------------------------------------------------------------ */
+    /* 成品 HTML 生成                                                      */
+    /* ------------------------------------------------------------------ */
+    function renderQuickHtml(specs) {
+      return (specs || []).map(pair => {
+        const value = String(pair[1] || '').trim();
+        if (!value) return '';
+        return `<li><span>${esc(pair[0])}</span><b>${esc(value)}</b></li>`;
+      }).join('');
+    }
+
+    function buildHtml(state, options) {
+      const c = state.config;
+      const photos = state.photos;
+      const opts = options || {};
+      const editable = !!opts.editable;
+      const assetPrefix = opts.assetPrefix || '';
+      const srcOf = photo => photo.src || (assetPrefix + photo.fileName);
+
+      const coverSrc = photos.length ? srcOf(photos[0]) : '';
+
+      const toc = photos.map((photo, index) => (
+        `<button class="toc-item" data-index="${index}" type="button">` +
+        `<img src="${esc(srcOf(photo))}" alt="${esc(photo.caption)}" loading="lazy">` +
+        `<span>${pad2(index + 1)}</span></button>`
+      )).join('');
+
+      const looks = photos.map((photo, index) => {
+        const specs = JSON.stringify(photo.specs || []);
+        const detail = String(photo.detail || '');
+        const hasDetail = detail.trim().length > 0;
+        const hide = hasDetail ? '' : ' hidden';
+        return `<article class="page look-page" data-look="${index}" data-specs="${esc(specs)}" data-detail="${esc(detail)}">` +
+          `<section class="visual">` +
+          `<img src="${esc(srcOf(photo))}" alt="${esc(photo.caption)}" loading="lazy">` +
+          `<button class="image-button details-trigger" type="button" aria-label="${esc(opts.detailLabel || '查看详情')}"${hide}></button>` +
+          `</section>` +
+          `<section class="copy"><div>` +
+          `<div class="number">LOOK ${pad2(index + 1)}</div>` +
+          `<h2 data-edit="look:${index}:name">${esc(photo.caption)}</h2>` +
+          `<p class="note" data-edit="look:${index}:note">${esc(photo.note)}</p>` +
+          `<ul class="quick">${renderQuickHtml(photo.specs)}</ul>` +
+          `</div>` +
+          `<button class="details details-trigger" type="button"${hide}>${esc(opts.detailLabel || '查看详情')}　→</button>` +
+          `</section></article>`;
+      }).join('');
+
+      const labels = {
+        cover: c.labelCover || '封面',
+        toc: c.labelToc || '目录',
+        end: c.labelEnd || '结束页',
+        look: c.labelLook || 'LOOK'
+      };
+
+      const runtimeConfig = {
+        editable,
+        acceptDrop: !!opts.acceptDrop,
+        initialPage: opts.initialPage || 0,
+        reportPage: !!opts.reportPage,
+        labelCover: labels.cover,
+        labelToc: labels.toc,
+        labelEnd: labels.end,
+        labelLook: labels.look
+      };
+
+      const total = photos.length + 3;
+
+      return '<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' +
+        '<meta name="color-scheme" content="light">\n' +
+        `<title>${esc(c.title)}</title>\n<style>\n${siteCss}\n` +
+        `:root{--ink:${esc(c.ink)};--paper:${esc(c.paper)};--accent:${esc(c.accent)};` +
+        `--font-title:${esc(fontStack(c.fontTitle))};--font-body:${esc(fontStack(c.fontBody))};` +
+        `--title-size:${Number(c.titleSize) || 94}px;--title-track:${esc(c.titleTracking)}em}\n` +
+        `.cover{--cover-image:url('${esc(coverSrc)}')}\n` +
+        `</style>\n</head>\n<body>\n` +
+        `<main class="app"><section class="book-shell" aria-label="${esc(c.title)}">\n` +
+        `<div class="page cover active" data-type="cover"><div class="cover-content">` +
+        `<div class="eyebrow" data-edit="cover:eyebrow">${esc(c.eyebrow)}</div>` +
+        `<h1 data-edit="cover:title">${escLines(c.title)}</h1>` +
+        `<p data-edit="cover:subtitle">${escLines(c.subtitle)}</p>` +
+        `<button class="start" type="button">开始翻阅 →</button></div></div>\n` +
+        `<div class="page toc-page" data-type="toc"><section class="toc-intro"><div>` +
+        `<div class="eyebrow">Contents</div>` +
+        `<h2 data-edit="toc:title">${escLines(c.tocTitle)}</h2>` +
+        `<div class="toc-stat" data-edit="toc:stat">${esc(c.tocStat || (photos.length + ' LOOKS'))}</div>` +
+        `</div><p data-edit="toc:desc">${escLines(c.tocDesc)}</p></section>` +
+        `<section class="toc-grid" id="tocGrid" aria-label="目录">${toc}</section></div>\n` +
+        `<div id="lookPages">${looks}</div>\n` +
+        `<div class="page end-page" data-type="end"><section class="end-copy">` +
+        `<div class="eyebrow">Thank you</div>` +
+        `<h2 data-edit="end:title">${escLines(c.closingTitle)}</h2>` +
+        `<p data-edit="end:desc">${escLines(c.closingDesc)}</p>` +
+        `<div class="contact" data-edit="end:contact">${escLines(c.contact)}</div>` +
+        `</section></div>\n` +
+        `<div class="grain"></div>\n` +
+        `<div class="topbar"><div class="brand" data-edit="brand">${esc(c.brand)}</div>` +
+        `<nav class="nav" aria-label="翻页控制">` +
+        `<button class="icon" id="prev" aria-label="上一页">‹</button>` +
+        `<button class="icon" id="next" aria-label="下一页">›</button></nav></div>\n` +
+        `<div class="footer"><span id="pageLabel">${esc(labels.cover)}</span>` +
+        `<span class="progress" aria-hidden="true"><i id="progressBar"></i></span>` +
+        `<span id="pageCount">01 / ${pad2(total)}</span></div>` +
+        `<div class="hint" id="hint" data-edit="hint">${esc(c.hint)}</div>\n` +
+        `</section></main>\n` +
+        `<div class="modal" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">` +
+        `<button class="close" id="close" aria-label="关闭详情">×</button>` +
+        `<span class="number" id="detailNumber"></span>` +
+        `<h3 id="detailTitle"></h3>` +
+        `<p class="detail-text" id="detailText" hidden></p></section></div>\n` +
+        `<script>(${siteRuntime.toString()})(${JSON.stringify(runtimeConfig)});</script>\n` +
+        `</body></html>`;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* ZIP                                                                 */
+    /* ------------------------------------------------------------------ */
+    const crcTable = (() => {
+      const table = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        table[n] = c >>> 0;
+      }
+      return table;
+    })();
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
     function makeZip(entries) {
-      const enc = new TextEncoder(); const local = []; const central = []; let offset = 0;
+      const enc = new TextEncoder();
+      const local = [];
+      const central = [];
+      let offset = 0;
       entries.forEach(entry => {
-        const name = enc.encode(entry.name); const data = entry.data; const crc = crc32(data);
-        const lh = new Uint8Array(30 + name.length); const lv = new DataView(lh.buffer);
+        const name = enc.encode(entry.name);
+        const data = entry.data;
+        const crc = crc32(data);
+        const lh = new Uint8Array(30 + name.length);
+        const lv = new DataView(lh.buffer);
         lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
         lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
-        lv.setUint16(26, name.length, true); lh.set(name, 30); local.push(lh, data);
-        const cd = new Uint8Array(46 + name.length); const cv = new DataView(cd.buffer);
+        lv.setUint16(26, name.length, true);
+        lh.set(name, 30);
+        local.push(lh, data);
+        const cd = new Uint8Array(46 + name.length);
+        const cv = new DataView(cd.buffer);
         cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
         cv.setUint16(8, 0x0800, true); cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true);
         cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true);
-        cd.set(name, 46); central.push(cd); offset += lh.length + data.length;
+        cd.set(name, 46);
+        central.push(cd);
+        offset += lh.length + data.length;
       });
-      const centralSize = central.reduce((s, p) => s + p.length, 0);
-      const end = new Uint8Array(22); const ev = new DataView(end.buffer);
-      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+      const centralSize = central.reduce((sum, part) => sum + part.length, 0);
+      const end = new Uint8Array(22);
+      const ev = new DataView(end.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
       return new Blob(local.concat(central, [end]), { type: 'application/zip' });
     }
 
+    /* ------------------------------------------------------------------ */
+    /* 本地草稿（IndexedDB）                                                */
+    /* ------------------------------------------------------------------ */
+    const DRAFT_DB = 'dsh-lookbook-studio';
+    const DRAFT_VERSION = 2;
+    let draftDbPromise = null;
+
+    function openDraftDb() {
+      if (draftDbPromise) return draftDbPromise;
+      draftDbPromise = new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const request = indexedDB.open(DRAFT_DB, DRAFT_VERSION);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          const upgrade = request.transaction;
+          if (!db.objectStoreNames.contains('images')) db.createObjectStore('images', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('state')) db.createObjectStore('state', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('projects')) {
+            const projects = db.createObjectStore('projects', { keyPath: 'id' });
+            // v1 的单草稿迁移成第一本图册，避免升级后丢内容
+            if (db.objectStoreNames.contains('state')) {
+              const stateStore = upgrade.objectStore('state');
+              const previous = stateStore.get('current');
+              previous.onsuccess = () => {
+                const old = previous.result;
+                if (!old || !Array.isArray(old.order) || !old.order.length) return;
+                const id = 'project-migrated';
+                projects.put({
+                  id,
+                  name: (old.config && old.config.title) || '我的图册',
+                  order: old.order,
+                  meta: old.meta || [],
+                  config: old.config || {},
+                  createdAt: old.savedAt || Date.now(),
+                  updatedAt: old.savedAt || Date.now()
+                });
+                stateStore.put({ id: 'current', projectId: id });
+              };
+            }
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('draft db open failed'));
+      });
+      return draftDbPromise;
+    }
+
+    function idb(storeName, mode, operation) {
+      return openDraftDb().then(db => new Promise((resolve, reject) => {
+        const transaction = db.transaction(storeName, mode);
+        const store = transaction.objectStore(storeName);
+        let request;
+        try {
+          request = operation(store);
+        } catch (error) {
+          reject(error);
+          return;
+        }
+        transaction.oncomplete = () => resolve(request ? request.result : undefined);
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+      }));
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 侧栏图标                                                            */
+    /* ------------------------------------------------------------------ */
     function PanelIcon(props) {
-      const s = (props && props.size) || 18;
-      return h('svg', { width: s, height: s, viewBox: '0 0 36 36', fill: 'none', 'aria-hidden': true },
+      const size = (props && props.size) || 18;
+      return h('svg', { width: size, height: size, viewBox: '0 0 36 36', fill: 'none', 'aria-hidden': true },
         h('rect', { x: 7, y: 6, width: 22, height: 24, rx: 2.5, fill: '#4E6A89' }),
         h('rect', { x: 9.5, y: 8.5, width: 17, height: 19, rx: 1, fill: '#DDE7F0' }),
         h('path', { d: 'M13 22.5 16.2 17l1.9 2.3 1.5-1.9L23 22.5h-10Z', fill: '#3F5568' }),
         h('circle', { cx: 20.4, cy: 14, r: 1.6, fill: '#F4C77A' }));
     }
 
+    /* ------------------------------------------------------------------ */
+    /* 主面板                                                              */
+    /* ------------------------------------------------------------------ */
     function StudioPanel({ t, getLang }) {
       const [photos, setPhotos] = useState([]);
-      const photosRef = useRef(photos); photosRef.current = photos;
-      const [selected, setSelected] = useState('');
+      const [config, setConfig] = useState(() => ({ ...DEFAULT_CONFIG }));
+      const [selectedId, setSelectedId] = useState('');
       const [status, setStatus] = useState('');
+      const [dragging, setDragging] = useState(false);
+      const [structureVersion, setStructureVersion] = useState(0);
+      const [frameReady, setFrameReady] = useState(false);
       const [exporting, setExporting] = useState(false);
-      const fileInputRef = useRef(null);
-      const [c, setC] = useState({ title: t('siteTitle'), subtitle: '', eyebrow: 'LOOKBOOK / 2026', closing: '让照片继续说话', font: 'serif', fontSize: 78, weight: 400, tracking: '0.02', captionSize: 13, captionTracking: '0.04', background: '#F3EEE5', text: '#281D17', template: 'book', layout: 'editorial' });
-      const set = (k, v) => setC(cur => ({ ...cur, [k]: v }));
-      useEffect(() => () => photosRef.current.forEach(p => URL.revokeObjectURL(p.url)), []);
-      const cur = photos.find(p => p.id === selected) || photos[0] || null;
-      const labels = useMemo(() => ((getLang && String(getLang()).indexOf('zh') === 0) ? { start: '开始翻阅', prev: '上一页', next: '下一页', cover: '封面', contents: '目录', end: '结束', look: 'LOOK' } : { start: 'Start', prev: 'Previous', next: 'Next', cover: 'Cover', contents: 'Contents', end: 'End', look: 'LOOK' }), [getLang]);
+      const [restoring, setRestoring] = useState(true);
+      const [restored, setRestored] = useState(false);
+      const [savedAt, setSavedAt] = useState('');
+      const [projects, setProjects] = useState([]);
+      const [projectId, setProjectId] = useState('');
+      const [deleteArm, setDeleteArm] = useState('');
 
-      const addFiles = event => {
-        const list = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
-        const added = list.map((f, i) => ({ id: `${Date.now()}-${i}`, file: f, name: f.name, url: URL.createObjectURL(f), caption: '', note: '', alt: '' }));
-        setPhotos(prev => prev.concat(added));
-        if (added.length && !selected) setSelected(added[0].id);
-        event.target.value = '';
+      const iframeRef = useRef(null);
+      const fileInputRef = useRef(null);
+      const photosRef = useRef(photos);
+      const configRef = useRef(config);
+      const currentPageRef = useRef(0);
+      const dragIndexRef = useRef(-1);
+      const pendingPageRef = useRef(null);
+      const persistedRef = useRef(new Set());
+      const saveTimerRef = useRef(null);
+      photosRef.current = photos;
+      configRef.current = config;
+
+      const specLabels = useMemo(
+        () => (String(getLang() || 'zh').indexOf('zh') === 0 ? SPEC_LABELS_ZH : ['Style no.', 'Colour', 'Fabric', 'Fit', 'Details']),
+        [getLang]
+      );
+
+      const specLabelsRef = useRef(specLabels);
+      specLabelsRef.current = specLabels;
+
+      const selected = photos.find(p => p.id === selectedId) || photos[0] || null;
+
+      /* ---- 图册项目 ---- */
+      const projectIdRef = useRef('');
+      const createdAtRef = useRef(0);
+
+      const sortProjects = list => list.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const formatTime = ts => {
+        if (!ts) return '';
+        const date = new Date(ts);
+        const pad = n => String(n).padStart(2, '0');
+        return `${date.getMonth() + 1}/${date.getDate()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
       };
-      const upd = (id, k, v) => setPhotos(prev => prev.map(p => p.id === id ? { ...p, [k]: v } : p));
-      const remove = id => setPhotos(prev => { const f = prev.find(p => p.id === id); if (f) URL.revokeObjectURL(f.url); return prev.filter(p => p.id !== id); });
-      const move = (id, d) => setPhotos(prev => { const i = prev.findIndex(p => p.id === id); const n = i + d; if (i < 0 || n < 0 || n >= prev.length) return prev; const cp = prev.slice(); [cp[i], cp[n]] = [cp[n], cp[i]]; return cp; });
+
+      const loadProject = async id => {
+        const project = await idb('projects', 'readonly', store => store.get(id));
+        if (!project) return false;
+        const meta = new Map((project.meta || []).map(item => [item.id, item]));
+        const loaded = [];
+        for (const photoId of project.order || []) {
+          const record = await idb('images', 'readonly', store => store.get(photoId));
+          if (!record || !record.blob) continue;
+          const fields = meta.get(photoId) || {};
+          const fileName = record.fileName || 'image.jpg';
+          const file = new File([record.blob], fileName, { type: record.blob.type || 'image/jpeg' });
+          loaded.push({
+            id: record.id,
+            file,
+            url: URL.createObjectURL(file),
+            fileName,
+            caption: fields.caption || '',
+            note: fields.note || '',
+            alt: fields.alt || '',
+            detail: fields.detail || '',
+            specs: Array.isArray(fields.specs) ? fields.specs : blankSpecs(specLabelsRef.current)
+          });
+        }
+        projectIdRef.current = id;
+        createdAtRef.current = project.createdAt || Date.now();
+        persistedRef.current = new Set(loaded.map(item => item.id));
+        setProjectId(id);
+        setPhotos(loaded);
+        setSelectedId(loaded.length ? loaded[0].id : '');
+        setConfig({ ...DEFAULT_CONFIG, ...(project.config || {}) });
+        currentPageRef.current = 0;
+        setStructureVersion(v => v + 1);
+        return true;
+      };
+
+      const persistDraft = async () => {
+        try {
+          let id = projectIdRef.current;
+          if (!id) {
+            id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            projectIdRef.current = id;
+            createdAtRef.current = Date.now();
+            if (mountedRef.current) setProjectId(id);
+          }
+          const known = persistedRef.current;
+          const currentIds = new Set(photosRef.current.map(item => item.id));
+
+          for (const photo of photosRef.current) {
+            if (known.has(photo.id)) continue;
+            await idb('images', 'readwrite', store => store.put({ id: photo.id, blob: photo.file, fileName: photo.fileName }));
+            known.add(photo.id);
+          }
+          for (const removed of Array.from(known)) {
+            if (currentIds.has(removed)) continue;
+            await idb('images', 'readwrite', store => store.delete(removed));
+            known.delete(removed);
+          }
+
+          const now = Date.now();
+          const record = {
+            id,
+            name: configRef.current.title || '未命名图册',
+            order: photosRef.current.map(item => item.id),
+            meta: photosRef.current.map(item => ({
+              id: item.id,
+              caption: item.caption,
+              note: item.note,
+              alt: item.alt,
+              detail: item.detail || '',
+              specs: item.specs
+            })),
+            config: configRef.current,
+            createdAt: createdAtRef.current || now,
+            updatedAt: now
+          };
+          await idb('projects', 'readwrite', store => store.put(record));
+          await idb('state', 'readwrite', store => store.put({ id: 'current', projectId: id }));
+
+          if (mountedRef.current) {
+            setProjects(prev => sortProjects(
+              prev.some(item => item.id === id)
+                ? prev.map(item => (item.id === id ? record : item))
+                : prev.concat([record])
+            ));
+            setSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+          }
+        } catch (error) {
+          /* 保存失败不打断编辑 */
+        }
+      };
+
+      const mountedRef = useRef(true);
+      useEffect(() => () => { mountedRef.current = false; }, []);
+
+      /* ---- 打开面板时恢复上一次的图册 ---- */
+      useEffect(() => {
+        let cancelled = false;
+        (async () => {
+          try {
+            const list = sortProjects(await idb('projects', 'readonly', store => store.getAll()));
+            const state = await idb('state', 'readonly', store => store.get('current'));
+            if (cancelled) return;
+            const wanted = state && state.projectId;
+            const target = list.find(item => item.id === wanted) || list[0];
+            if (target) {
+              await loadProject(target.id);
+              if (!cancelled) setProjects(sortProjects(list));
+            } else {
+              const id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+              const now = Date.now();
+              const project = { id, name: '新建图册', order: [], meta: [], config: { ...DEFAULT_CONFIG }, createdAt: now, updatedAt: now };
+              await idb('projects', 'readwrite', store => store.put(project));
+              await idb('state', 'readwrite', store => store.put({ id: 'current', projectId: id }));
+              projectIdRef.current = id;
+              createdAtRef.current = now;
+              if (!cancelled) {
+                setProjectId(id);
+                setProjects([project]);
+              }
+            }
+          } catch (error) {
+            /* 无历史或 IndexedDB 不可用：从空白开始 */
+          } finally {
+            if (!cancelled) {
+              setRestoring(false);
+              setRestored(true);
+            }
+          }
+        })();
+        return () => { cancelled = true; };
+      }, []);
+
+      useEffect(() => {
+        if (!restored) return undefined;
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = setTimeout(() => { persistDraft(); }, 300);
+        return () => clearTimeout(saveTimerRef.current);
+      }, [photos, config, restored]);
+
+      useEffect(() => {
+        if (!restored) return undefined;
+        const onLeave = () => { persistDraft(); };
+        window.addEventListener('beforeunload', onLeave);
+        return () => window.removeEventListener('beforeunload', onLeave);
+      }, [restored]);
+
+      // 面板被切走（卸载）时立刻落盘，避免最后几秒的编辑丢失
+      const restoredRef = useRef(false);
+      restoredRef.current = restored;
+      useEffect(() => () => {
+        clearTimeout(saveTimerRef.current);
+        if (restoredRef.current) persistDraft();
+      }, []);
+
+      /* ---- 新建 / 切换 / 删除图册 ---- */
+      const createEmptyProject = async () => {
+        const id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const now = Date.now();
+        const project = {
+          id,
+          name: '新建图册',
+          order: [],
+          meta: [],
+          config: { ...DEFAULT_CONFIG, title: '新建图册' },
+          createdAt: now,
+          updatedAt: now
+        };
+        await idb('projects', 'readwrite', store => store.put(project));
+        await idb('state', 'readwrite', store => store.put({ id: 'current', projectId: id }));
+        projectIdRef.current = id;
+        createdAtRef.current = now;
+        persistedRef.current = new Set();
+        currentPageRef.current = 0;
+        setProjectId(id);
+        setPhotos([]);
+        setSelectedId('');
+        setConfig({ ...DEFAULT_CONFIG, title: '新建图册' });
+        setStructureVersion(v => v + 1);
+        setProjects(prev => sortProjects([project].concat(prev.filter(item => item.id !== id))));
+        setSavedAt('');
+        return id;
+      };
+
+      const newProject = async () => {
+        await persistDraft();
+        revokeAll();
+        await createEmptyProject();
+        setStatus('已新建图册');
+      };
+
+      const switchProject = async id => {
+        if (!id || id === projectIdRef.current) return;
+        await persistDraft();
+        revokeAll();
+        const ok = await loadProject(id);
+        if (ok) {
+          await idb('state', 'readwrite', store => store.put({ id: 'current', projectId: id }));
+          setStatus('');
+        }
+      };
+
+      const removeProject = async id => {
+        const target = projects.find(item => item.id === id);
+        if (!target) return;
+        for (const photoId of target.order || []) {
+          try { await idb('images', 'readwrite', store => store.delete(photoId)); } catch (error) {}
+        }
+        await idb('projects', 'readwrite', store => store.delete(id));
+        const rest = sortProjects(projects.filter(item => item.id !== id));
+        setProjects(rest);
+        setDeleteArm('');
+        if (id !== projectIdRef.current) {
+          setStatus('已删除图册');
+          return;
+        }
+        revokeAll();
+        if (rest.length) {
+          await loadProject(rest[0].id);
+          await idb('state', 'readwrite', store => store.put({ id: 'current', projectId: rest[0].id }));
+        } else {
+          await createEmptyProject();
+        }
+        setStatus('已删除图册');
+      };
+
+      /* ---- 图片导入 ---- */
+      const addFiles = fileList => {
+        const files = Array.from(fileList || []).filter(f => f && f.type && f.type.indexOf('image/') === 0);
+        if (!files.length) return;
+        const added = files.map((file, index) => {
+          const base = file.name.replace(/\.[^.]+$/, '');
+          return {
+            id: `${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`,
+            file,
+            url: URL.createObjectURL(file),
+            fileName: file.name,
+            caption: base,
+            note: '',
+            alt: base,
+            detail: '',
+            specs: blankSpecs(specLabels)
+          };
+        });
+        setPhotos(prev => prev.concat(added));
+        if (!selectedId && added.length) setSelectedId(added[0].id);
+        setStructureVersion(v => v + 1);
+        setStatus('');
+      };
+
+      const revokeAll = () => {
+        photosRef.current.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+      };
+      useEffect(() => () => revokeAll(), []);
+
+      const removePhoto = id => {
+        const target = photosRef.current.find(p => p.id === id);
+        if (target) { try { URL.revokeObjectURL(target.url); } catch (e) {} }
+        const next = photosRef.current.filter(p => p.id !== id);
+        setPhotos(next);
+        if (!next.length) setSelectedId('');
+        else if (!next.some(p => p.id === selectedId)) setSelectedId(next[0].id);
+        setStructureVersion(v => v + 1);
+      };
+
+      const movePhoto = (from, to) => {
+        if (from === to || from < 0 || to < 0) return;
+        setPhotos(prev => {
+          if (from >= prev.length || to >= prev.length) return prev;
+          const next = prev.slice();
+          const [moved] = next.splice(from, 1);
+          next.splice(to, 0, moved);
+          return next;
+        });
+        setStructureVersion(v => v + 1);
+      };
+
+      const updatePhoto = (id, patch) => {
+        setPhotos(prev => prev.map(p => (p.id === id ? { ...p, ...patch } : p)));
+      };
+
+      const updateSpec = (id, index, key, value) => {
+        setPhotos(prev => prev.map(p => {
+          if (p.id !== id) return p;
+          const specs = (p.specs || []).map((pair, i) => (i === index ? [key === 'label' ? value : pair[0], key === 'value' ? value : pair[1]] : pair));
+          return { ...p, specs };
+        }));
+      };
+      const addSpec = id => {
+        setPhotos(prev => prev.map(p => (p.id === id ? { ...p, specs: (p.specs || []).concat([['', '']]) } : p)));
+      };
+      const removeSpec = (id, index) => {
+        setPhotos(prev => prev.map(p => (p.id === id ? { ...p, specs: (p.specs || []).filter((_, i) => i !== index) } : p)));
+      };
+
+      /* ---- 预览 ---- */
+      const previewState = () => ({
+        config: configRef.current,
+        photos: photosRef.current.map(p => ({ ...p, src: p.url }))
+      });
+
+      const patchPayload = () => ({
+        config: {
+          ...configRef.current,
+          fontTitleStack: fontStack(configRef.current.fontTitle),
+          fontBodyStack: fontStack(configRef.current.fontBody)
+        },
+        photos: photosRef.current.map(p => ({ caption: p.caption, note: p.note, detail: p.detail || '', specs: p.specs, src: p.url })),
+        coverSrc: photosRef.current[0] ? photosRef.current[0].url : ''
+      });
+
+      // 让预览跳到某一页（左栏点图时用）
+      const gotoPage = page => {
+        currentPageRef.current = page;
+        const frame = iframeRef.current;
+        const win = frame && frame.contentWindow;
+        if (win && win.__lbGoto) {
+          win.__lbGoto(page);
+          pendingPageRef.current = null;
+        } else {
+          pendingPageRef.current = page;
+        }
+      };
+
+      // 结构变化：重建 iframe，保留当前页
+      useEffect(() => {
+        if (restoring) return;
+        const frame = iframeRef.current;
+        if (!frame) return;
+        if (frame.getAttribute('data-built') === 'v' + structureVersion) return;
+        frame.setAttribute('data-built', 'v' + structureVersion);
+        setFrameReady(false);
+        frame.srcdoc = buildHtml(
+          { config: configRef.current, photos: photosRef.current.map(p => ({ ...p, src: p.url })) },
+          { editable: true, acceptDrop: true, assetPrefix: '', reportPage: true, initialPage: currentPageRef.current, detailLabel: t('detailBtn') }
+        );
+      }, [structureVersion, restoring]);
+
+      // 文本 / 样式变化：增量更新，不重建
+      useEffect(() => {
+        if (!frameReady) return;
+        const frame = iframeRef.current;
+        if (!frame || !frame.contentWindow || !frame.contentWindow.__lbApply) return;
+        try { frame.contentWindow.__lbApply(patchPayload()); } catch (e) {}
+      }, [photos, config, frameReady]);
+
+      // 预览内编辑回写
+      useEffect(() => {
+        const onMessage = event => {
+          const frame = iframeRef.current;
+          if (!frame || event.source !== frame.contentWindow) return;
+          const data = event.data;
+          if (!data || typeof data !== 'object') return;
+
+          if (data.type === 'lb-page' && typeof data.index === 'number') {
+            currentPageRef.current = data.index;
+            // 预览翻到某个 Look 时，左栏同步选中它
+            const photoIndex = data.index - 2;
+            const list = photosRef.current;
+            if (photoIndex >= 0 && photoIndex < list.length) {
+              setSelectedId(list[photoIndex].id);
+            }
+            return;
+          }
+          if (data.type === 'lb-drop' && Array.isArray(data.files)) {
+            addFiles(data.files);
+            return;
+          }
+          if (data.type !== 'lb-edit' || typeof data.path !== 'string') return;
+
+          const path = data.path;
+          const value = String(data.value == null ? '' : data.value);
+
+          if (path.indexOf('look:') === 0) {
+            const parts = path.split(':');
+            const index = Number(parts[1]);
+            const field = parts[2];
+            setPhotos(prev => prev.map((p, i) => {
+              if (i !== index) return p;
+              return field === 'name' ? { ...p, caption: value, alt: value } : { ...p, note: value };
+            }));
+            return;
+          }
+
+          const mapping = {
+            'cover:eyebrow': 'eyebrow',
+            'cover:title': 'title',
+            'cover:subtitle': 'subtitle',
+            'toc:title': 'tocTitle',
+            'toc:desc': 'tocDesc',
+            'toc:stat': 'tocStat',
+            'end:title': 'closingTitle',
+            'end:desc': 'closingDesc',
+            'end:contact': 'contact',
+            'brand': 'brand',
+            'hint': 'hint'
+          };
+          const key = mapping[path];
+          if (key) setConfig(prev => ({ ...prev, [key]: value }));
+        };
+        window.addEventListener('message', onMessage);
+        return () => window.removeEventListener('message', onMessage);
+      }, []);
+
+      const openInBrowser = () => {
+        if (!photos.length) { setStatus(t('needPhotos')); return; }
+        const html = buildHtml(
+          { config, photos: photos.map(p => ({ ...p, src: p.url })) },
+          { editable: false, detailLabel: t('detailBtn') }
+        );
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank');
+        if (!win) setStatus(t('popupBlocked'));
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      };
 
       const exportZip = async () => {
-        if (!photos.length) { setStatus(t('noPhotos')); return; }
+        if (!photos.length) { setStatus(t('needPhotos')); return; }
         if (exporting) return;
-        setExporting(true); setStatus(t('exporting'));
+        setExporting(true);
+        setStatus(t('exporting'));
         try {
-          const files = photos.map((p, i) => safeName(i, (p.name.match(/\.[^.]+$/) || ['.jpg'])[0].toLowerCase().replace(/[^.a-z0-9]/g, '') || '.jpg'));
-          const html = c.template === 'gallery' ? buildGallerySite(c, photos, files, getLang && getLang()) : buildBookSite(c, photos, files, getLang && getLang(), labels);
+          const names = photos.map((p, i) => safeName(i, p.fileName));
+          const exportPhotos = photos.map((p, i) => ({ ...p, src: 'assets/' + names[i] }));
+          const html = buildHtml({ config, photos: exportPhotos }, { editable: false, assetPrefix: 'assets/', detailLabel: t('detailBtn') });
           const entries = [{ name: 'index.html', data: new TextEncoder().encode(html) }];
-          for (let i = 0; i < photos.length; i++) entries.push({ name: `assets/${files[i]}`, data: new Uint8Array(await photos[i].file.arrayBuffer()) });
+          for (let i = 0; i < photos.length; i++) {
+            entries.push({ name: 'assets/' + names[i], data: new Uint8Array(await photos[i].file.arrayBuffer()) });
+          }
           const blob = makeZip(entries);
           const url = URL.createObjectURL(blob);
-          const a = document.createElement('a'); a.href = url; a.download = 'lookbook.zip'; document.body.appendChild(a); a.click(); a.remove();
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'lookbook.zip';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
           setStatus(t('exported'));
-        } catch (e) { setStatus(String(e && e.message || e)); }
-        finally { setExporting(false); }
+        } catch (error) {
+          setStatus(String((error && error.message) || error));
+        } finally {
+          setExporting(false);
+        }
       };
 
-      const previewStyle = useMemo(() => ({ backgroundColor: c.background, color: c.text, fontFamily: fontStack(c.font) }), [c.background, c.text, c.font]);
+      /* ---- 样式 ---- */
+      const field = (label, key, kind) => {
+        if (kind === 'color') {
+          return h('label', { className: 'lb-field' },
+            h('span', null, label),
+            h('input', {
+              type: 'color',
+              value: config[key],
+              onChange: e => setConfig(prev => ({ ...prev, [key]: e.target.value }))
+            }));
+        }
+        if (kind === 'text') {
+          return h('label', { className: 'lb-field' },
+            h('span', null, label),
+            h('input', {
+              value: config[key],
+              onChange: e => setConfig(prev => ({ ...prev, [key]: e.target.value }))
+            }));
+        }
+        if (kind === 'area') {
+          return h('label', { className: 'lb-field' },
+            h('span', null, label),
+            h('textarea', {
+              value: config[key],
+              rows: 3,
+              onChange: e => setConfig(prev => ({ ...prev, [key]: e.target.value }))
+            }));
+        }
+        if (kind === 'font') {
+          const options = [
+            ['serif', 'Serif'],
+            ['sans', 'Sans'],
+            ['mono', 'Mono']
+          ];
+          return h('label', { className: 'lb-field' },
+            h('span', null, label),
+            h('select', {
+              value: config[key],
+              onChange: e => setConfig(prev => ({ ...prev, [key]: e.target.value }))
+            }, options.map(([value, text]) => h('option', { key: value, value }, text))));
+        }
+        const isRange = kind === 'range';
+        return h('label', { className: 'lb-field' },
+          h('span', null, `${label}: ${config[key]}`),
+          h('input', {
+            type: isRange ? 'range' : 'number',
+            min: isRange ? (key === 'titleTracking' ? -0.02 : 48) : undefined,
+            max: isRange ? (key === 'titleTracking' ? 0.12 : 140) : undefined,
+            step: isRange ? 0.005 : undefined,
+            value: config[key],
+            onChange: e => setConfig(prev => ({ ...prev, [key]: Number(e.target.value) }))
+          }));
+      };
 
-      return h('div', { className: 'lb-root' },
+      return h('div', {
+        className: 'lb-root' + (dragging ? ' lb-dragging' : ''),
+        onDragOver: e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!dragging) setDragging(true);
+        },
+        onDragLeave: e => {
+          e.stopPropagation();
+          if (e.currentTarget === e.target) setDragging(false);
+        },
+        onDrop: e => {
+          e.preventDefault();
+          e.stopPropagation();
+          setDragging(false);
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+        }
+      },
         h('div', { className: 'lb-top' },
-          h('div', { className: 'lb-title' }, h('h1', null, t('launcher')), h('p', null, t('help'))),
-          h('button', { className: 'lb-btn-primary', disabled: exporting, onClick: exportZip }, exporting ? t('exporting') : t('export'))),
+          h('div', { className: 'lb-heading' },
+            h('h1', null, t('launcher')),
+            h('p', null, t('subtitle')),
+            h('div', { className: 'lb-projects' },
+              h('select', {
+                className: 'lb-project-select',
+                value: projectId,
+                onChange: e => switchProject(e.target.value),
+                title: '切换图册',
+                'aria-label': '切换图册'
+              }, projects.length
+                ? projects.map(item => h('option', { key: item.id, value: item.id }, `${item.name || '未命名图册'} · ${formatTime(item.updatedAt)}`))
+                : h('option', { value: '' }, '新建图册')),
+              h('button', {
+                className: 'lb-btn lb-btn-sm',
+                type: 'button',
+                onClick: newProject,
+                title: '新建一本图册'
+              }, '＋ 新建'),
+              h('button', {
+                className: 'lb-btn lb-btn-sm' + (deleteArm && deleteArm === projectId ? ' lb-danger' : ''),
+                type: 'button',
+                onClick: () => {
+                  if (deleteArm === projectId) { removeProject(projectId); return; }
+                  setDeleteArm(projectId);
+                  setTimeout(() => setDeleteArm(current => (current === projectId ? '' : current)), 3000);
+                },
+                title: '删除当前图册（再点一次确认）'
+              }, deleteArm === projectId ? '确认删除' : '删除'))),
+          h('div', { className: 'lb-actions' },
+            savedAt ? h('span', { className: 'lb-saved' }, `已自动保存 ${savedAt}`) : null,
+            h('button', { className: 'lb-btn', type: 'button', onClick: openInBrowser }, t('openBrowser')),
+            h('button', {
+              className: 'lb-btn lb-btn-primary',
+              type: 'button',
+              disabled: exporting,
+              onClick: exportZip
+            }, exporting ? t('exporting') : t('export')))),
+
         h('div', { className: 'lb-body' },
-          h('aside', { className: 'lb-side' },
-            h('button', { className: 'lb-btn-primary lb-import', onClick: () => fileInputRef.current && fileInputRef.current.click() }, `＋ ${t('import')}`),
-            h('input', { ref: fileInputRef, type: 'file', accept: 'image/*', multiple: true, style: { display: 'none' }, onChange: addFiles }),
-            h('div', { className: 'lb-strip' }, photos.length ? photos.map((p, i) => h('button', { key: p.id, className: `lb-thumb${cur && cur.id === p.id ? ' active' : ''}`, onClick: () => setSelected(p.id), title: p.name }, h('img', { src: p.url, alt: p.name }), h('span', null, String(i + 1).padStart(2, '0')))) : h('p', { className: 'lb-empty' }, t('empty'))),
-            h('div', { className: 'lb-fields' }, cur ? h(React.Fragment, null,
-              h('label', null, t('caption'), h('input', { value: cur.caption, onChange: e => upd(cur.id, 'caption', e.target.value) })),
-              h('label', null, t('note'), h('textarea', { value: cur.note, onChange: e => upd(cur.id, 'note', e.target.value) })),
-              h('label', null, t('alt'), h('input', { value: cur.alt, onChange: e => upd(cur.id, 'alt', e.target.value) })),
-              h('div', { className: 'lb-row' },
-                h('button', { className: 'lb-btn', disabled: photos[0] === cur, onClick: () => move(cur.id, -1) }, `↑ ${t('moveUp')}`),
-                h('button', { className: 'lb-btn', disabled: photos[photos.length - 1] === cur, onClick: () => move(cur.id, 1) }, `↓ ${t('moveDown')}`),
-                h('button', { className: 'lb-btn lb-danger', onClick: () => remove(cur.id) }, t('remove')))
-            ) : null)),
-          h('main', { className: 'lb-main' },
-            h('div', { className: 'lb-preview-head' }, h('h2', null, t('preview'))),
-            h('div', { className: 'lb-preview', style: previewStyle }, cur
-              ? h('img', { src: cur.url, alt: cur.alt || cur.name })
-              : h('div', { className: 'lb-preview-empty' }, t('empty')),
-              cur && cur.caption ? h('div', { className: 'lb-preview-caption' }, h('strong', null, cur.caption), cur.note ? h('span', null, cur.note) : null) : null)),
-          h('aside', { className: 'lb-settings' },
-            h('h3', null, t('template')),
-            h('select', { value: c.template, onChange: e => set('template', e.target.value) }, h('option', { value: 'book' }, t('templateBook')), h('option', { value: 'gallery' }, t('templateGallery'))),
-            h('label', null, t('title'), h('input', { value: c.title, onChange: e => set('title', e.target.value) })),
-            h('label', null, t('subtitle'), h('textarea', { value: c.subtitle, onChange: e => set('subtitle', e.target.value) })),
-            h('label', null, t('eyebrow'), h('input', { value: c.eyebrow, onChange: e => set('eyebrow', e.target.value) })),
-            c.template === 'book' ? h('label', null, t('closing'), h('input', { value: c.closing, onChange: e => set('closing', e.target.value) })) : h('label', null, t('layout'), h('select', { value: c.layout, onChange: e => set('layout', e.target.value) }, h('option', { value: 'editorial' }, t('layoutEditorial')), h('option', { value: 'masonry' }, t('layoutMasonry')))),
-            h('label', null, t('font'), h('select', { value: c.font, onChange: e => set('font', e.target.value) }, h('option', { value: 'serif' }, 'Serif'), h('option', { value: 'sans' }, 'Sans'), h('option', { value: 'mono' }, 'Mono'))),
-            thisRange(t('fontSize'), c.fontSize, 36, 120, v => set('fontSize', v)),
-            thisRange(t('tracking'), c.tracking, -0.08, 0.2, v => set('tracking', v)),
-            thisRange(t('weight'), c.weight, 300, 800, v => set('weight', v)),
-            thisRange(t('captionSize'), c.captionSize, 10, 20, v => set('captionSize', v)),
-            thisRange(t('captionTracking'), c.captionTracking, -0.02, 0.2, v => set('captionTracking', v)),
-            h('label', null, t('background'), h('input', { type: 'color', value: c.background, onChange: e => set('background', e.target.value) })),
-            h('label', null, t('text'), h('input', { type: 'color', value: c.text, onChange: e => set('text', e.target.value) }))),
-          status && h('div', { className: 'lb-status', role: 'status', 'aria-live': 'polite' }, status)));
+          /* 左栏 */
+          h('aside', { className: 'lb-pane lb-left' },
+            h('button', {
+              className: 'lb-drop',
+              type: 'button',
+              onClick: () => fileInputRef.current && fileInputRef.current.click()
+            },
+              h('strong', null, dragging ? t('dropActive') : t('drop')),
+              h('span', null, t('coverTip'))),
+            h('input', {
+              ref: fileInputRef,
+              type: 'file',
+              accept: 'image/*',
+              multiple: true,
+              style: { display: 'none' },
+              onChange: e => { addFiles(e.target.files); e.target.value = ''; }
+            }),
+
+            photos.length ? h('section', { className: 'lb-section' },
+              h('h2', null, `${t('order')} · ${photos.length}`),
+              h('div', { className: 'lb-thumbs' }, photos.map((photo, index) => h('div', {
+                key: photo.id,
+                className: 'lb-thumb' + (selected && selected.id === photo.id ? ' active' : ''),
+                draggable: true,
+                onDragStart: e => {
+                  dragIndexRef.current = index;
+                  try {
+                    e.dataTransfer.setData('text/plain', String(index));
+                    e.dataTransfer.effectAllowed = 'move';
+                  } catch (err) {}
+                },
+                onDragOver: e => e.preventDefault(),
+                onDrop: e => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const from = dragIndexRef.current;
+                  dragIndexRef.current = -1;
+                  if (from >= 0) movePhoto(from, index);
+                },
+                onClick: () => { setSelectedId(photo.id); gotoPage(index + 2); },
+                title: photo.caption
+              },
+                h('img', { src: photo.url, alt: photo.caption, draggable: false }),
+                h('span', { className: 'lb-thumb-index' }, pad2(index + 1)),
+                index === 0 ? h('span', { className: 'lb-thumb-cover' }, t('cover')) : null,
+                h('button', {
+                  className: 'lb-thumb-remove',
+                  type: 'button',
+                  title: t('removeLook'),
+                  onClick: e => { e.stopPropagation(); removePhoto(photo.id); }
+                }, '×')
+              )))) : null,
+
+            selected ? h('section', { className: 'lb-section' },
+              h('h2', null, t('selected')),
+              h('label', { className: 'lb-field' },
+                h('span', null, t('lookName')),
+                h('input', {
+                  value: selected.caption,
+                  onChange: e => updatePhoto(selected.id, { caption: e.target.value, alt: e.target.value })
+                })),
+              h('label', { className: 'lb-field' },
+                h('span', null, t('lookNote')),
+                h('textarea', {
+                  rows: 2,
+                  value: selected.note,
+                  onChange: e => updatePhoto(selected.id, { note: e.target.value })
+                })),
+              h('h3', { className: 'lb-subhead' }, t('specs')),
+              h('div', { className: 'lb-specs' }, (selected.specs || []).map((pair, index) => h('div', {
+                key: index,
+                className: 'lb-spec-row'
+              },
+                h('input', {
+                  className: 'lb-spec-key',
+                  value: pair[0],
+                  placeholder: t('specKey'),
+                  onChange: e => updateSpec(selected.id, index, 'label', e.target.value)
+                }),
+                h('input', {
+                  className: 'lb-spec-value',
+                  value: pair[1],
+                  placeholder: t('specValue'),
+                  onChange: e => updateSpec(selected.id, index, 'value', e.target.value)
+                }),
+                h('button', {
+                  className: 'lb-spec-remove',
+                  type: 'button',
+                  onClick: () => removeSpec(selected.id, index)
+                }, '×')
+              ))),
+              h('button', {
+                className: 'lb-btn lb-btn-ghost',
+                type: 'button',
+                onClick: () => addSpec(selected.id)
+              }, `＋ ${t('addSpec')}`),
+              h('label', { className: 'lb-field lb-detail-field' },
+                h('span', null, `${t('detail')}（${(selected.detail || '').length}/50）`),
+                h('textarea', {
+                  rows: 3,
+                  maxLength: 50,
+                  placeholder: t('detailHint'),
+                  value: selected.detail || '',
+                  onChange: e => updatePhoto(selected.id, { detail: e.target.value.slice(0, 50) })
+                }))
+            ) : null
+          ),
+
+          /* 中栏：真实预览 */
+          h('main', { className: 'lb-pane lb-center' },
+            h('div', { className: 'lb-preview-bar' },
+              h('span', { className: 'lb-preview-label' }, t('preview')),
+              h('span', { className: 'lb-preview-hint' }, t('hint'))),
+            h('div', { className: 'lb-frame-wrap' },
+              restoring
+                ? h('div', { className: 'lb-frame-empty' },
+                    h('strong', null, '正在恢复草稿…'),
+                    h('span', null, '上次的图片和文案会从这里继续。'))
+                : photos.length
+                  ? h('iframe', {
+                      ref: iframeRef,
+                      className: 'lb-frame',
+                      title: t('preview'),
+                      onLoad: () => {
+                        setFrameReady(true);
+                        const pending = pendingPageRef.current;
+                        if (pending != null) {
+                          pendingPageRef.current = null;
+                          const win = iframeRef.current && iframeRef.current.contentWindow;
+                          if (win && win.__lbGoto) win.__lbGoto(pending);
+                        }
+                      }
+                    })
+                  : h('div', { className: 'lb-frame-empty' },
+                      h('strong', null, t('drop')),
+                      h('span', null, t('coverTip'))))),
+
+          /* 右栏 */
+          h('aside', { className: 'lb-pane lb-right' },
+            h('section', { className: 'lb-section' },
+              h('h2', null, t('styleTitle')),
+              field(t('fontTitle'), 'fontTitle', 'font'),
+              field(t('fontBody'), 'fontBody', 'font'),
+              field(t('titleSize'), 'titleSize', 'range'),
+              field(t('titleTracking'), 'titleTracking', 'range'),
+              field(t('ink'), 'ink', 'color'),
+              field(t('paper'), 'paper', 'color'),
+              field(t('accent'), 'accent', 'color')),
+
+            h('section', { className: 'lb-section' },
+              h('h2', null, t('copy')),
+              field(t('bookletTitle'), 'title', 'text'),
+              field(t('bookletSub'), 'subtitle', 'area'),
+              field(t('eyebrow'), 'eyebrow', 'text'),
+              field(t('tocTitle'), 'tocTitle', 'text'),
+              field(t('tocDesc'), 'tocDesc', 'area'),
+              field(t('closingTitle'), 'closingTitle', 'area'),
+              field(t('closingDesc'), 'closingDesc', 'area'),
+              field(t('contact'), 'contact', 'area'),
+              field(t('brand'), 'brand', 'text')))
+        ),
+
+        status ? h('div', { className: 'lb-status', role: 'status', 'aria-live': 'polite' }, status) : null
+      );
     }
 
-    function thisRange(label, value, min, max, onChange) {
-      return h('label', null, `${label}: ${value}`, h('input', { type: 'range', min, max, step: 1, value, onChange: e => onChange(Number(e.target.value)) }));
-    }
-
-    const css = [
-      '.lb-root{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary)}',
-      '.lb-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--dsw-alias-border-l1)}',
-      '.lb-title h1{font-size:17px;margin:0}',
-      '.lb-title p{margin:3px 0 0;font-size:12px;color:var(--dsw-alias-label-secondary)}',
-      '.lb-btn-primary{border:0;border-radius:7px;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);padding:9px 14px;font-size:13px;cursor:pointer}',
+    /* ------------------------------------------------------------------ */
+    /* 插件自身样式                                                        */
+    /* ------------------------------------------------------------------ */
+    const uiCss = [
+      '.lb-root{display:flex;flex-direction:column;height:100%;min-height:560px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);position:relative}',
+      '.lb-dragging{box-shadow:inset 0 0 0 2px var(--dsw-alias-brand-primary)}',
+      '.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none}',
+      '.lb-heading h1{margin:0;font-size:17px}',
+      '.lb-heading p{margin:3px 0 0;font-size:12px;color:var(--dsw-alias-label-secondary)}',
+      '.lb-actions{display:flex;gap:8px;flex:none;align-items:center}',
+      '.lb-projects{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}',
+      '.lb-project-select{max-width:250px;padding:4px 7px;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px}',
+      '.lb-btn-sm{padding:4px 9px;font-size:12px}',
+      '.lb-danger{border-color:var(--dsw-alias-state-error-primary)!important;color:var(--dsw-alias-state-error-primary)!important}',
+      '.lb-saved{font-size:11px;color:var(--dsw-alias-state-success-primary);white-space:nowrap}',
+      '.lb-btn{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:7px;padding:8px 13px;font-size:13px;cursor:pointer}',
+      '.lb-btn:hover{background:var(--dsw-alias-bg-layer-2)}',
+      '.lb-btn-primary{border:0;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}',
       '.lb-btn-primary:disabled{opacity:.45;cursor:not-allowed}',
-      '.lb-import{width:100%;margin-bottom:10px}',
-      '.lb-body{display:grid;grid-template-columns:280px 1fr 260px;flex:1;min-height:0}',
-      '.lb-side,.lb-settings{padding:14px;overflow:auto;background:var(--dsw-alias-bg-layer-1)}',
-      '.lb-side{border-right:1px solid var(--dsw-alias-border-l1)}',
-      '.lb-settings{border-left:1px solid var(--dsw-alias-border-l1)}',
-      '.lb-side h3,.lb-settings h3,.lb-main h2{margin:0 0 8px;font-size:13px}',
-      '.lb-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}',
-      '.lb-thumb{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:5px;overflow:hidden;padding:0;background:var(--dsw-alias-bg-layer-2);cursor:pointer}',
+      '.lb-btn-ghost{border-style:dashed;width:100%;margin-top:6px}',
+      '.lb-body{display:grid;grid-template-columns:270px minmax(0,1fr) 258px;flex:1;min-height:0}',
+      '.lb-pane{min-height:0;overflow:auto}',
+      '.lb-left{border-right:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);padding:12px}',
+      '.lb-right{border-left:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);padding:12px}',
+      '.lb-center{display:flex;flex-direction:column;overflow:hidden;background:var(--dsw-alias-bg-layer-2);padding:10px}',
+      '.lb-drop{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;border:1px dashed var(--dsw-alias-border-l2);border-radius:9px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);padding:12px;cursor:pointer}',
+      '.lb-drop strong{font-size:13px}',
+      '.lb-drop span{font-size:11px;line-height:1.5;color:var(--dsw-alias-label-secondary)}',
+      '.lb-section{margin-top:14px}',
+      '.lb-section h2{margin:0 0 8px;font-size:12px;text-transform:none;color:var(--dsw-alias-label-secondary);font-weight:600}',
+      '.lb-subhead{margin:12px 0 6px;font-size:12px;color:var(--dsw-alias-label-secondary);font-weight:600}',
+      '.lb-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}',
+      '.lb-thumb{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-layer-2);cursor:pointer}',
       '.lb-thumb.active{border-color:var(--dsw-alias-brand-primary)}',
-      '.lb-thumb img{width:100%;height:100%;object-fit:contain}',
-      '.lb-thumb span{position:absolute;left:3px;bottom:2px;color:#fff;font-size:9px;text-shadow:0 1px 4px #000}',
-      '.lb-empty{font-size:12px;color:var(--dsw-alias-label-secondary)}',
-      '.lb-fields label,.lb-settings label{display:block;font-size:12px;color:var(--dsw-alias-label-secondary);margin:10px 0}',
-      '.lb-fields input,.lb-fields textarea,.lb-settings input:not([type=color]):not([type=range]),.lb-settings textarea,.lb-settings select{box-sizing:border-box;width:100%;margin-top:5px;padding:7px;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit}',
-      '.lb-fields textarea,.lb-settings textarea{min-height:60px;resize:vertical}',
-      '.lb-settings input[type=range]{width:100%;margin-top:6px}',
-      '.lb-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}',
-      '.lb-btn{border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);padding:6px 9px;font-size:12px;cursor:pointer}',
-      '.lb-btn:disabled{opacity:.4;cursor:not-allowed}',
-      '.lb-danger{color:var(--dsw-alias-state-error-primary)}',
-      '.lb-main{padding:16px;overflow:auto;display:flex;flex-direction:column}',
-      '.lb-preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}',
-      '.lb-preview{flex:1;min-height:0;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--dsw-alias-border-l1)}',
-      '.lb-preview img{max-width:100%;max-height:100%;object-fit:contain;display:block}',
-      '.lb-preview-empty{font-size:13px;color:var(--dsw-alias-label-secondary)}',
-      '.lb-preview-caption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:10px 14px}',
-      '.lb-preview-caption strong{display:block;font-size:13px}',
-      '.lb-preview-caption span{display:block;margin-top:3px;font-size:12px;opacity:.85}',
-      '.lb-status{margin:0 20px 12px;font-size:12px;color:var(--dsw-alias-label-secondary)}',
-      '@media(max-width:900px){.lb-body{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.lb-side,.lb-settings{border:0;max-height:40vh}.lb-side{border-bottom:1px solid var(--dsw-alias-border-l1)}.lb-settings{border-top:1px solid var(--dsw-alias-border-l1)}}'
+      '.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.lb-thumb-index{position:absolute;left:4px;bottom:3px;color:#fff;font-size:9px;text-shadow:0 1px 4px #000}',
+      '.lb-thumb-cover{position:absolute;top:3px;left:3px;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);font-size:9px;padding:1px 4px;border-radius:3px}',
+      '.lb-thumb-remove{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}',
+      '.lb-thumb:hover .lb-thumb-remove{opacity:1}',
+      '.lb-field{display:block;margin:9px 0}',
+      '.lb-field>span{display:block;font-size:11px;color:var(--dsw-alias-label-secondary);margin-bottom:4px}',
+      '.lb-field input:not([type=range]):not([type=color]),.lb-field textarea,.lb-field select{box-sizing:border-box;width:100%;padding:6px 8px;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px}',
+      '.lb-field textarea{resize:vertical;min-height:46px}',
+      '.lb-field input[type=range]{width:100%;margin-top:2px}',
+      '.lb-field input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:transparent;cursor:pointer}',
+      '.lb-specs{display:flex;flex-direction:column;gap:5px}',
+      '.lb-spec-row{display:grid;grid-template-columns:76px minmax(0,1fr) 20px;gap:4px;align-items:center}',
+      '.lb-spec-row input{box-sizing:border-box;width:100%;padding:5px 6px;border:1px solid var(--dsw-alias-border-l2);border-radius:5px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:11px}',
+      '.lb-spec-key{color:var(--dsw-alias-label-secondary)}',
+      '.lb-detail-field{margin-top:14px}',
+      '.lb-spec-remove{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:13px;cursor:pointer;padding:0}',
+      '.lb-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex:none}',
+      '.lb-preview-label{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary)}',
+      '.lb-preview-hint{font-size:11px;color:var(--dsw-alias-label-secondary);opacity:.8}',
+      '.lb-frame-wrap{flex:1;min-height:0;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-base)}',
+      '.lb-frame{width:100%;height:100%;border:0;display:block;background:#fff}',
+      '.lb-frame-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary)}',
+      '.lb-frame-empty strong{font-size:14px;color:var(--dsw-alias-label-primary)}',
+      '.lb-frame-empty span{font-size:12px;line-height:1.6;max-width:340px}',
+      '.lb-status{flex:none;margin:0;padding:8px 20px;font-size:12px;border-top:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}',
+      '@media(max-width:1080px){.lb-body{grid-template-columns:236px minmax(0,1fr) 226px}}',
+      '@media(max-width:900px){.lb-body{grid-template-columns:1fr;grid-template-rows:auto 60vh auto}.lb-left,.lb-right{border:0;max-height:none}.lb-left{border-bottom:1px solid var(--dsw-alias-border-l1)}.lb-right{border-top:1px solid var(--dsw-alias-border-l1)}}'
     ].join('');
 
-    if (typeof globalThis !== 'undefined' && globalThis.__LOOKBOOK_TEST__) globalThis.__lookbookTest = { buildBookSite, buildGallerySite, makeZip };
+    /* ------------------------------------------------------------------ */
+    /* 注册                                                                */
+    /* ------------------------------------------------------------------ */
+    if (typeof globalThis !== 'undefined' && globalThis.__LOOKBOOK_TEST__) {
+      globalThis.__lookbookTest = { buildHtml, makeZip, siteRuntime, DEFAULT_CONFIG };
+    }
 
     function apply(ctx) {
       const locale = ctx.get('locale');
       const disposers = [];
+
       let getLang = () => 'zh';
       if (locale) {
         disposers.push(locale.register('lookbook-studio', 'zh', dictionaries.zh));
@@ -341,10 +1665,23 @@ window.__ModuleLoader__.load({
         getLang = () => locale.getLocale().active;
       }
       const t = locale ? locale.bind('lookbook-studio') : key => dictionaries.zh[key] || key;
+
       const PANEL = 'lookbook-studio';
-      disposers.push(ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id: PANEL, order: 30, label: () => t('launcher') }, PanelIcon)));
-      disposers.push(ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL }, () => h(React.Fragment, null, h('style', null, css), h(StudioPanel, { t, getLang })))));
-      return () => disposers.reverse().forEach(d => d && d());
+      const render = () => h(React.Fragment, null, h('style', null, uiCss), h(StudioPanel, { t, getLang }));
+
+      disposers.push(ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+        name: 'sidebar.panellist',
+        id: PANEL,
+        order: 30,
+        label: () => t('launcher')
+      }, PanelIcon)));
+
+      disposers.push(ctx.slots.inject('main', () => ctx.slots.register({
+        name: 'main',
+        key: PANEL
+      }, render)));
+
+      return () => disposers.reverse().forEach(dispose => dispose && dispose());
     }
 
     return { inject: ['slots', 'locale'], apply };
