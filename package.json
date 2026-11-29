@@ -1,0 +1,22 @@
+{
+  "name": "@goodsin78/dsh-lookbook-studio",
+  "version": "1.0.0",
+  "private": false,
+  "description": "在 DSH 左侧栏注册「图册制作」入口，打开主面板制作产品图册并导出 Cloudflare Pages 静态站点。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

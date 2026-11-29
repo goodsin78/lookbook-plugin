@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lookbook studio",
+    "description": "Import product images, arrange copy and typography, and export a static Cloudflare Pages lookbook.",
+    "detail": "docs/DETAIL.md"
+  }
+}
