@@ -710,6 +710,37 @@ window.__ModuleLoader__.load({
       for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
       return (c ^ 0xffffffff) >>> 0;
     }
+    // 导出尺寸：手机上 3x 约 1200 物理像素，1800 在大屏上也清晰
+    const EXPORT_EDGE = 1800;
+
+    async function encodeForWeb(file, maxEdge) {
+      const fallback = { blob: file, fileName: file.name };
+      try {
+        if (typeof createImageBitmap !== 'function') return fallback;
+        const bitmap = await createImageBitmap(file);
+        try {
+          const edge = Math.max(bitmap.width, bitmap.height);
+          if (edge <= maxEdge) return fallback;
+          const scale = maxEdge / edge;
+          const width = Math.max(1, Math.round(bitmap.width * scale));
+          const height = Math.max(1, Math.round(bitmap.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return fallback;
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+          if (!blob) return fallback;
+          return { blob, fileName: file.name.replace(/\.[^.]+$/, '') + '.jpg' };
+        } finally {
+          if (typeof bitmap.close === 'function') bitmap.close();
+        }
+      } catch (error) {
+        return fallback;
+      }
+    }
+
     function makeZip(entries) {
       const enc = new TextEncoder();
       const local = [];
@@ -1400,14 +1431,20 @@ window.__ModuleLoader__.load({
         if (!photos.length) { setStatus(t('needPhotos')); return; }
         if (exporting) return;
         setExporting(true);
-        setStatus(t('exporting'));
         try {
-          const names = photos.map((p, i) => safeName(i, p.fileName));
+          // 先把大图压到网页适用的尺寸，避免 ZIP 上百 MB
+          const encoded = [];
+          for (let i = 0; i < photos.length; i++) {
+            setStatus(`正在压缩图片 ${i + 1}/${photos.length}…`);
+            encoded.push(await encodeForWeb(photos[i].file, EXPORT_EDGE));
+          }
+          const names = photos.map((p, i) => safeName(i, encoded[i].fileName));
           const exportPhotos = photos.map((p, i) => ({ ...p, src: 'assets/' + names[i] }));
           const html = buildHtml({ config, photos: exportPhotos }, { editable: false, assetPrefix: 'assets/', detailLabel: t('detailBtn') });
           const entries = [{ name: 'index.html', data: new TextEncoder().encode(html) }];
           for (let i = 0; i < photos.length; i++) {
-            entries.push({ name: 'assets/' + names[i], data: new Uint8Array(await photos[i].file.arrayBuffer()) });
+            setStatus(`正在打包 ${i + 1}/${photos.length}…`);
+            entries.push({ name: 'assets/' + names[i], data: new Uint8Array(await encoded[i].blob.arrayBuffer()) });
           }
           const blob = makeZip(entries);
           const url = URL.createObjectURL(blob);
@@ -1418,7 +1455,7 @@ window.__ModuleLoader__.load({
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
-          setStatus(t('exported'));
+          setStatus(`${(blob.size / (1024 * 1024)).toFixed(1)} MB · ${t('exported')}`);
         } catch (error) {
           setStatus(String((error && error.message) || error));
         } finally {
