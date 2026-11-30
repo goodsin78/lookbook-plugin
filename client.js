@@ -130,11 +130,28 @@ window.__ModuleLoader__.load({
       return `look-${pad2(index + 1)}${ext}`;
     }
 
+    // 系统字体栈：不内嵌字体文件，靠各平台已有字体，跨设备会有回退差异
     const FONT_STACKS = {
-      serif: 'Georgia,"Songti SC","Noto Serif SC",serif',
-      sans: '"Noto Sans SC","Microsoft YaHei",Arial,sans-serif',
-      mono: 'ui-monospace,Consolas,monospace'
+      serif: 'Georgia,"Songti SC","SimSun","Noto Serif SC",serif',
+      sans: '"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif',
+      kai: '"Kaiti SC",KaiTi,STKaiti,"Kaiti TC",serif',
+      fangsong: 'FangSong,STFangsong,"Fangsong SC",serif',
+      round: '"Yuanti SC","YouYuan","幼圆","Hiragino Sans GB",sans-serif',
+      westSerif: 'Georgia,"Times New Roman",Times,serif',
+      westSans: '"Helvetica Neue",Helvetica,Arial,sans-serif',
+      mono: 'ui-monospace,"SF Mono",Consolas,"Courier New",monospace'
     };
+
+    const FONT_OPTIONS = [
+      ['sans', '黑体（现代）'],
+      ['serif', '宋体（杂志）'],
+      ['kai', '楷体（文艺）'],
+      ['fangsong', '仿宋（古典）'],
+      ['round', '圆体（亲和）'],
+      ['westSerif', '西文衬线'],
+      ['westSans', '西文无衬线'],
+      ['mono', '等宽']
+    ];
 
     const fontStack = key => FONT_STACKS[key] || FONT_STACKS.serif;
 
@@ -1645,17 +1662,12 @@ window.__ModuleLoader__.load({
             }));
         }
         if (kind === 'font') {
-          const options = [
-            ['serif', 'Serif'],
-            ['sans', 'Sans'],
-            ['mono', 'Mono']
-          ];
           return h('label', { className: 'lb-field' },
             h('span', null, label),
             h('select', {
               value: config[key],
               onChange: e => setConfig(prev => ({ ...prev, [key]: e.target.value }))
-            }, options.map(([value, text]) => h('option', { key: value, value }, text))));
+            }, FONT_OPTIONS.map(([value, text]) => h('option', { key: value, value }, text))));
         }
         const isRange = kind === 'range';
         return h('label', { className: 'lb-field' },
@@ -1878,9 +1890,9 @@ window.__ModuleLoader__.load({
               h('label', { className: 'lb-field' },
                 h('span', null, '字体'),
                 h('select', {
-                  value: currentStyle().font || 'serif',
+                  value: currentStyle().font || (groupOf(editingPath) === 'title' ? 'serif' : 'sans'),
                   onChange: e => setTextStyle({ font: e.target.value })
-                }, [['serif', 'Serif'], ['sans', 'Sans'], ['mono', 'Mono']].map(([value, text]) => h('option', { key: value, value }, text)))),
+                }, FONT_OPTIONS.map(([value, text]) => h('option', { key: value, value }, text)))),
               h('label', { className: 'lb-field' },
                 h('span', null, `字号：${Math.round((currentStyle().size || 1) * 100)}%`),
                 h('input', {
