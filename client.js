@@ -464,15 +464,20 @@ window.__ModuleLoader__.load({
         setText('[data-edit="end:contact"]', c.contact);
         setText('[data-edit="brand"]', c.brand);
 
+        // 先清掉所有文本节点上的旧覆盖，再按最新配置重新设置
+        var editNodes = document.querySelectorAll('[data-edit]');
+        for (var n = 0; n < editNodes.length; n++) {
+          editNodes[n].style.removeProperty('--el-font');
+          editNodes[n].style.removeProperty('--el-size');
+          editNodes[n].style.removeProperty('--el-track');
+          editNodes[n].style.removeProperty('--el-color');
+        }
+
         if (next.styles) {
           Object.keys(next.styles).forEach(function (path) {
             var el = document.querySelector('[data-edit="' + path + '"]');
             if (!el) return;
             var s = next.styles[path] || {};
-            el.style.removeProperty('--el-font');
-            el.style.removeProperty('--el-size');
-            el.style.removeProperty('--el-track');
-            el.style.removeProperty('--el-color');
             if (s.font) el.style.setProperty('--el-font', s.font);
             if (s.size) el.style.setProperty('--el-size', String(s.size));
             if (s.tracking !== undefined && s.tracking !== null && s.tracking !== '') {
@@ -1528,6 +1533,28 @@ window.__ModuleLoader__.load({
 
       const roleOf = path => String(path || '').replace(/^look:\d+:/, 'look:');
 
+      // 「同类」按视觉类别分组：标题 / 正文 / 辅助文字
+      const GROUP_OF = {
+        'cover:title': 'title',
+        'toc:title': 'title',
+        'look:name': 'title',
+        'end:title': 'title',
+        'cover:subtitle': 'body',
+        'toc:desc': 'body',
+        'look:note': 'body',
+        'end:desc': 'body',
+        'cover:eyebrow': 'meta',
+        'toc:stat': 'meta',
+        'end:contact': 'meta',
+        'brand': 'meta'
+      };
+      const GROUP_LABEL = { title: '标题', body: '正文', meta: '辅助文字' };
+      const groupOf = path => GROUP_OF[roleOf(path)] || roleOf(path);
+      const groupTargets = path => {
+        const group = groupOf(path);
+        return editPaths().filter(item => groupOf(item) === group);
+      };
+
       const editPaths = () => {
         const list = ['cover:eyebrow', 'cover:title', 'cover:subtitle', 'toc:title', 'toc:desc', 'toc:stat', 'end:title', 'end:desc', 'end:contact', 'brand'];
         photosRef.current.forEach((_, index) => {
@@ -1560,15 +1587,19 @@ window.__ModuleLoader__.load({
 
       const applyToSiblings = () => {
         if (!editingPath) return;
-        const role = roleOf(editingPath);
         const style = currentStyle();
-        const targets = editPaths().filter(path => roleOf(path) === role);
+        if (!Object.keys(style).length) {
+          setStatus('先在这段文字上调一下字体/字号/颜色，再点应用');
+          return;
+        }
+        const targets = groupTargets(editingPath);
+        if (!targets.length) return;
         setConfig(prev => {
           const next = { ...(prev.textStyles || {}) };
           targets.forEach(path => { next[path] = { ...style }; });
           return { ...prev, textStyles: next };
         });
-        setStatus(`已应用到 ${targets.length} 个同类文本框`);
+        setStatus(`已应用到 ${targets.length} 个${GROUP_LABEL[groupOf(editingPath)] || '同类'}文本框`);
       };
 
       const restoreDefaultLook = () => {
@@ -1874,7 +1905,8 @@ window.__ModuleLoader__.load({
                   value: currentStyle().color || ROLE_COLOR[roleOf(editingPath)] || '#281d17',
                   onChange: e => setTextStyle({ color: e.target.value })
                 })),
-              h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: applyToSiblings }, '应用到所有同类'),
+              h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: applyToSiblings },
+                `应用到所有${GROUP_LABEL[groupOf(editingPath)] || '同类'}（${groupTargets(editingPath).length}）`),
               h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: () => removeTextStyle(editingPath) }, '重置这个文本框')
             ) : null,
 
