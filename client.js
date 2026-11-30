@@ -166,7 +166,8 @@ window.__ModuleLoader__.load({
       titleTracking: 0.04,
       ink: '#281d17',
       paper: '#f3eee5',
-      accent: '#a95f35'
+      accent: '#a95f35',
+      textStyles: {}
     };
 
     /* ------------------------------------------------------------------ */
@@ -197,16 +198,16 @@ window.__ModuleLoader__.load({
       'background-position:center,center 35%;background-size:cover,cover;background-repeat:no-repeat}',
       '.cover::after{display:none}',
       '.cover-content{max-width:600px;text-shadow:0 1px 18px rgba(0,0,0,.22)}',
-      '.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}',
-      '.cover h1{font-family:var(--font-title);font-size:clamp(44px,7vw,var(--title-size));line-height:.95;font-weight:400;letter-spacing:var(--title-track);margin:16px 0}',
-      '.cover p{font-size:15px;letter-spacing:.08em;line-height:1.8;max-width:330px}',
+      '.eyebrow{font-family:var(--el-font,inherit);font-size:calc(11px * var(--el-size,1));letter-spacing:var(--el-track,.22em);text-transform:uppercase;font-weight:700;color:var(--el-color,inherit)}',
+      '.cover h1{font-family:var(--el-font,var(--font-title));font-size:calc(clamp(44px,7vw,var(--title-size)) * var(--el-size,1));line-height:.95;font-weight:400;letter-spacing:var(--el-track,var(--title-track));color:var(--el-color,inherit);margin:16px 0}',
+      '.cover p{font-family:var(--el-font,inherit);font-size:calc(15px * var(--el-size,1));letter-spacing:var(--el-track,.08em);line-height:1.8;color:var(--el-color,inherit);max-width:330px}',
       '.start{margin-top:22px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:white;padding:12px 18px;border-radius:999px;font-size:13px;letter-spacing:.06em;backdrop-filter:blur(3px)}',
       '.start:hover{background:white;color:var(--ink)}',
       '.toc-page{grid-template-columns:.8fr 1.2fr}',
       '.toc-intro{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:space-between}',
-      '.toc-intro h2,.end-copy h2{font-family:var(--font-title);font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1;margin:14px 0}',
-      '.toc-stat{margin-top:18px;font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700}',
-      '.toc-intro p{font-size:14px;line-height:1.8;color:var(--muted);max-width:240px}',
+      '.toc-intro h2,.end-copy h2{font-family:var(--el-font,var(--font-title));font-size:calc(clamp(38px,5vw,64px) * var(--el-size,1));font-weight:400;line-height:1;letter-spacing:var(--el-track,normal);color:var(--el-color,inherit);margin:14px 0}',
+      '.toc-stat{margin-top:18px;font-family:var(--el-font,inherit);font-size:calc(10px * var(--el-size,1));letter-spacing:var(--el-track,.16em);color:var(--el-color,var(--accent));font-weight:700}',
+      '.toc-intro p{font-family:var(--el-font,inherit);font-size:calc(14px * var(--el-size,1));line-height:1.8;letter-spacing:var(--el-track,normal);color:var(--el-color,var(--muted));max-width:240px}',
       '.toc-grid{padding:clamp(18px,3vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:center}',
       '.toc-item{border:0;padding:0;display:block;background:var(--paper-deep);aspect-ratio:3/4;overflow:hidden;position:relative;text-align:left}',
       '.toc-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}',
@@ -216,8 +217,8 @@ window.__ModuleLoader__.load({
       '.look-page .visual img{width:100%;height:100%;object-fit:cover;object-position:center}',
       '.look-page .copy{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;position:relative}',
       '.number{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}',
-      '.copy h2{font-family:var(--font-title);font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.08;margin:12px 0}',
-      '.copy .note{font-size:13px;line-height:1.8;color:var(--muted);max-width:245px}',
+      '.copy h2{font-family:var(--el-font,var(--font-title));font-weight:400;font-size:calc(clamp(30px,4vw,56px) * var(--el-size,1));line-height:1.08;letter-spacing:var(--el-track,normal);color:var(--el-color,inherit);margin:12px 0}',
+      '.copy .note{font-family:var(--el-font,inherit);font-size:calc(13px * var(--el-size,1));line-height:1.8;letter-spacing:var(--el-track,normal);color:var(--el-color,var(--muted));max-width:245px}',
       '.quick{list-style:none;margin:clamp(20px,3.2vw,46px) 0 0;padding:0;max-width:300px;max-height:min(48vh,340px);overflow-y:auto}',
       '.quick li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--line);font-size:11px;letter-spacing:.06em;color:var(--muted)}',
       '.quick li b{font-weight:500;color:var(--ink);text-align:right;word-break:break-word}',
@@ -228,11 +229,11 @@ window.__ModuleLoader__.load({
       '.end-page{background:linear-gradient(135deg,#35231b,#714833);background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 88%,#000),color-mix(in srgb,var(--ink) 46%,var(--accent)));color:#fff3e4}',
       '.end-page::after{display:none}',
       '.end-copy{padding:clamp(32px,6vw,90px);grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}',
-      '.end-copy p{max-width:400px;line-height:1.9;font-size:14px;color:#ead8c5}',
-      '.contact{border-top:1px solid rgba(255,255,255,.4);margin-top:25px;padding-top:18px;font-size:12px;line-height:2;letter-spacing:.06em;white-space:pre-line}',
+      '.end-copy p{max-width:400px;line-height:1.9;font-family:var(--el-font,inherit);font-size:calc(14px * var(--el-size,1));letter-spacing:var(--el-track,normal);color:var(--el-color,#ead8c5)}',
+      '.contact{border-top:1px solid rgba(255,255,255,.4);margin-top:25px;padding-top:18px;font-family:var(--el-font,inherit);font-size:calc(12px * var(--el-size,1));line-height:2;letter-spacing:var(--el-track,.06em);color:var(--el-color,inherit);white-space:pre-line}',
       '.topbar{position:absolute;z-index:20;inset:0 0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;color:var(--ink);pointer-events:none}',
       '.topbar>*{pointer-events:auto}',
-      '.brand{font:700 10px/1 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}',
+      '.brand{font-family:var(--el-font,Arial,sans-serif);font-weight:700;font-size:calc(10px * var(--el-size,1));line-height:1;letter-spacing:var(--el-track,.19em);color:var(--el-color,inherit);text-transform:uppercase}',
       '.nav{display:flex;gap:7px}',
       '.icon{border:1px solid currentColor;border-radius:50%;background:rgba(243,238,229,.72);backdrop-filter:blur(6px);width:34px;height:34px;display:grid;place-items:center;font-size:18px;line-height:1}',
       '.icon:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}',
@@ -257,10 +258,10 @@ window.__ModuleLoader__.load({
       '.cover{background-image:linear-gradient(0deg,rgba(28,18,13,.86),rgba(28,18,13,.12) 66%),var(--cover-image);background-position:center,center;background-size:auto,cover}',
       '.page{grid-template-columns:minmax(0,1fr);grid-template-rows:57% 43%}.page::after{display:none}',
       '.cover{grid-template-rows:1fr}',
-      '.toc-page{grid-template-rows:27% 73%}.toc-intro{padding:62px 25px 8px}.toc-intro p{display:none}',
+      '.toc-page{grid-template-rows:27% 73%}.toc-intro{padding:62px 25px 8px}.toc-intro p{font-size:11px;line-height:1.55;margin:6px 0 0;max-width:none}',
       '.toc-grid{padding:8px 20px 56px;gap:7px;grid-template-columns:repeat(4,1fr);align-content:center}',
       '.toc-item span{font-size:9px;left:5px;bottom:4px}',
-      '.look-page .copy{padding:22px 25px 67px}.copy h2{font-size:33px;margin:8px 0}.copy .note{font-size:12px;line-height:1.55}',
+      '.look-page .copy{padding:22px 25px 67px}.copy h2{font-size:calc(33px * var(--el-size,1));margin:8px 0}.copy .note{font-size:calc(12px * var(--el-size,1));line-height:1.55}',
       '.quick{margin-top:14px;max-width:none}.quick li{padding:7px 0;font-size:10px}',
       '.details{padding:9px 14px;margin-top:16px}.end-page{display:block}.end-copy{height:100%;padding:60px 28px}',
       '.topbar{height:54px}.footer{height:50px}.hint{bottom:72px}.dialog{padding:38px 26px 28px}}',
@@ -269,13 +270,13 @@ window.__ModuleLoader__.load({
       '.page{grid-template-columns:1fr 1fr}',
       '.topbar{height:40px;padding:0 13px}.brand{font-size:9px}',
       '.footer{height:34px;font-size:9px}.hint{display:none}',
-      '.cover{padding:26px 30px}.cover h1{font-size:clamp(32px,4.6vw,44px);margin:8px 0}.cover p{font-size:12px;line-height:1.6;max-width:280px}.eyebrow{font-size:9px}',
+      '.cover{padding:26px 30px}.cover h1{font-size:calc(clamp(32px,4.6vw,44px) * var(--el-size,1));margin:8px 0}.cover p{font-size:calc(12px * var(--el-size,1));line-height:1.6;max-width:280px}.eyebrow{font-size:calc(9px * var(--el-size,1))}',
       '.start{margin-top:12px;padding:8px 14px;font-size:11px}',
-      '.toc-page{grid-template-columns:.72fr 1.28fr}.toc-intro{padding:20px 26px}.toc-intro h2,.end-copy h2{font-size:clamp(26px,3.4vw,34px);margin:8px 0}',
-      '.toc-intro p{font-size:11px;line-height:1.6}.toc-stat{font-size:9px;margin-top:10px}',
+      '.toc-page{grid-template-columns:.72fr 1.28fr}.toc-intro{padding:20px 26px}.toc-intro h2,.end-copy h2{font-size:calc(clamp(26px,3.4vw,34px) * var(--el-size,1));margin:8px 0}',
+      '.toc-intro p{font-size:calc(11px * var(--el-size,1));line-height:1.6}.toc-stat{font-size:calc(9px * var(--el-size,1));margin-top:10px}',
       '.toc-grid{padding:12px 20px;gap:8px}',
-      '.look-page .copy{padding:18px 24px}.copy h2{font-size:clamp(22px,2.8vw,30px);margin:6px 0}',
-      '.copy .note{font-size:11px;line-height:1.6}.number{font-size:9px}',
+      '.look-page .copy{padding:18px 24px}.copy h2{font-size:calc(clamp(22px,2.8vw,30px) * var(--el-size,1));margin:6px 0}',
+      '.copy .note{font-size:calc(11px * var(--el-size,1));line-height:1.6}.number{font-size:9px}',
       '.quick{margin-top:10px;max-height:none;overflow:visible}.quick li{padding:5px 0;font-size:10px}',
       '.details{margin-top:10px;padding:7px 13px;font-size:11px}',
       '.end-copy{padding:24px 30px}.end-copy p{font-size:12px;line-height:1.7}',
@@ -462,7 +463,24 @@ window.__ModuleLoader__.load({
         setText('[data-edit="end:desc"]', c.closingDesc);
         setText('[data-edit="end:contact"]', c.contact);
         setText('[data-edit="brand"]', c.brand);
-        setText('[data-edit="hint"]', c.hint);
+
+        if (next.styles) {
+          Object.keys(next.styles).forEach(function (path) {
+            var el = document.querySelector('[data-edit="' + path + '"]');
+            if (!el) return;
+            var s = next.styles[path] || {};
+            el.style.removeProperty('--el-font');
+            el.style.removeProperty('--el-size');
+            el.style.removeProperty('--el-track');
+            el.style.removeProperty('--el-color');
+            if (s.font) el.style.setProperty('--el-font', s.font);
+            if (s.size) el.style.setProperty('--el-size', String(s.size));
+            if (s.tracking !== undefined && s.tracking !== null && s.tracking !== '') {
+              el.style.setProperty('--el-track', s.tracking + 'em');
+            }
+            if (s.color) el.style.setProperty('--el-color', s.color);
+          });
+        }
 
         next.photos.forEach(function (photo, index) {
           var look = document.querySelector('[data-look="' + index + '"]');
@@ -600,6 +618,18 @@ window.__ModuleLoader__.load({
 
       const coverSrc = photos.length ? srcOf(photos[0]) : '';
 
+      // 每个文本框的样式覆盖：字体 / 字号倍率 / 字距 / 颜色
+      const styleAttr = path => {
+        const style = (c.textStyles || {})[path];
+        if (!style) return '';
+        const parts = [];
+        if (style.font) parts.push(`--el-font:${esc(fontStack(style.font))}`);
+        if (style.size) parts.push(`--el-size:${style.size}`);
+        if (style.tracking !== undefined && style.tracking !== null) parts.push(`--el-track:${style.tracking}em`);
+        if (style.color) parts.push(`--el-color:${esc(style.color)}`);
+        return parts.length ? ` style="${parts.join(';')}"` : '';
+      };
+
       const toc = photos.map((photo, index) => (
         `<button class="toc-item" data-index="${index}" type="button">` +
         `<img src="${esc(srcOf(photo))}" alt="${esc(photo.caption)}" loading="lazy">` +
@@ -618,8 +648,8 @@ window.__ModuleLoader__.load({
           `</section>` +
           `<section class="copy"><div>` +
           `<div class="number">LOOK ${pad2(index + 1)}</div>` +
-          `<h2 data-edit="look:${index}:name">${esc(photo.caption)}</h2>` +
-          `<p class="note" data-edit="look:${index}:note">${esc(photo.note)}</p>` +
+          `<h2 data-edit="look:${index}:name"${styleAttr(`look:${index}:name`)}>${esc(photo.caption)}</h2>` +
+          `<p class="note" data-edit="look:${index}:note"${styleAttr(`look:${index}:note`)}>${esc(photo.note)}</p>` +
           `<ul class="quick">${renderQuickHtml(photo.specs)}</ul>` +
           `</div>` +
           `<button class="details details-trigger" type="button"${hide}>${esc(opts.detailLabel || '查看详情')}　→</button>` +
@@ -657,32 +687,31 @@ window.__ModuleLoader__.load({
         `</style>\n</head>\n<body>\n` +
         `<main class="app"><section class="book-shell" aria-label="${esc(c.title)}">\n` +
         `<div class="page cover active" data-type="cover"><div class="cover-content">` +
-        `<div class="eyebrow" data-edit="cover:eyebrow">${esc(c.eyebrow)}</div>` +
-        `<h1 data-edit="cover:title">${escLines(c.title)}</h1>` +
-        `<p data-edit="cover:subtitle">${escLines(c.subtitle)}</p>` +
-        `<button class="start" type="button">开始翻阅 →</button></div></div>\n` +
+        `<div class="eyebrow" data-edit="cover:eyebrow"${styleAttr('cover:eyebrow')}>${esc(c.eyebrow)}</div>` +
+        `<h1 data-edit="cover:title"${styleAttr('cover:title')}>${escLines(c.title)}</h1>` +
+        `<p data-edit="cover:subtitle"${styleAttr('cover:subtitle')}>${escLines(c.subtitle)}</p></div></div>\n` +
         `<div class="page toc-page" data-type="toc"><section class="toc-intro"><div>` +
         `<div class="eyebrow">Contents</div>` +
-        `<h2 data-edit="toc:title">${escLines(c.tocTitle)}</h2>` +
-        `<div class="toc-stat" data-edit="toc:stat">${esc(c.tocStat || (photos.length + ' LOOKS'))}</div>` +
-        `</div><p data-edit="toc:desc">${escLines(c.tocDesc)}</p></section>` +
+        `<h2 data-edit="toc:title"${styleAttr('toc:title')}>${escLines(c.tocTitle)}</h2>` +
+        `<div class="toc-stat" data-edit="toc:stat"${styleAttr('toc:stat')}>${esc(c.tocStat || (photos.length + ' LOOKS'))}</div>` +
+        `</div><p data-edit="toc:desc"${styleAttr('toc:desc')}>${escLines(c.tocDesc)}</p></section>` +
         `<section class="toc-grid" id="tocGrid" aria-label="目录">${toc}</section></div>\n` +
         `<div id="lookPages">${looks}</div>\n` +
         `<div class="page end-page" data-type="end"><section class="end-copy">` +
         `<div class="eyebrow">Thank you</div>` +
-        `<h2 data-edit="end:title">${escLines(c.closingTitle)}</h2>` +
-        `<p data-edit="end:desc">${escLines(c.closingDesc)}</p>` +
-        `<div class="contact" data-edit="end:contact">${escLines(c.contact)}</div>` +
+        `<h2 data-edit="end:title"${styleAttr('end:title')}>${escLines(c.closingTitle)}</h2>` +
+        `<p data-edit="end:desc"${styleAttr('end:desc')}>${escLines(c.closingDesc)}</p>` +
+        `<div class="contact" data-edit="end:contact"${styleAttr('end:contact')}>${escLines(c.contact)}</div>` +
         `</section></div>\n` +
         `<div class="grain"></div>\n` +
-        `<div class="topbar"><div class="brand" data-edit="brand">${esc(c.brand)}</div>` +
+        `<div class="topbar"><div class="brand" data-edit="brand"${styleAttr('brand')}>${esc(c.brand)}</div>` +
         `<nav class="nav" aria-label="翻页控制">` +
         `<button class="icon" id="prev" aria-label="上一页">‹</button>` +
         `<button class="icon" id="next" aria-label="下一页">›</button></nav></div>\n` +
         `<div class="footer"><span id="pageLabel">${esc(labels.cover)}</span>` +
         `<span class="progress" aria-hidden="true"><i id="progressBar"></i></span>` +
         `<span id="pageCount">01 / ${pad2(total)}</span></div>` +
-        `<div class="hint" id="hint" data-edit="hint">${esc(c.hint)}</div>\n` +
+        `<div class="hint" id="hint">${esc(c.hint)}</div>\n` +
         `</section></main>\n` +
         `<div class="modal" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">` +
         `<button class="close" id="close" aria-label="关闭详情">×</button>` +
@@ -874,6 +903,8 @@ window.__ModuleLoader__.load({
       const [projects, setProjects] = useState([]);
       const [projectId, setProjectId] = useState('');
       const [deleteArm, setDeleteArm] = useState('');
+      const [editingPath, setEditingPath] = useState('');
+      const [restoreArm, setRestoreArm] = useState(false);
 
       const iframeRef = useRef(null);
       const fileInputRef = useRef(null);
@@ -1318,7 +1349,21 @@ window.__ModuleLoader__.load({
           fontBodyStack: fontStack(configRef.current.fontBody)
         },
         photos: photosRef.current.map(p => ({ caption: p.caption, note: p.note, detail: p.detail || '', specs: p.specs, src: p.previewUrl || p.url })),
-        coverSrc: photosRef.current[0] ? (photosRef.current[0].previewUrl || photosRef.current[0].url) : ''
+        coverSrc: photosRef.current[0] ? (photosRef.current[0].previewUrl || photosRef.current[0].url) : '',
+        styles: (() => {
+          const source = configRef.current.textStyles || {};
+          const out = {};
+          Object.keys(source).forEach(path => {
+            const style = source[path] || {};
+            out[path] = {
+              font: style.font ? fontStack(style.font) : '',
+              size: style.size,
+              tracking: style.tracking,
+              color: style.color
+            };
+          });
+          return out;
+        })()
       });
 
       // 让预览跳到某一页（左栏点图时用）
@@ -1364,6 +1409,10 @@ window.__ModuleLoader__.load({
           const data = event.data;
           if (!data || typeof data !== 'object') return;
 
+          if (data.type === 'lb-focus' && typeof data.path === 'string') {
+            setEditingPath(data.path);
+            return;
+          }
           if (data.type === 'lb-page' && typeof data.index === 'number') {
             currentPageRef.current = data.index;
             // 预览翻到某个 Look 时，左栏同步选中它
@@ -1414,19 +1463,6 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener('message', onMessage);
       }, []);
 
-      const openInBrowser = () => {
-        if (!photos.length) { setStatus(t('needPhotos')); return; }
-        const html = buildHtml(
-          { config, photos: photos.map(p => ({ ...p, src: p.url })) },
-          { editable: false, detailLabel: t('detailBtn') }
-        );
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const win = window.open(url, '_blank');
-        if (!win) setStatus(t('popupBlocked'));
-        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
-      };
-
       const exportZip = async () => {
         if (!photos.length) { setStatus(t('needPhotos')); return; }
         if (exporting) return;
@@ -1461,6 +1497,89 @@ window.__ModuleLoader__.load({
         } finally {
           setExporting(false);
         }
+      };
+
+      /* ---- 文本框样式 ---- */
+      const ROLE_LABEL = {
+        'cover:eyebrow': '封面眉标',
+        'cover:title': '封面标题',
+        'cover:subtitle': '封面引言',
+        'toc:title': '目录标题',
+        'toc:stat': '目录统计',
+        'toc:desc': '目录说明',
+        'look:name': '造型名称',
+        'look:note': '造型描述',
+        'end:title': '结束页标题',
+        'end:desc': '结束页说明',
+        'end:contact': '联系方式',
+        'brand': '顶栏文字'
+      };
+      const ROLE_COLOR = {
+        'cover:eyebrow': '#f9f4ed',
+        'cover:title': '#f9f4ed',
+        'cover:subtitle': '#f9f4ed',
+        'end:title': '#fff3e4',
+        'end:desc': '#ead8c5',
+        'end:contact': '#fff3e4',
+        'look:note': '#6b5a4e',
+        'toc:desc': '#6b5a4e'
+      };
+      const LOOK_KEYS = ['fontTitle', 'fontBody', 'titleSize', 'titleTracking', 'ink', 'paper', 'accent'];
+
+      const roleOf = path => String(path || '').replace(/^look:\d+:/, 'look:');
+
+      const editPaths = () => {
+        const list = ['cover:eyebrow', 'cover:title', 'cover:subtitle', 'toc:title', 'toc:desc', 'toc:stat', 'end:title', 'end:desc', 'end:contact', 'brand'];
+        photosRef.current.forEach((_, index) => {
+          list.push(`look:${index}:name`, `look:${index}:note`);
+        });
+        return list;
+      };
+
+      const currentStyle = () => ((config.textStyles || {})[editingPath]) || {};
+
+      const setTextStyle = patch => {
+        if (!editingPath) return;
+        setConfig(prev => ({
+          ...prev,
+          textStyles: {
+            ...(prev.textStyles || {}),
+            [editingPath]: { ...((prev.textStyles || {})[editingPath] || {}), ...patch }
+          }
+        }));
+      };
+
+      const removeTextStyle = path => {
+        if (!path) return;
+        setConfig(prev => {
+          const next = { ...(prev.textStyles || {}) };
+          delete next[path];
+          return { ...prev, textStyles: next };
+        });
+      };
+
+      const applyToSiblings = () => {
+        if (!editingPath) return;
+        const role = roleOf(editingPath);
+        const style = currentStyle();
+        const targets = editPaths().filter(path => roleOf(path) === role);
+        setConfig(prev => {
+          const next = { ...(prev.textStyles || {}) };
+          targets.forEach(path => { next[path] = { ...style }; });
+          return { ...prev, textStyles: next };
+        });
+        setStatus(`已应用到 ${targets.length} 个同类文本框`);
+      };
+
+      const restoreDefaultLook = () => {
+        setConfig(prev => {
+          const next = { ...prev, textStyles: {} };
+          LOOK_KEYS.forEach(key => { next[key] = DEFAULT_CONFIG[key]; });
+          return next;
+        });
+        setEditingPath('');
+        setRestoreArm(false);
+        setStatus('已恢复默认外观');
       };
 
       /* ---- 样式 ---- */
@@ -1567,7 +1686,6 @@ window.__ModuleLoader__.load({
               }, deleteArm === projectId ? '确认删除' : '删除'))),
           h('div', { className: 'lb-actions' },
             savedAt ? h('span', { className: 'lb-saved' }, `已自动保存 ${savedAt}`) : null,
-            h('button', { className: 'lb-btn', type: 'button', onClick: openInBrowser }, t('openBrowser')),
             h('button', {
               className: 'lb-btn lb-btn-primary',
               type: 'button',
@@ -1717,26 +1835,62 @@ window.__ModuleLoader__.load({
           /* 右栏 */
           h('aside', { className: 'lb-pane lb-right' },
             h('section', { className: 'lb-section' },
-              h('h2', null, t('styleTitle')),
-              field(t('fontTitle'), 'fontTitle', 'font'),
-              field(t('fontBody'), 'fontBody', 'font'),
-              field(t('titleSize'), 'titleSize', 'range'),
-              field(t('titleTracking'), 'titleTracking', 'range'),
-              field(t('ink'), 'ink', 'color'),
-              field(t('paper'), 'paper', 'color'),
-              field(t('accent'), 'accent', 'color')),
+              h('h2', null, '文本框样式'),
+              editingPath
+                ? h('div', { className: 'lb-target' }, ROLE_LABEL[roleOf(editingPath)] || '当前文本框')
+                : h('p', { className: 'lb-note' }, '点击预览里的文字，这里会显示它的字体、字号、字距和颜色。')),
+
+            editingPath ? h('section', { className: 'lb-section' },
+              h('label', { className: 'lb-field' },
+                h('span', null, '字体'),
+                h('select', {
+                  value: currentStyle().font || 'serif',
+                  onChange: e => setTextStyle({ font: e.target.value })
+                }, [['serif', 'Serif'], ['sans', 'Sans'], ['mono', 'Mono']].map(([value, text]) => h('option', { key: value, value }, text)))),
+              h('label', { className: 'lb-field' },
+                h('span', null, `字号：${Math.round((currentStyle().size || 1) * 100)}%`),
+                h('input', {
+                  type: 'range',
+                  min: 0.6,
+                  max: 2.2,
+                  step: 0.05,
+                  value: currentStyle().size || 1,
+                  onChange: e => setTextStyle({ size: Number(e.target.value) })
+                })),
+              h('label', { className: 'lb-field' },
+                h('span', null, `字距：${currentStyle().tracking === undefined ? '默认' : currentStyle().tracking}`),
+                h('input', {
+                  type: 'range',
+                  min: -0.02,
+                  max: 0.2,
+                  step: 0.005,
+                  value: currentStyle().tracking === undefined ? 0.04 : currentStyle().tracking,
+                  onChange: e => setTextStyle({ tracking: Number(e.target.value) })
+                })),
+              h('label', { className: 'lb-field' },
+                h('span', null, '文字颜色'),
+                h('input', {
+                  type: 'color',
+                  value: currentStyle().color || ROLE_COLOR[roleOf(editingPath)] || '#281d17',
+                  onChange: e => setTextStyle({ color: e.target.value })
+                })),
+              h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: applyToSiblings }, '应用到所有同类'),
+              h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: () => removeTextStyle(editingPath) }, '重置这个文本框')
+            ) : null,
 
             h('section', { className: 'lb-section' },
-              h('h2', null, t('copy')),
-              field(t('bookletTitle'), 'title', 'text'),
-              field(t('bookletSub'), 'subtitle', 'area'),
-              field(t('eyebrow'), 'eyebrow', 'text'),
-              field(t('tocTitle'), 'tocTitle', 'text'),
-              field(t('tocDesc'), 'tocDesc', 'area'),
-              field(t('closingTitle'), 'closingTitle', 'area'),
-              field(t('closingDesc'), 'closingDesc', 'area'),
-              field(t('contact'), 'contact', 'area'),
-              field(t('brand'), 'brand', 'text')))
+              h('h2', null, '整册'),
+              field(t('paper'), 'paper', 'color'),
+              field(t('accent'), 'accent', 'color'),
+              h('button', {
+                className: 'lb-btn lb-btn-ghost' + (restoreArm ? ' lb-danger' : ''),
+                type: 'button',
+                onClick: () => {
+                  if (restoreArm) { restoreDefaultLook(); return; }
+                  setRestoreArm(true);
+                  setTimeout(() => setRestoreArm(false), 3000);
+                }
+              }, restoreArm ? '再点一次确认恢复' : '恢复默认外观')))
         ),
 
         status ? h('div', { className: 'lb-status', role: 'status', 'aria-live': 'polite' }, status) : null
@@ -1793,6 +1947,8 @@ window.__ModuleLoader__.load({
       '.lb-spec-row input{box-sizing:border-box;width:100%;padding:5px 6px;border:1px solid var(--dsw-alias-border-l2);border-radius:5px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:11px}',
       '.lb-spec-key{color:var(--dsw-alias-label-secondary)}',
       '.lb-detail-field{margin-top:14px}',
+      '.lb-target{font-size:12px;font-weight:600;color:var(--dsw-alias-brand-primary);padding:6px 8px;border-radius:6px;background:var(--dsw-alias-bg-layer-2)}',
+      '.lb-note{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}',
       '.lb-spec-remove{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:13px;cursor:pointer;padding:0}',
       '.lb-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex:none}',
       '.lb-preview-label{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary)}',
