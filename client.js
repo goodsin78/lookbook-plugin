@@ -912,10 +912,34 @@ window.__ModuleLoader__.load({
           const fields = meta.get(photoId) || {};
           const fileName = record.fileName || 'image.jpg';
           const file = new File([record.blob], fileName, { type: record.blob.type || 'image/jpeg' });
+          const url = URL.createObjectURL(file);
+          // 旧草稿没有派生图：在这里补生成，避免继续用原图解码
+          let thumbBlob = record.thumb || null;
+          let previewBlob = record.preview || null;
+          if (!thumbBlob || !previewBlob) {
+            const derived = await deriveImages(file);
+            thumbBlob = thumbBlob || derived.thumb;
+            previewBlob = previewBlob || derived.preview;
+            if (thumbBlob || previewBlob) {
+              try {
+                await idb('images', 'readwrite', store => store.put({
+                  id: record.id,
+                  blob: record.blob,
+                  fileName,
+                  thumb: thumbBlob,
+                  preview: previewBlob
+                }));
+              } catch (error) {}
+            }
+          }
           loaded.push({
             id: record.id,
             file,
-            url: URL.createObjectURL(file),
+            url,
+            thumbBlob,
+            previewBlob,
+            thumbUrl: thumbBlob ? URL.createObjectURL(thumbBlob) : url,
+            previewUrl: previewBlob ? URL.createObjectURL(previewBlob) : url,
             fileName,
             caption: fields.caption || '',
             note: fields.note || '',
@@ -950,7 +974,13 @@ window.__ModuleLoader__.load({
 
           for (const photo of photosRef.current) {
             if (known.has(photo.id)) continue;
-            await idb('images', 'readwrite', store => store.put({ id: photo.id, blob: photo.file, fileName: photo.fileName }));
+            await idb('images', 'readwrite', store => store.put({
+              id: photo.id,
+              blob: photo.file,
+              fileName: photo.fileName,
+              thumb: photo.thumbBlob || null,
+              preview: photo.previewBlob || null
+            }));
             known.add(photo.id);
           }
           for (const removed of Array.from(known)) {
@@ -1126,38 +1156,87 @@ window.__ModuleLoader__.load({
         setStatus('已删除图册');
       };
 
+      /* ---- 派生图：缩略图与预览图，避免大图按原尺寸解码吃内存 ---- */
+      const THUMB_EDGE = 320;
+      const PREVIEW_EDGE = 900;
+
+      const resizeImage = (file, maxEdge) => new Promise(resolve => {
+        if (typeof createImageBitmap !== 'function') { resolve(null); return; }
+        createImageBitmap(file).then(bitmap => {
+          try {
+            const edge = Math.max(bitmap.width, bitmap.height);
+            const scale = Math.min(1, maxEdge / edge);
+            const width = Math.max(1, Math.round(bitmap.width * scale));
+            const height = Math.max(1, Math.round(bitmap.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) { resolve(null); return; }
+            ctx.drawImage(bitmap, 0, 0, width, height);
+            canvas.toBlob(blob => resolve(blob), 'image/jpeg', 0.86);
+          } catch (error) {
+            resolve(null);
+          } finally {
+            if (typeof bitmap.close === 'function') bitmap.close();
+          }
+        }).catch(() => resolve(null));
+      });
+
+      const deriveImages = async file => ({
+        thumb: await resizeImage(file, THUMB_EDGE),
+        preview: await resizeImage(file, PREVIEW_EDGE)
+      });
+
       /* ---- 图片导入 ---- */
-      const addFiles = fileList => {
+      const addFiles = async fileList => {
         const files = Array.from(fileList || []).filter(f => f && f.type && f.type.indexOf('image/') === 0);
         if (!files.length) return;
-        const added = files.map((file, index) => {
+        const added = [];
+        for (let index = 0; index < files.length; index += 1) {
+          const file = files[index];
           const base = file.name.replace(/\.[^.]+$/, '');
-          return {
+          const url = URL.createObjectURL(file);
+          setStatus(files.length > 1 ? `正在处理图片 ${index + 1}/${files.length}…` : '正在处理图片…');
+          const derived = await deriveImages(file);
+          added.push({
             id: `${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`,
             file,
-            url: URL.createObjectURL(file),
+            url,
+            thumbBlob: derived.thumb,
+            previewBlob: derived.preview,
+            thumbUrl: derived.thumb ? URL.createObjectURL(derived.thumb) : url,
+            previewUrl: derived.preview ? URL.createObjectURL(derived.preview) : url,
             fileName: file.name,
             caption: base,
             note: '',
             alt: base,
             detail: '',
             specs: blankSpecs(specLabels)
-          };
-        });
+          });
+        }
         setPhotos(prev => prev.concat(added));
         if (!selectedId && added.length) setSelectedId(added[0].id);
         setStructureVersion(v => v + 1);
         setStatus('');
       };
 
+      const revokePhoto = photo => {
+        if (!photo) return;
+        [photo.url, photo.thumbUrl, photo.previewUrl].forEach(url => {
+          if (!url) return;
+          try { URL.revokeObjectURL(url); } catch (error) {}
+        });
+      };
+
       const revokeAll = () => {
-        photosRef.current.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+        photosRef.current.forEach(revokePhoto);
       };
       useEffect(() => () => revokeAll(), []);
 
       const removePhoto = id => {
         const target = photosRef.current.find(p => p.id === id);
-        if (target) { try { URL.revokeObjectURL(target.url); } catch (e) {} }
+        revokePhoto(target);
         const next = photosRef.current.filter(p => p.id !== id);
         setPhotos(next);
         if (!next.length) setSelectedId('');
@@ -1198,7 +1277,7 @@ window.__ModuleLoader__.load({
       /* ---- 预览 ---- */
       const previewState = () => ({
         config: configRef.current,
-        photos: photosRef.current.map(p => ({ ...p, src: p.url }))
+        photos: photosRef.current.map(p => ({ ...p, src: p.previewUrl || p.url }))
       });
 
       const patchPayload = () => ({
@@ -1207,8 +1286,8 @@ window.__ModuleLoader__.load({
           fontTitleStack: fontStack(configRef.current.fontTitle),
           fontBodyStack: fontStack(configRef.current.fontBody)
         },
-        photos: photosRef.current.map(p => ({ caption: p.caption, note: p.note, detail: p.detail || '', specs: p.specs, src: p.url })),
-        coverSrc: photosRef.current[0] ? photosRef.current[0].url : ''
+        photos: photosRef.current.map(p => ({ caption: p.caption, note: p.note, detail: p.detail || '', specs: p.specs, src: p.previewUrl || p.url })),
+        coverSrc: photosRef.current[0] ? (photosRef.current[0].previewUrl || photosRef.current[0].url) : ''
       });
 
       // 让预览跳到某一页（左栏点图时用）
@@ -1233,7 +1312,7 @@ window.__ModuleLoader__.load({
         frame.setAttribute('data-built', 'v' + structureVersion);
         setFrameReady(false);
         frame.srcdoc = buildHtml(
-          { config: configRef.current, photos: photosRef.current.map(p => ({ ...p, src: p.url })) },
+          { config: configRef.current, photos: photosRef.current.map(p => ({ ...p, src: p.previewUrl || p.url })) },
           { editable: true, acceptDrop: true, assetPrefix: '', reportPage: true, initialPage: currentPageRef.current, detailLabel: t('detailBtn') }
         );
       }, [structureVersion, restoring]);
@@ -1502,7 +1581,7 @@ window.__ModuleLoader__.load({
                 onClick: () => { setSelectedId(photo.id); gotoPage(index + 2); },
                 title: photo.caption
               },
-                h('img', { src: photo.url, alt: photo.caption, draggable: false }),
+                h('img', { src: photo.thumbUrl || photo.url, alt: photo.caption, draggable: false }),
                 h('span', { className: 'lb-thumb-index' }, pad2(index + 1)),
                 index === 0 ? h('span', { className: 'lb-thumb-cover' }, t('cover')) : null,
                 h('button', {
