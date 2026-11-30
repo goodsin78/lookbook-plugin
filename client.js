@@ -1588,18 +1588,21 @@ window.__ModuleLoader__.load({
       const applyToSiblings = () => {
         if (!editingPath) return;
         const style = currentStyle();
-        if (!Object.keys(style).length) {
-          setStatus('先在这段文字上调一下字体/字号/颜色，再点应用');
-          return;
-        }
+        const hasStyle = Object.keys(style).length > 0;
         const targets = groupTargets(editingPath);
         if (!targets.length) return;
         setConfig(prev => {
           const next = { ...(prev.textStyles || {}) };
-          targets.forEach(path => { next[path] = { ...style }; });
+          targets.forEach(path => {
+            if (hasStyle) next[path] = { ...style };
+            else delete next[path]; // 当前是默认样式：让同类一起回到默认
+          });
           return { ...prev, textStyles: next };
         });
-        setStatus(`已应用到 ${targets.length} 个${GROUP_LABEL[groupOf(editingPath)] || '同类'}文本框`);
+        const label = GROUP_LABEL[groupOf(editingPath)] || '同类';
+        setStatus(hasStyle
+          ? `已应用到 ${targets.length} 个${label}文本框`
+          : `已让 ${targets.length} 个${label}文本框恢复默认`);
       };
 
       const restoreDefaultLook = () => {
@@ -1906,7 +1909,9 @@ window.__ModuleLoader__.load({
                   onChange: e => setTextStyle({ color: e.target.value })
                 })),
               h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: applyToSiblings },
-                `应用到所有${GROUP_LABEL[groupOf(editingPath)] || '同类'}（${groupTargets(editingPath).length}）`),
+                Object.keys(currentStyle()).length
+                  ? `应用到所有${GROUP_LABEL[groupOf(editingPath)] || '同类'}（${groupTargets(editingPath).length}）`
+                  : `让所有${GROUP_LABEL[groupOf(editingPath)] || '同类'}恢复默认（${groupTargets(editingPath).length}）`),
               h('button', { className: 'lb-btn lb-btn-ghost', type: 'button', onClick: () => removeTextStyle(editingPath) }, '重置这个文本框')
             ) : null,
 
