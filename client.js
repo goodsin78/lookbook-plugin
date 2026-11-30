@@ -45,7 +45,7 @@ window.__ModuleLoader__.load({
         closingDesc: '结束页说明',
         contact: '联系方式（每行一条）',
         brand: '顶栏文字',
-        preview: '预览',
+        preview: '手机预览',
         openBrowser: '在浏览器中打开',
         export: '导出 ZIP',
         exporting: '正在导出…',
@@ -94,7 +94,7 @@ window.__ModuleLoader__.load({
         closingDesc: 'Closing note',
         contact: 'Contact lines',
         brand: 'Top bar text',
-        preview: 'Preview',
+        preview: 'Mobile preview',
         openBrowser: 'Open in browser',
         export: 'Export ZIP',
         exporting: 'Exporting…',
@@ -139,6 +139,10 @@ window.__ModuleLoader__.load({
     const fontStack = key => FONT_STACKS[key] || FONT_STACKS.serif;
 
     const SPEC_LABELS_ZH = ['款号', '色彩', '面料', '版型', '设计要点'];
+
+    // 预览固定按手机尺寸渲染（微信里打开的场景）
+    const PHONE_W = 390;
+    const PHONE_H = 844;
 
     function blankSpecs(labels) {
       return labels.map(label => [label, '']);
@@ -830,6 +834,28 @@ window.__ModuleLoader__.load({
       const currentPageRef = useRef(0);
       const dragIndexRef = useRef(-1);
       const pendingPageRef = useRef(null);
+      const wrapRef = useRef(null);
+      const [phoneScale, setPhoneScale] = useState(1);
+
+      // 手机画框按可用空间等比缩放
+      useEffect(() => {
+        const wrap = wrapRef.current;
+        if (!wrap) return undefined;
+        const update = () => {
+          const rect = wrap.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const scale = Math.min(rect.width / PHONE_W, rect.height / PHONE_H, 1);
+          setPhoneScale(Math.max(scale, 0.3));
+        };
+        update();
+        if (typeof ResizeObserver === 'undefined') {
+          window.addEventListener('resize', update);
+          return () => window.removeEventListener('resize', update);
+        }
+        const observer = new ResizeObserver(update);
+        observer.observe(wrap);
+        return () => observer.disconnect();
+      }, []);
       const persistedRef = useRef(new Set());
       const saveTimerRef = useRef(null);
       photosRef.current = photos;
@@ -1525,34 +1551,35 @@ window.__ModuleLoader__.load({
             ) : null
           ),
 
-          /* 中栏：真实预览 */
+          /* 中栏：手机尺寸的真实预览 */
           h('main', { className: 'lb-pane lb-center' },
             h('div', { className: 'lb-preview-bar' },
               h('span', { className: 'lb-preview-label' }, t('preview')),
-              h('span', { className: 'lb-preview-hint' }, t('hint'))),
-            h('div', { className: 'lb-frame-wrap' },
-              restoring
-                ? h('div', { className: 'lb-frame-empty' },
-                    h('strong', null, '正在恢复草稿…'),
-                    h('span', null, '上次的图片和文案会从这里继续。'))
-                : photos.length
-                  ? h('iframe', {
-                      ref: iframeRef,
-                      className: 'lb-frame',
-                      title: t('preview'),
-                      onLoad: () => {
-                        setFrameReady(true);
-                        const pending = pendingPageRef.current;
-                        if (pending != null) {
-                          pendingPageRef.current = null;
-                          const win = iframeRef.current && iframeRef.current.contentWindow;
-                          if (win && win.__lbGoto) win.__lbGoto(pending);
+              h('span', { className: 'lb-preview-hint' }, `${PHONE_W} × ${PHONE_H}`)),
+            h('div', { className: 'lb-frame-wrap', ref: wrapRef },
+              h('div', { className: 'lb-phone', style: { transform: `scale(${phoneScale})` } },
+                restoring
+                  ? h('div', { className: 'lb-frame-empty' },
+                      h('strong', null, '正在恢复草稿…'),
+                      h('span', null, '上次的图片和文案会从这里继续。'))
+                  : photos.length
+                    ? h('iframe', {
+                        ref: iframeRef,
+                        className: 'lb-frame',
+                        title: t('preview'),
+                        onLoad: () => {
+                          setFrameReady(true);
+                          const pending = pendingPageRef.current;
+                          if (pending != null) {
+                            pendingPageRef.current = null;
+                            const win = iframeRef.current && iframeRef.current.contentWindow;
+                            if (win && win.__lbGoto) win.__lbGoto(pending);
+                          }
                         }
-                      }
-                    })
-                  : h('div', { className: 'lb-frame-empty' },
-                      h('strong', null, t('drop')),
-                      h('span', null, t('coverTip'))))),
+                      })
+                      : h('div', { className: 'lb-frame-empty' },
+                          h('strong', null, t('drop')),
+                          h('span', null, t('coverTip')))))),
 
           /* 右栏 */
           h('aside', { className: 'lb-pane lb-right' },
@@ -1637,7 +1664,8 @@ window.__ModuleLoader__.load({
       '.lb-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex:none}',
       '.lb-preview-label{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary)}',
       '.lb-preview-hint{font-size:11px;color:var(--dsw-alias-label-secondary);opacity:.8}',
-      '.lb-frame-wrap{flex:1;min-height:0;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-base)}',
+      '.lb-frame-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}',
+      '.lb-phone{position:relative;flex:none;width:390px;height:844px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 34px rgba(0,0,0,.26);transform-origin:center center;will-change:transform}',
       '.lb-frame{width:100%;height:100%;border:0;display:block;background:#fff}',
       '.lb-frame-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary)}',
       '.lb-frame-empty strong{font-size:14px;color:var(--dsw-alias-label-primary)}',
