@@ -53,6 +53,13 @@ window.__ModuleLoader__.load({
         needPhotos: '请先拖入至少一张图片。',
         popupBlocked: '浏览器拦截了新窗口，请允许弹窗后重试，或直接导出 ZIP。',
         hint: '预览里的文字可以直接点击修改。',
+        newBook: '＋ 新建',
+        newBookTitle: '新图册名称',
+        newBookPlaceholder: '例如：2026 春夏图册',
+        newBookEmpty: '不填则先用「新建图册」',
+        createBook: '创建',
+        cancelBook: '取消',
+        bookCreated: '已新建图册',
         look: 'LOOK',
         cover: '封面',
         toc: '目录',
@@ -175,6 +182,13 @@ window.__ModuleLoader__.load({
         needPhotos: 'Drop at least one image first.',
         popupBlocked: 'The browser blocked the new window. Allow pop-ups and retry, or export the ZIP instead.',
         hint: 'Click any text in the preview to edit it.',
+        newBook: '＋ New',
+        newBookTitle: 'New lookbook name',
+        newBookPlaceholder: 'For example: Spring 2026',
+        newBookEmpty: 'Leave it empty to start with “New lookbook”',
+        createBook: 'Create',
+        cancelBook: 'Cancel',
+        bookCreated: 'Lookbook created',
         look: 'LOOK',
         cover: 'Cover',
         toc: 'Contents',
@@ -1397,6 +1411,10 @@ window.__ModuleLoader__.load({
       const [projects, setProjects] = useState([]);
       const [projectId, setProjectId] = useState('');
       const [deleteArm, setDeleteArm] = useState('');
+      // 新建图册时先问名字：naming 打开输入行，newTitle 是它的内容。
+      const [naming, setNaming] = useState(false);
+      const [newTitle, setNewTitle] = useState('');
+      const newTitleRef = useRef(null);
       const [editingPath, setEditingPath] = useState('');
       const [restoreArm, setRestoreArm] = useState(false);
 
@@ -1459,6 +1477,13 @@ window.__ModuleLoader__.load({
       const saveTimerRef = useRef(null);
       photosRef.current = photos;
       configRef.current = config;
+
+      // 打开「新建」输入行后直接聚焦，键盘输入就能起名。
+      useEffect(() => {
+        if (!naming) return;
+        const input = newTitleRef.current;
+        if (input && typeof input.focus === 'function') input.focus();
+      }, [naming]);
 
       const specLabels = useMemo(
         () => (String(getLang() || 'zh').indexOf('zh') === 0 ? SPEC_LABELS_ZH : ['Style no.', 'Colour', 'Fabric', 'Fit', 'Details']),
@@ -1673,15 +1698,17 @@ window.__ModuleLoader__.load({
       }, []);
 
       /* ---- 新建 / 切换 / 删除图册 ---- */
-      const createEmptyProject = async () => {
+      const createEmptyProject = async name => {
         const id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const now = Date.now();
+        // 图册名就是封面标题，所以新建时起的名字会同时成为封面标题。
+        const bookTitle = String(name == null ? '' : name).trim().slice(0, 60) || '新建图册';
         const project = {
           id,
-          name: '新建图册',
+          name: bookTitle,
           order: [],
           meta: [],
-          config: { ...DEFAULT_CONFIG, title: '新建图册' },
+          config: { ...DEFAULT_CONFIG, title: bookTitle },
           createdAt: now,
           updatedAt: now
         };
@@ -1694,7 +1721,7 @@ window.__ModuleLoader__.load({
         setProjectId(id);
         setPhotos([]);
         setSelectedId('');
-        setConfig({ ...DEFAULT_CONFIG, title: '新建图册' });
+        setConfig({ ...DEFAULT_CONFIG, title: bookTitle });
         setPublishMsg('');
         setPublishError('');
         setConflict(null);
@@ -1706,12 +1733,14 @@ window.__ModuleLoader__.load({
         return id;
       };
 
-      const newProject = async () => {
+      const newProject = async name => {
         if (publishLockedRef.current) { setStatus(t('switchLocked')); return; }
         await persistDraft();
         revokeAll();
-        await createEmptyProject();
-        setStatus('已新建图册');
+        await createEmptyProject(name);
+        setNaming(false);
+        setNewTitle('');
+        setStatus(t('bookCreated'));
       };
 
       const switchProject = async id => {
@@ -2756,13 +2785,42 @@ window.__ModuleLoader__.load({
               }, projects.length
                 ? projects.map(item => h('option', { key: item.id, value: item.id }, `${item.name || '未命名图册'} · ${formatTime(item.updatedAt)}`))
                 : h('option', { value: '' }, '新建图册')),
-              h('button', {
+              naming ? h('span', { className: 'lb-newbook' },
+                h('input', {
+                  className: 'lb-project-select',
+                  ref: newTitleRef,
+                  value: newTitle,
+                  placeholder: t('newBookPlaceholder'),
+                  maxLength: 60,
+                  'aria-label': t('newBookTitle'),
+                  autoComplete: 'off',
+                  spellCheck: false,
+                  disabled: publishLocked,
+                  onChange: e => setNewTitle(e.target.value),
+                  onKeyDown: e => {
+                    if (e.key === 'Enter') { e.preventDefault(); newProject(newTitle); }
+                    else if (e.key === 'Escape') { e.preventDefault(); setNaming(false); setNewTitle(''); }
+                  }
+                }),
+                h('button', {
+                  className: 'lb-btn lb-btn-sm lb-btn-primary',
+                  type: 'button',
+                  disabled: publishLocked,
+                  onClick: () => newProject(newTitle),
+                  title: t('newBookEmpty')
+                }, t('createBook')),
+                h('button', {
+                  className: 'lb-btn lb-btn-sm',
+                  type: 'button',
+                  onClick: () => { setNaming(false); setNewTitle(''); }
+                }, t('cancelBook'))
+              ) : h('button', {
                 className: 'lb-btn lb-btn-sm',
                 type: 'button',
                 disabled: publishLocked,
-                onClick: newProject,
-                title: publishLocked ? t('switchLocked') : '新建一本图册'
-              }, '＋ 新建'),
+                onClick: () => { setNaming(true); setNewTitle(''); },
+                title: publishLocked ? t('switchLocked') : t('newBookTitle')
+              }, t('newBook')),
               h('button', {
                 className: 'lb-btn lb-btn-sm' + (deleteArm && deleteArm === projectId ? ' lb-danger' : ''),
                 type: 'button',
@@ -3162,6 +3220,8 @@ window.__ModuleLoader__.load({
       '.lb-actions{display:flex;gap:8px;flex:none;align-items:center}',
       '.lb-projects{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}',
       '.lb-project-select{max-width:250px;padding:4px 7px;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px}',
+      '.lb-newbook{display:flex;gap:6px;align-items:center;flex-wrap:wrap}',
+      '.lb-newbook .lb-project-select{width:190px;max-width:190px}',
       '.lb-btn-sm{padding:4px 9px;font-size:12px}',
       '.lb-danger{border-color:var(--dsw-alias-state-error-primary)!important;color:var(--dsw-alias-state-error-primary)!important}',
       '.lb-saved{font-size:11px;color:var(--dsw-alias-state-success-primary);white-space:nowrap}',
