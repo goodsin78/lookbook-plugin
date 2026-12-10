@@ -683,7 +683,7 @@ window.__ModuleLoader__.load({
           '--radius-card', '--radius-button', '--radius-dialog', '--cover-text', '--cover-shade-alpha',
           '--cover-shade-rgb', '--btn-line', '--btn-bg', '--btn-fg', '--btn-bg-hover', '--btn-fg-hover'
         ].forEach(function (name) { root.style.removeProperty(name); });
-        themeVars(c).forEach(function (pair) { root.style.setProperty(pair[0], pair[1]); });
+        (next.themeVars || []).forEach(function (pair) { root.style.setProperty(pair[0], pair[1]); });
 
         var cover = document.querySelector('.cover');
         if (cover && next.coverSrc) cover.style.setProperty('--cover-image', "url('" + next.coverSrc + "')");
@@ -1588,6 +1588,7 @@ window.__ModuleLoader__.load({
         },
         photos: photosRef.current.map(p => ({ caption: p.caption, note: p.note, detail: p.detail || '', specs: p.specs, src: p.previewUrl || p.url })),
         coverSrc: photosRef.current[0] ? (photosRef.current[0].previewUrl || photosRef.current[0].url) : '',
+        themeVars: themeVars(configRef.current),
         styles: (() => {
           const source = configRef.current.textStyles || {};
           const out = {};
