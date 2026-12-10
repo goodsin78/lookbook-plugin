@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@goodsin78/dsh-lookbook-studio',
+  id: '@local/dsh-lookbook-studio',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -56,7 +56,80 @@ window.__ModuleLoader__.load({
         look: 'LOOK',
         cover: '封面',
         toc: '目录',
-        end: '结束页'
+        end: '结束页',
+        publishOpen: '发布到 Cloudflare Pages',
+        publishSubtitle: '连接一次账号，之后每本图册都能一键发布并拿到分享链接。',
+        publishConnected: '已连接',
+        publishDisconnected: '未连接',
+        publishLoading: '正在读取连接状态…',
+        accountId: 'Account ID',
+        accountIdPlaceholder: 'Cloudflare 控制台右侧的 Account ID',
+        apiToken: 'API Token',
+        tokenPlaceholder: '权限选 Cloudflare Pages: Edit',
+        tokenSavedPlaceholder: '已保存；留空使用已保存的 Token',
+        save: '保存',
+        test: '测试连接',
+        disconnect: '断开',
+        saving: '正在保存…',
+        testing: '正在测试…',
+        disconnecting: '正在断开…',
+        connectionSaved: '已保存并验证连接，Token 已从输入框清除。',
+        connectionExists: '本机已保存连接记录；填入 Token 可重新校验。',
+        disconnected: '已断开，本机不再保存这个账号的 Token。',
+        tokenNote: 'Token 只保存在本机 DSH 凭据里，不会写进浏览器草稿，也不会出现在分享的网页中。',
+        accountChanged: '账号已更换：之前绑定的项目需要重新确认后再发布。',
+        projectName: 'Pages 项目名',
+        projectNamePlaceholder: '例如 my-lookbook',
+        projectNameHint: '项目名会成为 https://<项目名>.pages.dev；只能用小写字母、数字和连字符。',
+        publishPublic: '发布会把图册公开到互联网：任何拿到链接的人都能打开。图片只在你点击发布后，经本机发送到你的 Cloudflare 账号。',
+        publish: '发布',
+        updatePublish: '更新发布',
+        publishing: '正在发布…',
+        preparing: '正在准备图册文件…',
+        uploading: '正在上传并发布…',
+        needConnection: '请先填写 Account ID 和 API Token 并保存连接。',
+        needProjectName: '请填写合法的 Pages 项目名（小写字母、数字、连字符）。',
+        needPhotosPublish: '请先拖入至少一张图片。',
+        conflictTitle: '项目名已被占用',
+        conflictBody: 'Cloudflare 上已经有名为「{name}」的项目。勾选下方选项才会复用它，并覆盖其中的文件。',
+        reuse: '我确认复用并覆盖这个已有项目',
+        reusePublish: '确认复用并发布',
+        stageQueued: '排队中',
+        stageValidating: '正在校验文件',
+        stageHashing: '正在计算文件指纹',
+        stageUploading: '正在上传文件',
+        stageCreating: '正在创建项目',
+        stageDeploying: '正在部署',
+        stageDone: '发布完成',
+        stageFailed: '发布失败',
+        jobStarted: '已开始发布…',
+        jobResume: '已恢复上次未完成的发布。',
+        jobOtherBook: '正在发布「{name}」，完成后会自动记录到对应的图册。',
+        jobFailed: '发布失败：{message}',
+        published: '发布成功，分享链接已生成。',
+        lastPublished: '上次发布的链接',
+        boundTo: '已绑定项目：{name}',
+        copyUrl: '复制链接',
+        copied: '链接已复制',
+        copyFailed: '复制失败，请手动选中链接复制。',
+        openUrl: '打开',
+        switchLocked: '发布进行中，完成前不能切换或删除图册。',
+        sessionExpired: '连接已过期，请刷新页面后重试。',
+        serviceUnavailable: '连接不上本机发布服务，请确认插件已更新。',
+        errInvalidRequest: '请求无效，请重试。',
+        errAccountId: 'Account ID 格式不正确。',
+        errToken: 'Token 无效或缺少 Cloudflare Pages: Edit 权限。',
+        errCredentials: 'Cloudflare 没有接受这组账号和 Token。',
+        errUnreachable: '无法连接 Cloudflare，请检查网络后重试。',
+        errNotConnected: '请先保存连接。',
+        errProjectName: '项目名不合法：只能用小写字母、数字和连字符。',
+        errJobNotFound: '发布任务已失效，请重新发布。',
+        errDeployInProgress: '已有一本图册正在发布，请等它完成。',
+        errTooLarge: '图册文件超过单次上传上限（40 MB），请减少图片或先压缩。',
+        errUnsupportedFile: '图册里包含不支持上传的文件类型。',
+        errInvalidPath: '图册文件名不合法，请重新导入图片后重试。',
+        compressing: '正在压缩图片',
+        packing: '正在打包'
       },
       en: {
         launcher: 'Lookbook studio',
@@ -105,7 +178,80 @@ window.__ModuleLoader__.load({
         look: 'LOOK',
         cover: 'Cover',
         toc: 'Contents',
-        end: 'End'
+        end: 'End',
+        publishOpen: 'Publish to Cloudflare Pages',
+        publishSubtitle: 'Connect an account once, then publish each lookbook in one click and get a share link.',
+        publishConnected: 'Connected',
+        publishDisconnected: 'Not connected',
+        publishLoading: 'Reading connection state…',
+        accountId: 'Account ID',
+        accountIdPlaceholder: 'The Account ID shown in the Cloudflare dashboard',
+        apiToken: 'API token',
+        tokenPlaceholder: 'Scope: Cloudflare Pages: Edit',
+        tokenSavedPlaceholder: 'Saved; leave blank to use the saved token',
+        save: 'Save',
+        test: 'Test connection',
+        disconnect: 'Disconnect',
+        saving: 'Saving…',
+        testing: 'Testing…',
+        disconnecting: 'Disconnecting…',
+        connectionSaved: 'Connection saved and verified. The token was cleared from the field.',
+        connectionExists: 'A connection is saved on this machine; enter a token to verify it again.',
+        disconnected: 'Disconnected. The token is no longer stored on this machine.',
+        tokenNote: 'The token is stored only in local DSH credentials. It is never written into browser drafts or the published page.',
+        accountChanged: 'The account changed: the previously bound project needs to be confirmed again before publishing.',
+        projectName: 'Pages project name',
+        projectNamePlaceholder: 'for example my-lookbook',
+        projectNameHint: 'The name becomes https://<project-name>.pages.dev; lowercase letters, digits and hyphens only.',
+        publishPublic: 'Publishing makes the lookbook public on the internet: anyone with the link can open it. Images are sent from this machine to your Cloudflare account only when you click publish.',
+        publish: 'Publish',
+        updatePublish: 'Update',
+        publishing: 'Publishing…',
+        preparing: 'Preparing lookbook files…',
+        uploading: 'Uploading and publishing…',
+        needConnection: 'Enter an Account ID and API token and save the connection first.',
+        needProjectName: 'Enter a valid Pages project name (lowercase letters, digits, hyphens).',
+        needPhotosPublish: 'Add at least one image first.',
+        conflictTitle: 'Project name already exists',
+        conflictBody: 'A project named "{name}" already exists on Cloudflare. Tick the option below to reuse it and overwrite its files.',
+        reuse: 'I understand this reuses and overwrites the existing project',
+        reusePublish: 'Reuse and publish',
+        stageQueued: 'Queued',
+        stageValidating: 'Validating files',
+        stageHashing: 'Hashing files',
+        stageUploading: 'Uploading files',
+        stageCreating: 'Creating project',
+        stageDeploying: 'Deploying',
+        stageDone: 'Published',
+        stageFailed: 'Publish failed',
+        jobStarted: 'Publishing started…',
+        jobResume: 'Resumed the unfinished publish from last time.',
+        jobOtherBook: 'Publishing "{name}"; the result will be recorded on its own lookbook.',
+        jobFailed: 'Publish failed: {message}',
+        published: 'Published successfully. The share link is ready.',
+        lastPublished: 'Last published link',
+        boundTo: 'Bound project: {name}',
+        copyUrl: 'Copy link',
+        copied: 'Link copied',
+        copyFailed: 'Could not copy; select the link and copy it manually.',
+        openUrl: 'Open',
+        switchLocked: 'A publish is in progress; lookbooks cannot be switched or deleted until it finishes.',
+        sessionExpired: 'The connection expired. Refresh the page and try again.',
+        serviceUnavailable: 'Could not reach the local publishing service. Check that the plugin is up to date.',
+        errInvalidRequest: 'The request was invalid. Try again.',
+        errAccountId: 'The Account ID format is invalid.',
+        errToken: 'The token is invalid or lacks the Cloudflare Pages: Edit permission.',
+        errCredentials: 'Cloudflare did not accept this account and token.',
+        errUnreachable: 'Could not reach Cloudflare. Check the network and try again.',
+        errNotConnected: 'Save a connection first.',
+        errProjectName: 'Invalid project name: use lowercase letters, digits and hyphens only.',
+        errJobNotFound: 'This publishing job is no longer available. Publish again.',
+        errDeployInProgress: 'Another lookbook is publishing. Wait for it to finish.',
+        errTooLarge: 'The lookbook exceeds the 40 MB upload limit. Remove images or compress them first.',
+        errUnsupportedFile: 'The lookbook contains an unsupported file type.',
+        errInvalidPath: 'The lookbook contains an invalid file name. Re-import the images and try again.',
+        compressing: 'Compressing image',
+        packing: 'Packing'
       }
     };
 
@@ -128,6 +274,116 @@ window.__ModuleLoader__.load({
       let ext = match ? match[0].toLowerCase() : '.jpg';
       if (!/^\.(jpe?g|png|webp|gif|bmp|avif)$/.test(ext)) ext = '.jpg';
       return `look-${pad2(index + 1)}${ext}`;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 发布辅助                                                            */
+    /* ------------------------------------------------------------------ */
+    const PROJECT_NAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?$/;
+
+    const STAGE_KEYS = {
+      queued: 'stageQueued',
+      validating: 'stageValidating',
+      hashing: 'stageHashing',
+      uploading: 'stageUploading',
+      creating: 'stageCreating',
+      deploying: 'stageDeploying',
+      done: 'stageDone',
+      failed: 'stageFailed'
+    };
+
+    function fillText(template, values) {
+      return String(template == null ? '' : template).replace(/\{(\w+)\}/g, (match, key) => (
+        values && values[key] != null ? String(values[key]) : ''
+      ));
+    }
+
+    // Pages 项目名只能是小写字母、数字和连字符；把用户输入或图册标题规范化。
+    function projectSlug(value) {
+      return String(value || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[\s_]+/g, '-')
+        .replace(/[^a-z0-9-]/g, '')
+        .replace(/-+/g, '-')
+        .replace(/^-+/, '')
+        .slice(0, 58)
+        .replace(/-+$/, '');
+    }
+
+    // 中文标题会被 projectSlug 清空；给每本图册一个稳定的 ASCII 兜底项目名，
+    // 这样不填也能直接发布，用户仍可在输入框里改成自己想要的。
+    function fallbackProjectName(bookId) {
+      const tail = String(bookId || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(-6);
+      return 'lookbook-' + (tail || 'site');
+    }
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function normalizeJob(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const status = String(raw.status || '').toLowerCase();
+      return {
+        id: String(raw.id || ''),
+        status: status === 'completed' ? 'success' : status,
+        stage: String(raw.stage || ''),
+        progress: Math.max(0, Math.min(100, Math.round(Number(raw.progress) || 0))),
+        message: String(raw.message || ''),
+        projectName: String(raw.projectName || ''),
+        accountId: String(raw.accountId || ''),
+        url: raw.url ? String(raw.url) : '',
+        deploymentUrl: raw.deploymentUrl ? String(raw.deploymentUrl) : '',
+        error: raw.error ? String(raw.error) : '',
+        errorCode: raw.errorCode ? String(raw.errorCode) : '',
+        reused: !!raw.reused,
+        createdAt: raw.createdAt || '',
+        updatedAt: raw.updatedAt || ''
+      };
+    }
+
+    // 发布接口是本机 Host 注册的精确路由（Host 侧用 ctx.connection.fetch.register）。
+    // 浏览器用同源 Cookie 认证访问；Token 只在 configure 请求体里出现，不落本地。
+    function createLookbookApi() {
+      const request = async (path, init) => {
+        const options = { credentials: 'same-origin', cache: 'no-store', ...(init || {}) };
+        if (options.body) {
+          options.headers = { 'content-type': 'application/json', ...(options.headers || {}) };
+        }
+        let response;
+        try {
+          response = await fetch('/lookbook/api/' + path, options);
+        } catch (error) {
+          throw Object.assign(new Error('network'), { code: 'network' });
+        }
+        let payload = null;
+        try { payload = await response.json(); } catch (error) { payload = null; }
+        if (response.status === 401 || response.status === 403) {
+          throw Object.assign(new Error('unauthorized'), { code: 'unauthorized', status: response.status });
+        }
+        if (!response.ok || (payload && payload.ok === false)) {
+          const detail = (payload && payload.error) || {};
+          throw Object.assign(new Error(detail.message || ('HTTP ' + response.status)), {
+            code: detail.code || ('http-' + response.status),
+            status: response.status,
+            details: detail
+          });
+        }
+        return payload || {};
+      };
+      return {
+        state: () => request('state'),
+        configure: (accountId, token) => request('configure', { method: 'POST', body: JSON.stringify({ accountId, token }) }),
+        disconnect: () => request('disconnect', { method: 'POST' }),
+        deploy: payload => request('deploy', { method: 'POST', body: JSON.stringify(payload) }),
+        job: id => request('job?id=' + encodeURIComponent(id))
+      };
     }
 
     // 系统字体栈：不内嵌字体文件，靠各平台已有字体，跨设备会有回退差异
@@ -1126,7 +1382,7 @@ window.__ModuleLoader__.load({
     /* ------------------------------------------------------------------ */
     /* 主面板                                                              */
     /* ------------------------------------------------------------------ */
-    function StudioPanel({ t, getLang }) {
+    function StudioPanel({ t, getLang, api }) {
       const [photos, setPhotos] = useState([]);
       const [config, setConfig] = useState(() => ({ ...DEFAULT_CONFIG }));
       const [selectedId, setSelectedId] = useState('');
@@ -1144,6 +1400,21 @@ window.__ModuleLoader__.load({
       const [editingPath, setEditingPath] = useState('');
       const [restoreArm, setRestoreArm] = useState(false);
 
+      // 发布面板：Token 只存在于这个组件的 state 里，保存成功后立即清空。
+      const [publishOpen, setPublishOpen] = useState(false);
+      const [conn, setConn] = useState({ loaded: false, connected: false, accountId: '' });
+      const [accountDraft, setAccountDraft] = useState('');
+      const [tokenDraft, setTokenDraft] = useState('');
+      const [connBusy, setConnBusy] = useState('');
+      const [publishMsg, setPublishMsg] = useState('');
+      const [publishError, setPublishError] = useState('');
+      const [deploying, setDeploying] = useState(false);
+      const [job, setJob] = useState(null);
+      const [jobBookId, setJobBookId] = useState('');
+      const [conflict, setConflict] = useState(null);
+      const [reuse, setReuse] = useState(false);
+      const [copiedUrl, setCopiedUrl] = useState('');
+
       const iframeRef = useRef(null);
       const fileInputRef = useRef(null);
       const photosRef = useRef(photos);
@@ -1152,7 +1423,18 @@ window.__ModuleLoader__.load({
       const dragIndexRef = useRef(-1);
       const pendingPageRef = useRef(null);
       const wrapRef = useRef(null);
+      const copyTimerRef = useRef(null);
+      const connRef = useRef(conn);
+      const jobBookIdRef = useRef('');
+      const publishLockedRef = useRef(false);
       const [phoneScale, setPhoneScale] = useState(1);
+
+      connRef.current = conn;
+      jobBookIdRef.current = jobBookId;
+
+      const activeJob = job && (job.status === 'queued' || job.status === 'running') ? job : null;
+      const publishLocked = !!activeJob || deploying;
+      publishLockedRef.current = publishLocked;
 
       // 手机画框按可用空间等比缩放
       useEffect(() => {
@@ -1255,6 +1537,11 @@ window.__ModuleLoader__.load({
         setPhotos(loaded);
         setSelectedId(loaded.length ? loaded[0].id : '');
         setConfig({ ...DEFAULT_CONFIG, ...(project.config || {}) });
+        setPublishMsg('');
+        setPublishError('');
+        setConflict(null);
+        setReuse(false);
+        setCopiedUrl('');
         currentPageRef.current = 0;
         setStructureVersion(v => v + 1);
         return true;
@@ -1408,6 +1695,11 @@ window.__ModuleLoader__.load({
         setPhotos([]);
         setSelectedId('');
         setConfig({ ...DEFAULT_CONFIG, title: '新建图册' });
+        setPublishMsg('');
+        setPublishError('');
+        setConflict(null);
+        setReuse(false);
+        setCopiedUrl('');
         setStructureVersion(v => v + 1);
         setProjects(prev => sortProjects([project].concat(prev.filter(item => item.id !== id))));
         setSavedAt('');
@@ -1415,6 +1707,7 @@ window.__ModuleLoader__.load({
       };
 
       const newProject = async () => {
+        if (publishLockedRef.current) { setStatus(t('switchLocked')); return; }
         await persistDraft();
         revokeAll();
         await createEmptyProject();
@@ -1423,6 +1716,7 @@ window.__ModuleLoader__.load({
 
       const switchProject = async id => {
         if (!id || id === projectIdRef.current) return;
+        if (publishLockedRef.current) { setStatus(t('switchLocked')); return; }
         await persistDraft();
         revokeAll();
         const ok = await loadProject(id);
@@ -1433,6 +1727,7 @@ window.__ModuleLoader__.load({
       };
 
       const removeProject = async id => {
+        if (publishLockedRef.current) { setStatus(t('switchLocked')); return; }
         const target = projects.find(item => item.id === id);
         if (!target) return;
         for (const photoId of target.order || []) {
@@ -1702,25 +1997,43 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener('message', onMessage);
       }, []);
 
+      const snapshotConfig = () => {
+        try { return JSON.parse(JSON.stringify(configRef.current)); } catch (error) { return { ...configRef.current }; }
+      };
+
+      const snapshotPhotos = () => photosRef.current.map(photo => ({
+        ...photo,
+        detail: photo.detail || '',
+        specs: (photo.specs || []).map(pair => [pair[0], pair[1]])
+      }));
+
+      // ZIP 与一键发布共用同一套导出准备：压缩图片、生成成品 HTML、取出字节。
+      const prepareExport = async (cfg, list, onProgress) => {
+        const encoded = [];
+        for (let i = 0; i < list.length; i++) {
+          if (onProgress) onProgress(`${t('compressing')} ${i + 1}/${list.length}…`);
+          encoded.push(await encodeForWeb(list[i].file, EXPORT_EDGE));
+        }
+        const names = list.map((photo, i) => safeName(i, encoded[i].fileName));
+        const exportPhotos = list.map((photo, i) => ({ ...photo, src: 'assets/' + names[i] }));
+        const html = buildHtml({ config: cfg, photos: exportPhotos }, { editable: false, assetPrefix: 'assets/', detailLabel: t('detailBtn') });
+        const htmlBytes = new TextEncoder().encode(html);
+        const images = [];
+        for (let i = 0; i < list.length; i++) {
+          if (onProgress) onProgress(`${t('packing')} ${i + 1}/${list.length}…`);
+          images.push({ name: names[i], bytes: new Uint8Array(await encoded[i].blob.arrayBuffer()) });
+        }
+        return { html, htmlBytes, images };
+      };
+
       const exportZip = async () => {
-        if (!photos.length) { setStatus(t('needPhotos')); return; }
+        if (!photosRef.current.length) { setStatus(t('needPhotos')); return; }
         if (exporting) return;
         setExporting(true);
         try {
-          // 先把大图压到网页适用的尺寸，避免 ZIP 上百 MB
-          const encoded = [];
-          for (let i = 0; i < photos.length; i++) {
-            setStatus(`正在压缩图片 ${i + 1}/${photos.length}…`);
-            encoded.push(await encodeForWeb(photos[i].file, EXPORT_EDGE));
-          }
-          const names = photos.map((p, i) => safeName(i, encoded[i].fileName));
-          const exportPhotos = photos.map((p, i) => ({ ...p, src: 'assets/' + names[i] }));
-          const html = buildHtml({ config, photos: exportPhotos }, { editable: false, assetPrefix: 'assets/', detailLabel: t('detailBtn') });
-          const entries = [{ name: 'index.html', data: new TextEncoder().encode(html) }];
-          for (let i = 0; i < photos.length; i++) {
-            setStatus(`正在打包 ${i + 1}/${photos.length}…`);
-            entries.push({ name: 'assets/' + names[i], data: new Uint8Array(await encoded[i].blob.arrayBuffer()) });
-          }
+          const prepared = await prepareExport(snapshotConfig(), snapshotPhotos(), text => setStatus(text));
+          const entries = [{ name: 'index.html', data: prepared.htmlBytes }];
+          prepared.images.forEach(image => entries.push({ name: 'assets/' + image.name, data: image.bytes }));
           const blob = makeZip(entries);
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
@@ -1734,9 +2047,472 @@ window.__ModuleLoader__.load({
         } catch (error) {
           setStatus(String((error && error.message) || error));
         } finally {
-          setExporting(false);
+          if (mountedRef.current) setExporting(false);
         }
       };
+
+      /* ---- 发布到 Cloudflare Pages ---- */
+      const persistBookPublish = async (bookId, patch) => {
+        if (!bookId) return false;
+        try {
+          const record = await idb('projects', 'readonly', store => store.get(bookId));
+          if (!record) return false;
+          const previous = (record.config && record.config.publish) || {};
+          record.config = { ...(record.config || {}), publish: { ...previous, ...patch } };
+          record.updatedAt = Date.now();
+          await idb('projects', 'readwrite', store => store.put(record));
+          if (mountedRef.current) {
+            setProjects(list => list.map(item => (
+              item.id === bookId ? { ...item, config: record.config, updatedAt: record.updatedAt } : item
+            )));
+          }
+          return true;
+        } catch (error) {
+          return false;
+        }
+      };
+
+      const applyJobResult = async (next, bookId) => {
+        if (!next || next.status !== 'success' || !next.url) return false;
+        const binding = {
+          projectName: next.projectName || '',
+          url: next.url,
+          accountId: next.accountId || connRef.current.accountId || '',
+          at: Date.now()
+        };
+        if (bookId && bookId === projectIdRef.current) {
+          if (!mountedRef.current) return false;
+          setConfig(prev => {
+            const publish = prev.publish || {};
+            return {
+              ...prev,
+              publish: {
+                ...publish,
+                name: next.projectName || publish.name || '',
+                lastJobId: next.id,
+                binding
+              }
+            };
+          });
+          return true;
+        }
+        const patch = { lastJobId: next.id, binding };
+        if (next.projectName) patch.name = next.projectName;
+        return persistBookPublish(bookId, patch);
+      };
+
+      const jobErrorMessage = next => {
+        const map = {
+          'project-exists': t('conflictTitle'),
+          'cloudflare-unauthorized': t('errToken'),
+          'cloudflare-unreachable': t('errUnreachable'),
+          'not-connected': t('errNotConnected'),
+          'invalid-project-name': t('errProjectName'),
+          'job-not-found': t('errJobNotFound'),
+          'too-large': t('errTooLarge'),
+          'unsupported-file': t('errUnsupportedFile'),
+          'invalid-path': t('errInvalidPath')
+        };
+        return map[next && next.errorCode] || (next && next.error) || (next && next.message) || t('stageFailed');
+      };
+
+      const describeError = error => {
+        if (!error) return t('serviceUnavailable');
+        if (error.code === 'unauthorized') return t('sessionExpired');
+        if (error.code === 'network') return t('serviceUnavailable');
+        const map = {
+          'invalid-request': t('errInvalidRequest'),
+          'invalid-account-id': t('errAccountId'),
+          'invalid-token': t('errToken'),
+          'invalid-credentials': t('errCredentials'),
+          'cloudflare-unauthorized': t('errToken'),
+          'cloudflare-unreachable': t('errUnreachable'),
+          'not-connected': t('errNotConnected'),
+          'invalid-project-name': t('errProjectName'),
+          'job-not-found': t('errJobNotFound'),
+          'deploy-in-progress': t('errDeployInProgress'),
+          'too-large': t('errTooLarge'),
+          'unsupported-file': t('errUnsupportedFile'),
+          'invalid-path': t('errInvalidPath')
+        };
+        return map[error.code] || error.message || t('serviceUnavailable');
+      };
+
+      const finishJob = async (next, bookId, quiet) => {
+        if (!next) return;
+        jobBookIdRef.current = bookId;
+        if (mountedRef.current) {
+          setJob(next);
+          setJobBookId(bookId);
+        }
+        // 任务可能属于另一本图册：只把结果写回它自己的记录，绝不改动当前图册的提示和绑定。
+        const isCurrentBook = !bookId || bookId === projectIdRef.current;
+        if (next.status === 'success') {
+          await applyJobResult(next, bookId);
+          if (!quiet && mountedRef.current && isCurrentBook) {
+            setPublishMsg(t('published'));
+            setPublishError('');
+            setConflict(null);
+            setReuse(false);
+          }
+          return;
+        }
+        if (next.status === 'failed' && mountedRef.current && isCurrentBook) {
+          if (next.errorCode === 'project-exists') {
+            setConflict({ projectName: next.projectName || '' });
+            setPublishError('');
+            setPublishMsg('');
+          } else {
+            setPublishError(fillText(t('jobFailed'), { message: jobErrorMessage(next) }));
+            setPublishMsg('');
+          }
+        }
+      };
+
+      const saveConnection = async testOnly => {
+        if (connBusy || publishLockedRef.current) return;
+        const accountId = accountDraft.trim().toLowerCase();
+        const token = tokenDraft.trim();
+        if (!/^[0-9a-f]{32}$/i.test(accountId)) {
+          setPublishError(t('errAccountId'));
+          return;
+        }
+        if (!token) {
+          if (testOnly && connRef.current.connected && accountId === connRef.current.accountId) {
+            setConnBusy('test');
+            setPublishError('');
+            try {
+              const data = await api.state();
+              if (!mountedRef.current) return;
+              const next = { loaded: true, connected: !!data.connected, accountId: data.accountId ? String(data.accountId) : accountId };
+              connRef.current = next;
+              setConn(next);
+              setPublishMsg(next.connected ? t('connectionExists') : t('needConnection'));
+            } catch (error) {
+              if (mountedRef.current) {
+                setPublishError(describeError(error));
+                setPublishMsg('');
+              }
+            } finally {
+              if (mountedRef.current) setConnBusy('');
+            }
+            return;
+          }
+          setPublishError(t('errToken'));
+          return;
+        }
+        setConnBusy(testOnly ? 'test' : 'save');
+        setPublishError('');
+        setPublishMsg(testOnly ? t('testing') : t('saving'));
+        try {
+          const data = await api.configure(accountId, token);
+          if (!mountedRef.current) return;
+          const nextAccount = data.accountId ? String(data.accountId) : accountId;
+          const previousAccount = connRef.current.accountId;
+          const next = { loaded: true, connected: true, accountId: nextAccount };
+          connRef.current = next;
+          setConn(next);
+          setAccountDraft(nextAccount);
+          // 保存成功后立刻清空 Token，避免它继续留在页面或后续状态里。
+          setTokenDraft('');
+          setConflict(null);
+          setReuse(false);
+          setPublishMsg(previousAccount && previousAccount !== nextAccount ? t('accountChanged') : t('connectionSaved'));
+        } catch (error) {
+          if (mountedRef.current) {
+            setPublishError(describeError(error));
+            setPublishMsg('');
+          }
+        } finally {
+          if (mountedRef.current) setConnBusy('');
+        }
+      };
+
+      const disconnectAccount = async () => {
+        if (connBusy || publishLockedRef.current) return;
+        setConnBusy('disconnect');
+        setPublishError('');
+        try {
+          await api.disconnect();
+          if (!mountedRef.current) return;
+          const next = { loaded: true, connected: false, accountId: '' };
+          connRef.current = next;
+          setConn(next);
+          setTokenDraft('');
+          setConflict(null);
+          setReuse(false);
+          setPublishMsg(t('disconnected'));
+        } catch (error) {
+          if (mountedRef.current) {
+            setPublishError(describeError(error));
+            setPublishMsg('');
+          }
+        } finally {
+          if (mountedRef.current) setConnBusy('');
+        }
+      };
+
+      const deployBook = async () => {
+        if (deploying || activeJob) return;
+        if (!connRef.current.connected) { setPublishError(t('needConnection')); return; }
+        if (!photosRef.current.length) { setPublishError(t('needPhotosPublish')); return; }
+        const publish = configRef.current.publish || {};
+        const projectName = projectSlug(publish.name || configRef.current.title || '') || fallbackProjectName(projectIdRef.current);
+        if (!PROJECT_NAME_RE.test(projectName)) { setPublishError(t('needProjectName')); return; }
+        // 本机记录已把这本书绑定到这个项目时，直接更新；只有未绑定的同名项目才需要显式复用。
+        const binding = publish.binding;
+        const boundNow = !!(binding && binding.url && binding.projectName === projectName
+          && (!binding.accountId || binding.accountId === connRef.current.accountId));
+        if (conflict && !reuse) { setPublishError(t('conflictTitle')); return; }
+        const bookId = projectIdRef.current;
+        setDeploying(true);
+        setPublishError('');
+        setPublishMsg(t('preparing'));
+        try {
+          const prepared = await prepareExport(snapshotConfig(), snapshotPhotos(), text => {
+            if (mountedRef.current) setPublishMsg(text);
+          });
+          if (!mountedRef.current) return;
+          setPublishMsg(t('uploading'));
+          const files = [{ path: 'index.html', base64: bytesToBase64(prepared.htmlBytes) }].concat(
+            prepared.images.map(image => ({ path: 'assets/' + image.name, base64: bytesToBase64(image.bytes) }))
+          );
+          const data = await api.deploy({
+            projectName,
+            files,
+            reuse: !!(conflict && reuse) || boundNow
+          });
+          if (!mountedRef.current) return;
+          const next = normalizeJob(data.job);
+          if (!next || !next.id) throw Object.assign(new Error('invalid job'), { code: 'invalid-request' });
+          jobBookIdRef.current = bookId;
+          setJobBookId(bookId);
+          setJob(next);
+          setDeploying(false);
+          setConflict(null);
+          setReuse(false);
+          if (bookId === projectIdRef.current) {
+            setConfig(prev => ({
+              ...prev,
+              publish: { ...(prev.publish || {}), name: projectName, lastJobId: next.id }
+            }));
+          } else {
+            persistBookPublish(bookId, { name: projectName, lastJobId: next.id });
+          }
+          if (next.status === 'queued' || next.status === 'running') {
+            setPublishMsg(t('jobStarted'));
+          } else {
+            await finishJob(next, bookId);
+          }
+        } catch (error) {
+          if (!mountedRef.current) return;
+          setDeploying(false);
+          if (error.code === 'project-exists') {
+            setConflict({ projectName: (error.details && error.details.projectName) || projectName });
+            setPublishError('');
+            setPublishMsg('');
+            return;
+          }
+          if (error.code === 'deploy-in-progress' && error.details && error.details.jobId) {
+            try {
+              const data = await api.job(error.details.jobId);
+              const next = normalizeJob(data.job);
+              if (next && mountedRef.current) {
+                jobBookIdRef.current = bookId;
+                setJobBookId(bookId);
+                setJob(next);
+                if (bookId === projectIdRef.current) {
+                  setConfig(prev => ({
+                    ...prev,
+                    publish: { ...(prev.publish || {}), name: projectName, lastJobId: next.id }
+                  }));
+                } else {
+                  persistBookPublish(bookId, { name: projectName, lastJobId: next.id });
+                }
+                if (next.status === 'queued' || next.status === 'running') {
+                  setPublishMsg(t('jobResume'));
+                } else {
+                  await finishJob(next, bookId);
+                }
+                return;
+              }
+            } catch (inner) {}
+          }
+          setPublishError(describeError(error));
+          setPublishMsg('');
+        }
+      };
+
+      const shareLink = url => {
+        try {
+          const parsed = new URL(String(url || ''));
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+        } catch (error) {
+          return '';
+        }
+      };
+
+      const copyShareUrl = async url => {
+        const href = shareLink(url);
+        if (!href) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(href);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = href;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            const copied = document.execCommand('copy');
+            area.remove();
+            if (!copied) throw new Error('copy failed');
+          }
+          setCopiedUrl(href);
+          setPublishError('');
+          clearTimeout(copyTimerRef.current);
+          copyTimerRef.current = setTimeout(() => { setCopiedUrl(''); }, 2500);
+        } catch (error) {
+          setPublishError(t('copyFailed'));
+        }
+      };
+
+      const openShareUrl = url => {
+        const href = shareLink(url);
+        if (!href) return;
+        const link = document.createElement('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      };
+
+      useEffect(() => () => { clearTimeout(copyTimerRef.current); }, []);
+
+      /* ---- 打开面板时恢复发布状态（可续接未完成任务） ---- */
+      useEffect(() => {
+        if (!restored) return undefined;
+        let cancelled = false;
+        (async () => {
+          try {
+            const data = await api.state();
+            if (cancelled || !mountedRef.current) return;
+            const nextConn = {
+              loaded: true,
+              connected: !!data.connected,
+              accountId: data.accountId ? String(data.accountId) : ''
+            };
+            connRef.current = nextConn;
+            setConn(nextConn);
+            if (nextConn.accountId) setAccountDraft(nextConn.accountId);
+
+            const incoming = normalizeJob(data.job);
+            if (!incoming || !incoming.id) return;
+
+            let bookId = '';
+            let matchedByJobId = false;
+            try {
+              const list = await idb('projects', 'readonly', store => store.getAll());
+              const byId = list.find(item => item.config && item.config.publish && item.config.publish.lastJobId === incoming.id);
+              if (byId) {
+                bookId = byId.id;
+                matchedByJobId = true;
+              } else if (incoming.projectName) {
+                const byName = list.find(item => {
+                  const publish = item.config && item.config.publish;
+                  return publish && (publish.name === incoming.projectName || (publish.binding && publish.binding.projectName === incoming.projectName));
+                });
+                if (byName) bookId = byName.id;
+              }
+            } catch (error) {}
+            if (cancelled || !mountedRef.current) return;
+
+            const active = incoming.status === 'queued' || incoming.status === 'running';
+            if (active) {
+              jobBookIdRef.current = bookId;
+              setJob(incoming);
+              setJobBookId(bookId);
+              setPublishOpen(true);
+              setPublishMsg(t('jobResume'));
+              if (bookId === projectIdRef.current) {
+                setConfig(prev => ({
+                  ...prev,
+                  publish: { ...(prev.publish || {}), name: incoming.projectName || (prev.publish && prev.publish.name) || '', lastJobId: incoming.id }
+                }));
+              } else if (bookId) {
+                const patch = { lastJobId: incoming.id };
+                if (incoming.projectName) patch.name = incoming.projectName;
+                persistBookPublish(bookId, patch);
+              }
+              return;
+            }
+
+            if (incoming.status === 'success' && bookId) {
+              await applyJobResult(incoming, bookId);
+              if (!cancelled && mountedRef.current && bookId === projectIdRef.current) {
+                setJob(incoming);
+                setJobBookId(bookId);
+              }
+              return;
+            }
+
+            if (matchedByJobId && incoming.status === 'failed' && bookId === projectIdRef.current) {
+              setJob(incoming);
+              setJobBookId(bookId);
+              setPublishError(fillText(t('jobFailed'), { message: jobErrorMessage(incoming) }));
+            }
+          } catch (error) {
+            if (cancelled || !mountedRef.current) return;
+            setConn({ loaded: true, connected: false, accountId: '' });
+            setPublishError(describeError(error));
+          }
+        })();
+        return () => { cancelled = true; };
+      }, [restored]);
+
+      /* ---- 轮询发布任务；卸载或换任务时停掉旧轮询 ---- */
+      useEffect(() => {
+        if (!job || !job.id) return undefined;
+        if (job.status !== 'queued' && job.status !== 'running') return undefined;
+        let cancelled = false;
+        let timer = null;
+        let failures = 0;
+        const tick = async () => {
+          try {
+            const data = await api.job(job.id);
+            if (cancelled || !mountedRef.current) return;
+            const next = normalizeJob(data.job);
+            if (!next) throw Object.assign(new Error('invalid job'), { code: 'invalid-request' });
+            failures = 0;
+            setPublishError('');
+            setJob(next);
+            if (next.status === 'queued' || next.status === 'running') {
+              timer = setTimeout(tick, 1200);
+            } else {
+              await finishJob(next, jobBookIdRef.current);
+            }
+          } catch (error) {
+            if (cancelled || !mountedRef.current) return;
+            failures += 1;
+            if (error.code === 'job-not-found') {
+              const failed = { ...job, status: 'failed', errorCode: 'job-not-found', error: error.message };
+              setJob(failed);
+              setPublishError(t('errJobNotFound'));
+              return;
+            }
+            setPublishError(describeError(error));
+            timer = setTimeout(tick, Math.min(1200 * failures, 6000));
+          }
+        };
+        timer = setTimeout(tick, 600);
+        return () => {
+          cancelled = true;
+          clearTimeout(timer);
+        };
+      }, [job && job.id]);
 
       /* ---- 文本框样式 ---- */
       const ROLE_LABEL = {
@@ -1922,6 +2698,31 @@ window.__ModuleLoader__.load({
           }));
       };
 
+      const publishData = config.publish || {};
+      const publishName = publishData.name || '';
+      const effectiveProjectName = projectSlug(publishName || config.title || '') || fallbackProjectName(projectId);
+      const publishBinding = publishData.binding || null;
+      const isBound = !!(publishBinding && publishBinding.url && publishBinding.projectName === effectiveProjectName
+        && (!publishBinding.accountId || !conn.accountId || publishBinding.accountId === conn.accountId));
+      const shareUrl = shareLink(
+        (job && job.status === 'success' && jobBookId && jobBookId === projectId ? job.url : '')
+        || (publishBinding && publishBinding.url)
+        || ''
+      );
+      const canDeploy = !!conn.connected && !!photos.length && !publishLocked
+        && PROJECT_NAME_RE.test(effectiveProjectName) && (!conflict || reuse);
+      const jobElsewhere = !!(activeJob && jobBookId && jobBookId !== projectId);
+      const stageText = job
+        ? (STAGE_KEYS[job.stage] ? t(STAGE_KEYS[job.stage]) : (job.message || t('publishing')))
+        : '';
+      const publishLabel = (deploying || activeJob)
+        ? t('publishing')
+        : conflict
+          ? t('reusePublish')
+          : isBound
+            ? t('updatePublish')
+            : t('publish');
+
       return h('div', {
         className: 'lb-root' + (dragging ? ' lb-dragging' : ''),
         onDragOver: e => {
@@ -1948,8 +2749,9 @@ window.__ModuleLoader__.load({
               h('select', {
                 className: 'lb-project-select',
                 value: projectId,
+                disabled: publishLocked,
                 onChange: e => switchProject(e.target.value),
-                title: '切换图册',
+                title: publishLocked ? t('switchLocked') : '切换图册',
                 'aria-label': '切换图册'
               }, projects.length
                 ? projects.map(item => h('option', { key: item.id, value: item.id }, `${item.name || '未命名图册'} · ${formatTime(item.updatedAt)}`))
@@ -1957,18 +2759,20 @@ window.__ModuleLoader__.load({
               h('button', {
                 className: 'lb-btn lb-btn-sm',
                 type: 'button',
+                disabled: publishLocked,
                 onClick: newProject,
-                title: '新建一本图册'
+                title: publishLocked ? t('switchLocked') : '新建一本图册'
               }, '＋ 新建'),
               h('button', {
                 className: 'lb-btn lb-btn-sm' + (deleteArm && deleteArm === projectId ? ' lb-danger' : ''),
                 type: 'button',
+                disabled: publishLocked,
                 onClick: () => {
                   if (deleteArm === projectId) { removeProject(projectId); return; }
                   setDeleteArm(projectId);
                   setTimeout(() => setDeleteArm(current => (current === projectId ? '' : current)), 3000);
                 },
-                title: '删除当前图册（再点一次确认）'
+                title: publishLocked ? t('switchLocked') : '删除当前图册（再点一次确认）'
               }, deleteArm === projectId ? '确认删除' : '删除'))),
           h('div', { className: 'lb-actions' },
             savedAt ? h('span', { className: 'lb-saved' }, `已自动保存 ${savedAt}`) : null,
@@ -1977,7 +2781,154 @@ window.__ModuleLoader__.load({
               type: 'button',
               disabled: exporting,
               onClick: exportZip
-            }, exporting ? t('exporting') : t('export')))),
+            }, exporting ? t('exporting') : t('export')),
+            h('button', {
+              className: 'lb-btn lb-btn-sm' + (publishOpen ? ' lb-btn-primary' : ''),
+              type: 'button',
+              'aria-expanded': publishOpen ? 'true' : 'false',
+              title: t('publishOpen'),
+              onClick: () => setPublishOpen(open => !open)
+            }, `${t('publish')} ${publishOpen ? '▾' : '▸'}`))),
+
+        publishOpen ? h('section', { className: 'lb-publish', 'aria-label': t('publishOpen') },
+          h('div', { className: 'lb-publish-head' },
+            h('div', null,
+              h('h2', null, t('publishOpen')),
+              h('p', { className: 'lb-note' }, t('publishSubtitle'))),
+            h('span', { className: 'lb-publish-state' },
+              h('span', { className: 'lb-dot' + (conn.connected ? ' ok' : '') }),
+              !conn.loaded
+                ? t('publishLoading')
+                : conn.connected
+                  ? `${t('publishConnected')}${conn.accountId ? ' · ' + conn.accountId : ''}`
+                  : t('publishDisconnected'))),
+
+          h('div', { className: 'lb-publish-grid' },
+            h('label', { className: 'lb-field' },
+              h('span', null, t('accountId')),
+              h('input', {
+                value: accountDraft,
+                placeholder: t('accountIdPlaceholder'),
+                autoComplete: 'off',
+                spellCheck: false,
+                disabled: !conn.loaded || !!connBusy || publishLocked,
+                onChange: e => setAccountDraft(e.target.value)
+              })),
+            h('label', { className: 'lb-field' },
+              h('span', null, t('apiToken')),
+              h('input', {
+                type: 'password',
+                value: tokenDraft,
+                placeholder: conn.connected ? t('tokenSavedPlaceholder') : t('tokenPlaceholder'),
+                autoComplete: 'new-password',
+                spellCheck: false,
+                disabled: !conn.loaded || !!connBusy || publishLocked,
+                onChange: e => setTokenDraft(e.target.value)
+              })),
+            h('div', { className: 'lb-publish-buttons' },
+              h('button', {
+                className: 'lb-btn lb-btn-sm',
+                type: 'button',
+                disabled: !conn.loaded || !!connBusy || publishLocked || !accountDraft.trim() || !tokenDraft.trim(),
+                onClick: () => saveConnection(false)
+              }, connBusy === 'save' ? t('saving') : t('save')),
+              h('button', {
+                className: 'lb-btn lb-btn-sm',
+                type: 'button',
+                disabled: !conn.loaded || !!connBusy || publishLocked || !accountDraft.trim(),
+                onClick: () => saveConnection(true)
+              }, connBusy === 'test' ? t('testing') : t('test')),
+              h('button', {
+                className: 'lb-btn lb-btn-sm lb-danger',
+                type: 'button',
+                disabled: !conn.loaded || !!connBusy || publishLocked || !conn.connected,
+                onClick: disconnectAccount
+              }, connBusy === 'disconnect' ? t('disconnecting') : t('disconnect')))),
+
+          h('p', { className: 'lb-note' }, t('tokenNote')),
+          h('div', { className: 'lb-publish-divider' }),
+
+          h('label', { className: 'lb-field' },
+            h('span', null, t('projectName')),
+            h('input', {
+              value: publishName,
+              placeholder: projectSlug(config.title) || fallbackProjectName(projectId) || t('projectNamePlaceholder'),
+              autoComplete: 'off',
+              spellCheck: false,
+              disabled: publishLocked,
+              onChange: e => {
+                const value = e.target.value;
+                setConfig(prev => ({
+                  ...prev,
+                  publish: { ...(prev.publish || {}), name: value }
+                }));
+                setConflict(null);
+                setReuse(false);
+              }
+            })),
+          h('p', { className: 'lb-note' }, t('projectNameHint')),
+
+          h('div', { className: 'lb-publish-actions' },
+            h('button', {
+              className: 'lb-btn lb-btn-primary',
+              type: 'button',
+              disabled: !canDeploy,
+              title: !conn.connected
+                ? t('needConnection')
+                : !photos.length
+                  ? t('needPhotosPublish')
+                  : !PROJECT_NAME_RE.test(effectiveProjectName)
+                    ? t('needProjectName')
+                    : conflict && !reuse
+                      ? t('reuse')
+                      : undefined,
+              onClick: deployBook
+            }, publishLabel),
+            isBound && publishBinding ? h('span', { className: 'lb-note' }, fillText(t('boundTo'), { name: publishBinding.projectName })) : null),
+
+          h('p', { className: 'lb-publish-public' }, t('publishPublic')),
+
+          conflict ? h('div', { className: 'lb-publish-warn' },
+            h('strong', null, t('conflictTitle')),
+            h('p', null, fillText(t('conflictBody'), { name: conflict.projectName || effectiveProjectName })),
+            h('label', { className: 'lb-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: reuse,
+                onChange: e => setReuse(e.target.checked)
+              }),
+              h('span', null, t('reuse')))) : null,
+
+          (activeJob || (job && jobBookId === projectId)) ? h('div', { className: 'lb-publish-job' },
+            h('div', { className: 'lb-publish-job-head' },
+              h('strong', null, stageText),
+              h('span', null, `${job.progress}%`)),
+            h('div', { className: 'lb-progress' },
+              h('span', { style: { width: Math.max(0, Math.min(100, job.progress)) + '%' } })),
+            jobElsewhere
+              ? h('p', { className: 'lb-publish-note' }, fillText(t('jobOtherBook'), { name: job.projectName }))
+              : null,
+            job.status === 'failed'
+              ? h('p', { className: 'lb-publish-note lb-publish-error' }, jobErrorMessage(job))
+              : null) : null,
+
+          shareUrl ? h('div', { className: 'lb-publish-url' },
+            h('span', { className: 'lb-publish-note' }, t('lastPublished')),
+            h('code', null, shareUrl),
+            h('button', {
+              className: 'lb-btn lb-btn-sm',
+              type: 'button',
+              onClick: () => copyShareUrl(shareUrl)
+            }, copiedUrl === shareUrl ? t('copied') : t('copyUrl')),
+            h('button', {
+              className: 'lb-btn lb-btn-sm',
+              type: 'button',
+              onClick: () => openShareUrl(shareUrl)
+            }, t('openUrl'))) : null,
+
+          publishError ? h('p', { className: 'lb-publish-note lb-publish-error', role: 'alert' }, publishError) : null,
+          publishMsg ? h('p', { className: 'lb-publish-note', role: 'status' }, publishMsg) : null
+        ) : null,
 
         h('div', { className: 'lb-body' },
           /* 左栏 */
@@ -2262,8 +3213,35 @@ window.__ModuleLoader__.load({
       '.lb-frame-empty strong{font-size:14px;color:var(--dsw-alias-label-primary)}',
       '.lb-frame-empty span{font-size:12px;line-height:1.6;max-width:340px}',
       '.lb-status{flex:none;margin:0;padding:8px 20px;font-size:12px;border-top:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}',
-      '@media(max-width:1080px){.lb-body{grid-template-columns:236px minmax(0,1fr) 226px}}',
-      '@media(max-width:900px){.lb-body{grid-template-columns:1fr;grid-template-rows:auto 60vh auto}.lb-left,.lb-right{border:0;max-height:none}.lb-left{border-bottom:1px solid var(--dsw-alias-border-l1)}.lb-right{border-top:1px solid var(--dsw-alias-border-l1)}}'
+      '.lb-publish{flex:none;max-height:44vh;overflow:auto;padding:10px 20px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1)}',
+      '.lb-publish-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}',
+      '.lb-publish-head h2{margin:0;font-size:13px;font-weight:600}',
+      '.lb-publish-head .lb-note{margin-top:2px}',
+      '.lb-publish-state{display:flex;align-items:center;gap:5px;padding-top:2px;font-size:11px;color:var(--dsw-alias-label-secondary);white-space:nowrap}',
+      '.lb-dot{width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-label-secondary);opacity:.55}',
+      '.lb-dot.ok{background:var(--dsw-alias-state-success-primary);opacity:1}',
+      '.lb-publish-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;margin-top:8px}',
+      '.lb-publish-grid .lb-field{margin:0}',
+      '.lb-publish-buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}',
+      '.lb-publish-divider{height:1px;background:var(--dsw-alias-border-l1);margin:10px 0}',
+      '.lb-publish-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}',
+      '.lb-publish-public{margin:8px 0 0;max-width:780px;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}',
+      '.lb-publish-note{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}',
+      '.lb-publish-error{color:var(--dsw-alias-state-error-primary)}',
+      '.lb-publish-warn{margin-top:8px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-layer-2)}',
+      '.lb-publish-warn strong{font-size:12px}',
+      '.lb-publish-warn p{margin:3px 0 6px;font-size:12px;line-height:1.6}',
+      '.lb-check{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.5;cursor:pointer}',
+      '.lb-check input{margin:2px 0 0}',
+      '.lb-progress{height:5px;margin:6px 0 2px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);overflow:hidden}',
+      '.lb-progress>span{display:block;height:100%;background:var(--dsw-alias-brand-primary);transition:width .25s}',
+      '.lb-publish-job{margin-top:8px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-base)}',
+      '.lb-publish-job-head{display:flex;justify-content:space-between;gap:10px;font-size:12px}',
+      '.lb-publish-url{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}',
+      '.lb-publish-url code{font-size:11px;word-break:break-all;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);padding:4px 7px;border-radius:5px}',
+      '.lb-publish-url .lb-btn{flex:none}',
+      '@media(max-width:1080px){.lb-body{grid-template-columns:236px minmax(0,1fr) 226px}.lb-publish-grid{grid-template-columns:1fr 1fr}}',
+      '@media(max-width:900px){.lb-body{grid-template-columns:1fr;grid-template-rows:auto 60vh auto}.lb-left,.lb-right{border:0;max-height:none}.lb-left{border-bottom:1px solid var(--dsw-alias-border-l1)}.lb-right{border-top:1px solid var(--dsw-alias-border-l1)}.lb-publish-grid{grid-template-columns:1fr}.lb-publish-buttons{justify-content:flex-start}}'
     ].join('');
 
     /* ------------------------------------------------------------------ */
@@ -2286,7 +3264,8 @@ window.__ModuleLoader__.load({
       const t = locale ? locale.bind('lookbook-studio') : key => dictionaries.zh[key] || key;
 
       const PANEL = 'lookbook-studio';
-      const render = () => h(React.Fragment, null, h('style', null, uiCss), h(StudioPanel, { t, getLang }));
+      const api = createLookbookApi();
+      const render = () => h(React.Fragment, null, h('style', null, uiCss), h(StudioPanel, { t, getLang, api }));
 
       disposers.push(ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
         name: 'sidebar.panellist',

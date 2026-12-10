@@ -36,30 +36,51 @@ DeepSeek Harness 的产品图册插件：左侧栏入口 + 主面板编辑器，
 - 「导出 ZIP」下载 `lookbook.zip`：根目录含 `index.html` 与 `assets/`，图片压到长边 1800px，12 张约 3 MB
 - 图片全程本地处理，不上传
 
+**一键发布到 Cloudflare Pages**
+
+- 在「发布」面板里连一次账号（Account ID + Pages 编辑权限的 API Token），之后每本图册点一下就能发布
+- 每本图册绑定一个 Pages 项目，发布后拿到 `https://<项目名>.pages.dev` 分享链接，可复制、可打开
+- 再次发布会更新同一个项目，**分享链接不变**；发布进度与失败原因都在面板里显示
+- API Token 只存在本机 DSH 凭据里，不写进草稿、导出的 ZIP 或发布的网页
+
 ## 安装
 
 在 DSH 的 Plugins → Add plugin 选择本仓库目录，或用 `plugin_manager` 安装本地目录。
 
 安装后左侧栏出现「图册制作」图标，点击进入主面板。
 
-## 部署到 Cloudflare Pages
+## 发布到 Cloudflare Pages
 
-新建项目选 **Direct Upload**，上传 ZIP 解压后的文件夹即可，无需构建。
+1. 在 Cloudflare 控制台右侧复制 **Account ID**。
+2. 打开 **Account API tokens** 新建自定义令牌，权限选 **Cloudflare Pages : Edit**。
+3. 插件右上方点「发布」，填入这两项并保存。
+4. 填一个项目名（会成为网址前缀），点「发布」。
+
+首次发布会新建 Pages 项目；之后是更新同一个项目。发布会把图册**公开到互联网**，任何拿到链接的人都能打开。若 cloudflare 账号里已有同名项目，插件不会默默覆盖，需要你确认后才会复用。
+
+不用一键发布时，仍可手工走 **Direct Upload**：新建项目选 Direct Upload，上传 ZIP 解压后的文件夹，无需构建。
 
 ## 文件结构
 
 ```
-index.js             # Host half（无宿主逻辑，界面全在浏览器端）
-client.js            # 侧栏入口、主面板、成品模板、ZIP 生成
-cordis.patch.yml     # bundle patch
-package.json         # bundle / dsh.client 声明
-locale/zh.json       # 中文元信息
-locale/en.json       # 英文元信息
-icon.svg             # 插件图标
-docs/DETAIL.md       # 插件详情页
+index.js                 # Host half：注册 /lookbook/api、凭据与发布任务
+client.js                # 侧栏入口、主面板、成品模板、ZIP 生成、发布界面
+cloudflare.js            # Pages Direct Upload 客户端、输入校验、Wrangler 同款资源哈希
+cloudflare-service.js    # 凭据记录、项目绑定、发布任务与轮询
+cloudflare-http.js       # 已认证的 JSON 路由
+cloudflare-tool.js       # 给 agent 用的 lookbook_cloudflare 工具
+cordis.patch.yml         # bundle patch
+package.json             # bundle / dsh.client 声明
+locale/zh.json           # 中文元信息
+locale/en.json           # 英文元信息
+icon.svg                 # 插件图标
+docs/DETAIL.md           # 插件详情页
+tests/                   # Host 侧测试（node --test "tests/*.test.mjs"）
 ```
 
 ## 已知限制
 
 - 草稿存在浏览器本地，换浏览器或换机器不会同步
 - 预览 iframe 与 DSH 同源，因此不使用 sandbox 隔离
+- 发布任务记录只在内存里，重启 DSH 后看不到上一次的进度（项目绑定与分享链接仍保存在草稿中）
+- 发布需要本机联网；图片总量上限 40 MiB、单个文件 16 MiB、最多 80 个文件
