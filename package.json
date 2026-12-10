@@ -1,6 +1,6 @@
 {
   "name": "@goodsin78/dsh-lookbook-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": false,
   "description": "在 DSH 左侧栏注册「图册制作」入口：制作产品图册、导出静态站点，或一键发布到 Cloudflare Pages 得到可分享链接。",
   "type": "module",
@@ -15,8 +15,7 @@
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
-      "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+      "immediately": true
     }
   }
 }
