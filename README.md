@@ -45,9 +45,20 @@ DeepSeek Harness 的产品图册插件：左侧栏入口 + 主面板编辑器，
 
 ## 安装
 
-在 DSH 的 Plugins → Add plugin 选择本仓库目录，或用 `plugin_manager` 安装本地目录。
+```bash
+git clone https://github.com/goodsin78/lookbook-plugin
+```
 
-安装后左侧栏出现「图册制作」图标，点击进入主面板。
+然后在 DSH 的 **Plugins → Add plugin** 选择克隆下来的目录（或用 `plugin_manager` 安装本地目录）。
+
+**不需要 `npm install`，也没有构建步骤。** 插件没有第三方依赖：Cloudflare 需要的
+BLAKE3 已经连同 MIT 许可放在 `vendor/noble-hashes/`，克隆下来即可直接启用。
+
+安装后在 Plugins 里启用，左侧栏出现「图册制作」图标，点击进入主面板。
+
+> 如果你在某个旧版本上遇到「装了但启用不了」，多半是当时插件还声明了
+> `@noble/hashes` 依赖，而 DSH 安装本地目录时只做链接、不会执行 `npm install`。
+> 拉最新代码即可，无需任何额外步骤。
 
 ## 发布到 Cloudflare Pages
 

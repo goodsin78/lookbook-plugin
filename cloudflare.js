@@ -11,8 +11,8 @@
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, extname, join } from 'node:path'
-import { blake3 } from '@noble/hashes/blake3.js'
-import { bytesToHex } from '@noble/hashes/utils.js'
+import { blake3 } from './vendor/noble-hashes/blake3.js'
+import { bytesToHex } from './vendor/noble-hashes/utils.js'
 
 export const CLOUDFLARE_API_BASE = 'https://api.cloudflare.com/client/v4'
 export const CREDENTIAL_KEY = 'lookbook-studio/cloudflare'
