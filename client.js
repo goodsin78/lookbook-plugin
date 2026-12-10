@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-lookbook-studio',
+  id: '@goodsin78/dsh-lookbook-studio',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
