@@ -62,6 +62,9 @@ window.__ModuleLoader__.load({
         bookCreated: '已新建图册',
         pickFiles: '选择图片',
         pickFolder: '选择文件夹',
+        tooManyPhotos: '这本图册有 {count} 个文件，一次最多发布 {max} 个。删掉一些图片再发布。',
+        publishCount: '当前 {count} 张图 · 上限 {max} 张',
+        publishSizeHint: '图片会压到长边 1800px 再上传，一次发布的总量上限约 40 MB。',
         look: 'LOOK',
         cover: '封面',
         toc: '目录',
@@ -193,6 +196,9 @@ window.__ModuleLoader__.load({
         bookCreated: 'Lookbook created',
         pickFiles: 'Choose images',
         pickFolder: 'Choose folder',
+        tooManyPhotos: 'This lookbook contains {count} files; one publish allows at most {max}. Remove some images and publish again.',
+        publishCount: '{count} images now · limit {max}',
+        publishSizeHint: 'Images are compressed to a 1800px long edge before upload; one publish is capped at about 40 MB.',
         look: 'LOOK',
         cover: 'Cover',
         toc: 'Contents',
@@ -298,6 +304,10 @@ window.__ModuleLoader__.load({
     /* 发布辅助                                                            */
     /* ------------------------------------------------------------------ */
     const PROJECT_NAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?$/;
+
+    // 与 Host 侧 LIMITS.maxFiles 对齐：一次部署最多 80 个文件，index.html 占掉一个。
+    const PUBLISH_MAX_FILES = 80;
+    const PUBLISH_MAX_PHOTOS = PUBLISH_MAX_FILES - 1;
 
     const STAGE_KEYS = {
       queued: 'stageQueued',
@@ -2345,6 +2355,12 @@ window.__ModuleLoader__.load({
         if (deploying || activeJob) return;
         if (!connRef.current.connected) { setPublishError(t('needConnection')); return; }
         if (!photosRef.current.length) { setPublishError(t('needPhotosPublish')); return; }
+        // 张数在压缩之前就先拦住：否则要等所有图压完才在上传阶段失败。
+        const photoCount = photosRef.current.length;
+        if (photoCount > PUBLISH_MAX_PHOTOS) {
+          setPublishError(fillText(t('tooManyPhotos'), { count: photoCount + 1, max: PUBLISH_MAX_FILES }));
+          return;
+        }
         const publish = configRef.current.publish || {};
         const projectName = projectSlug(publish.name || configRef.current.title || '') || fallbackProjectName(projectIdRef.current);
         if (!PROJECT_NAME_RE.test(projectName)) { setPublishError(t('needProjectName')); return; }
@@ -2799,6 +2815,7 @@ window.__ModuleLoader__.load({
         || ''
       );
       const canDeploy = !!conn.connected && !!photos.length && !publishLocked
+        && photos.length <= PUBLISH_MAX_PHOTOS
         && PROJECT_NAME_RE.test(effectiveProjectName) && (!conflict || reuse);
       const jobElsewhere = !!(activeJob && jobBookId && jobBookId !== projectId);
       const stageText = job
@@ -2985,6 +3002,8 @@ window.__ModuleLoader__.load({
               }
             })),
           h('p', { className: 'lb-note' }, t('projectNameHint')),
+          photos.length ? h('p', { className: 'lb-note' + (photos.length > PUBLISH_MAX_PHOTOS ? ' lb-publish-error' : '') },
+            fillText(t('publishCount'), { count: photos.length, max: PUBLISH_MAX_PHOTOS }) + ' · ' + t('publishSizeHint')) : null,
 
           h('div', { className: 'lb-publish-actions' },
             h('button', {
@@ -2995,7 +3014,9 @@ window.__ModuleLoader__.load({
                 ? t('needConnection')
                 : !photos.length
                   ? t('needPhotosPublish')
-                  : !PROJECT_NAME_RE.test(effectiveProjectName)
+                  : photos.length > PUBLISH_MAX_PHOTOS
+                    ? fillText(t('tooManyPhotos'), { count: photos.length + 1, max: PUBLISH_MAX_FILES })
+                    : !PROJECT_NAME_RE.test(effectiveProjectName)
                     ? t('needProjectName')
                     : conflict && !reuse
                       ? t('reuse')
