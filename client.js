@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({
       zh: {
         launcher: '图册制作',
         subtitle: '拖入图片，立即生成可翻阅的产品图册',
-        drop: '把图片拖到这里，或点击选择',
+        drop: '把图片拖到这里，或点击选择（可多选，支持整个文件夹）',
         dropActive: '松开即可导入',
         coverTip: '封面使用第 1 张图并满版裁切；如构图不合适，可在下方调整图片顺序。',
         order: '图片顺序',
@@ -60,6 +60,8 @@ window.__ModuleLoader__.load({
         createBook: '创建',
         cancelBook: '取消',
         bookCreated: '已新建图册',
+        pickFiles: '选择图片',
+        pickFolder: '选择文件夹',
         look: 'LOOK',
         cover: '封面',
         toc: '目录',
@@ -141,7 +143,7 @@ window.__ModuleLoader__.load({
       en: {
         launcher: 'Lookbook studio',
         subtitle: 'Drop images in to build a flip-through product lookbook',
-        drop: 'Drop images here, or click to choose',
+        drop: 'Drop images here, or click to choose (multi-select and whole folders work)',
         dropActive: 'Release to import',
         coverTip: 'The cover uses image 1 and crops it to fill. Reorder the images below if the crop cuts the subject.',
         order: 'Image order',
@@ -189,6 +191,8 @@ window.__ModuleLoader__.load({
         createBook: 'Create',
         cancelBook: 'Cancel',
         bookCreated: 'Lookbook created',
+        pickFiles: 'Choose images',
+        pickFolder: 'Choose folder',
         look: 'LOOK',
         cover: 'Cover',
         toc: 'Contents',
@@ -1435,6 +1439,7 @@ window.__ModuleLoader__.load({
 
       const iframeRef = useRef(null);
       const fileInputRef = useRef(null);
+      const dirInputRef = useRef(null);
       const photosRef = useRef(photos);
       const configRef = useRef(config);
       const currentPageRef = useRef(0);
@@ -1813,9 +1818,28 @@ window.__ModuleLoader__.load({
       });
 
       /* ---- 图片导入 ---- */
+      // 文件夹导入和部分系统里的图片会带空 MIME，所以类型不认识时按扩展名再判断。
+      const IMAGE_EXT = /\.(jpe?g|png|webp|avif|gif|bmp|heic|heif|tiff?)$/i;
+      const isImageFile = file => {
+        if (!file || !file.name) return false;
+        if (file.type && file.type.indexOf('image/') === 0) return true;
+        return IMAGE_EXT.test(file.name);
+      };
+      // macOS 会往文件夹里塞 ._xxx 和 .DS_Store，这些不是图片，直接跳过。
+      const isJunkFile = file => {
+        const name = String(file.name || '');
+        return name === '.DS_Store' || name.indexOf('._') === 0 || name.indexOf('Thumbs.db') === 0;
+      };
+
       const addFiles = async fileList => {
-        const files = Array.from(fileList || []).filter(f => f && f.type && f.type.indexOf('image/') === 0);
+        const files = Array.from(fileList || []).filter(f => isImageFile(f) && !isJunkFile(f));
         if (!files.length) return;
+        // 选文件夹时按相对路径排序，保证导入顺序和文件名顺序一致；
+        // 手动多选时保留系统给的顺序。
+        if (files.some(file => file.webkitRelativePath)) {
+          files.sort((a, b) => String(a.webkitRelativePath || a.name)
+            .localeCompare(String(b.webkitRelativePath || b.name), undefined, { numeric: true, sensitivity: 'base' }));
+        }
         const added = [];
         for (let index = 0; index < files.length; index += 1) {
           const file = files[index];
@@ -1843,6 +1867,42 @@ window.__ModuleLoader__.load({
         if (!selectedId && added.length) setSelectedId(added[0].id);
         setStructureVersion(v => v + 1);
         setStatus('');
+      };
+
+      // 拖入文件夹时 dataTransfer.files 里没有内容，必须走 DirectoryEntry 自己遍历。
+      // entry 只在事件同步阶段有效，所以调用方要先取出 entry 再异步读取。
+      const readDroppedEntry = entry => new Promise(resolve => {
+        if (!entry) { resolve([]); return; }
+        if (entry.isFile) {
+          entry.file(file => resolve([file]), () => resolve([]));
+          return;
+        }
+        if (!entry.isDirectory || typeof entry.createReader !== 'function') { resolve([]); return; }
+        const reader = entry.createReader();
+        const collected = [];
+        const readBatch = () => {
+          reader.readEntries(entries => {
+            if (!entries.length) { resolve(collected); return; }
+            Promise.all(entries.map(readDroppedEntry)).then(lists => {
+              lists.forEach(list => collected.push(...list));
+              readBatch();
+            });
+          }, () => resolve(collected));
+        };
+        readBatch();
+      });
+
+      // 拖拽优先按目录项读取（支持整个文件夹），拿不到再退回普通文件列表。
+      const addDroppedTransfer = dataTransfer => {
+        if (!dataTransfer) return;
+        const items = dataTransfer.items ? Array.from(dataTransfer.items) : [];
+        const entries = items
+          .map(item => (typeof item.webkitGetAsEntry === 'function' ? item.webkitGetAsEntry() : null))
+          .filter(Boolean);
+        if (!entries.length) { addFiles(dataTransfer.files); return; }
+        Promise.all(entries.map(readDroppedEntry))
+          .then(lists => addFiles([].concat(...lists)))
+          .catch(() => addFiles(dataTransfer.files));
       };
 
       const revokePhoto = photo => {
@@ -2767,7 +2827,7 @@ window.__ModuleLoader__.load({
           e.preventDefault();
           e.stopPropagation();
           setDragging(false);
-          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+          if (e.dataTransfer) addDroppedTransfer(e.dataTransfer);
         }
       },
         h('div', { className: 'lb-top' },
@@ -2998,11 +3058,32 @@ window.__ModuleLoader__.load({
             },
               h('strong', null, dragging ? t('dropActive') : t('drop')),
               h('span', null, t('coverTip'))),
+            h('div', { className: 'lb-pick' },
+              h('button', {
+                className: 'lb-btn lb-btn-sm',
+                type: 'button',
+                onClick: () => fileInputRef.current && fileInputRef.current.click()
+              }, t('pickFiles')),
+              h('button', {
+                className: 'lb-btn lb-btn-sm',
+                type: 'button',
+                onClick: () => dirInputRef.current && dirInputRef.current.click()
+              }, t('pickFolder'))),
             h('input', {
               ref: fileInputRef,
               type: 'file',
-              accept: 'image/*',
+              accept: 'image/*,.jpg,.jpeg,.png,.webp,.avif,.gif,.bmp,.heic,.heif,.tif,.tiff',
               multiple: true,
+              style: { display: 'none' },
+              onChange: e => { addFiles(e.target.files); e.target.value = ''; }
+            }),
+            // 选文件夹：一次把整个目录里的图片按顺序全部导入
+            h('input', {
+              ref: dirInputRef,
+              type: 'file',
+              multiple: true,
+              webkitdirectory: '',
+              directory: '',
               style: { display: 'none' },
               onChange: e => { addFiles(e.target.files); e.target.value = ''; }
             }),
@@ -3223,6 +3304,7 @@ window.__ModuleLoader__.load({
       '.lb-newbook{display:flex;gap:6px;align-items:center;flex-wrap:wrap}',
       '.lb-newbook .lb-project-select{width:190px;max-width:190px}',
       '.lb-btn-sm{padding:4px 9px;font-size:12px}',
+      '.lb-pick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}',
       '.lb-danger{border-color:var(--dsw-alias-state-error-primary)!important;color:var(--dsw-alias-state-error-primary)!important}',
       '.lb-saved{font-size:11px;color:var(--dsw-alias-state-success-primary);white-space:nowrap}',
       '.lb-btn{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:7px;padding:8px 13px;font-size:13px;cursor:pointer}',
